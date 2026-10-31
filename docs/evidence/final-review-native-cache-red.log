@@ -1,0 +1,17 @@
+> php scripts/test.php '--filter' 'test_financial_quote_ignores_native_order_state'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:01.798, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\ReviewRegressionTest::test_financial_quote_ignores_native_order_state_cached_before_another_worker_commit
+Failed asserting that Syzerma\Domain\RefundQuote Object (...) is an instance of class "WP_Error".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:49
+
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

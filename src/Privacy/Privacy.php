@@ -233,7 +233,8 @@ final class Privacy {
 						)
 					);
 					$repo->scrubEvents( $return_id );
-					\Syzerma\Storage\Database::check( update_post_meta( $return_id, '_syzerma_anonymized', 1 ) );
+					if ( ! get_post_meta( $return_id, '_syzerma_anonymized', true ) ) {
+						\Syzerma\Storage\Database::check( update_post_meta( $return_id, '_syzerma_anonymized', 1 ) ); }
 					return true;
 				}
 			);
@@ -249,31 +250,14 @@ final class Privacy {
 		$protected = array();
 		if ( $days ) {
 			$cutoff = time() - $days * DAY_IN_SECONDS;
-			$query  = new \WP_Query(
-				array(
-					'post_type'      => 'syzerma_return',
-					'post_status'    => array( 'syzerma_rejected', 'syzerma_completed' ),
-					'posts_per_page' => 100,
-					'fields'         => 'ids',
-					'orderby'        => 'ID',
-					'order'          => 'ASC',
-					'no_found_rows'  => true,
-					'date_query'     => array(
-						array(
-							'column'    => 'post_modified_gmt',
-							'before'    => gmdate( 'Y-m-d H:i:s', $cutoff ),
-							'inclusive' => true,
-						),
-					),
-					'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Bounded scheduled terminal cleanup, never an order-table query.
-						array(
-							'key'     => '_syzerma_anonymized',
-							'compare' => 'NOT EXISTS',
-						),
-					),
-				)
-			); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Bounded daily terminal-record cleanup.
-			foreach ( $query->posts as $id ) {
+			global $wpdb;
+			$after = (int) get_option( 'syzerma_retention_cursor', 0 );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Bounded keyset traversal must advance past protected/failed records too.
+			$ids = array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p WHERE p.post_type=%s AND p.post_status IN (%s,%s) AND p.ID>%d AND p.post_modified_gmt<=%s AND NOT EXISTS (SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id=p.ID AND m.meta_key=%s) ORDER BY p.ID ASC LIMIT 100", 'syzerma_return', 'syzerma_rejected', 'syzerma_completed', $after, gmdate( 'Y-m-d H:i:s', $cutoff ), '_syzerma_anonymized' ) ) );
+			if ( ! $dry_run ) {
+				update_option( 'syzerma_retention_cursor', count( $ids ) === 100 ? (int) end( $ids ) : 0, false ); }
+
+			foreach ( $ids as $id ) {
 				$request = ( new ReturnRepository() )->find( $id );
 				if ( (int) $request->get( 'updated_at' ) > $cutoff || ( new OperationStore() )->active( $request->getOrderId() ) ) {
 					$protected[] = $id;

@@ -1,0 +1,17 @@
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.852, Memory: 62.50 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\ReviewRegressionTest::test_zero_decimal_zero_tax_native_refund_finalizes_and_matches
+The WooCommerce refund exists, but local finalization failed. Do not send another payment. Reconcile the existing refund.
+Failed asserting that WP_Error Object (...) is not an instance of class "WP_Error".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:34
+phpvfscomposer:///home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/vendor/phpunit/phpunit/phpunit:106
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.

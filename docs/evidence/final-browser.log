@@ -1,0 +1,11 @@
+Browser fixture ready, isolated order 16149
+PASS: no-JavaScript customer submission, pending detail, history at 390px
+PASS: mobile overflow and selection error focus
+PASS: another customer cannot retrieve the return or private photo
+PASS: native staff queue and detail at 390px; private note; approval; receipt; no JS errors
+PASS: customer sees approved instructions and excludes staff note
+Isolated browser gateway ready.
+PASS: real WooCommerce preview → deterministic test gateway refund → completed; mobile confirmation fits; no JS errors
+Extended disposable journeys prepared.
+PASS: reject, manual record, no-refund completion, uncertain outcome blocking and explicitly verified no-payment reconciliation
+PASS: separate concurrent PHP processes; one reservation, one staff transition and one manual WC refund; foreign customer denied

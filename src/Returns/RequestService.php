@@ -32,7 +32,7 @@ final class RequestService {
 		$items = array_values( array_unique( array_map( 'intval', $items ) ) );
 		sort( $items );
 		$notes = sanitize_textarea_field( $notes );
-		$order = wc_get_order( $order_id );
+		$order = \Syzerma\Support\Orders::fresh( $order_id );
 		if ( ! $order || 'shop_order' !== $order->get_type() || $customer_id !== $order->get_customer_id() ) {
 			return new \WP_Error( 'not_found', __( 'Order not found or access denied.', 'syzenlabs-order-return-for-woocommerce' ) ); }
 		$locks = new OrderLock();
@@ -61,7 +61,7 @@ final class RequestService {
 			$settings = ( new Settings() )->get();
 			if ( ! isset( $settings['reasons'][ $reason ] ) ) {
 				return new \WP_Error( 'reason', __( 'Select a currently available return reason.', 'syzenlabs-order-return-for-woocommerce' ) ); }
-			$order       = wc_get_order( $order_id );
+			$order       = \Syzerma\Support\Orders::fresh( $order_id );
 			$eligibility = ( new Eligibility() )->evaluate( $order, $customer_id );
 			if ( ! $eligibility->isEligible() || array_diff( $items, array_keys( $eligibility->getItems() ) ) ) {
 				return new \WP_Error( 'eligibility', __( 'These products are no longer eligible. Reload the order to see current availability.', 'syzenlabs-order-return-for-woocommerce' ) ); }

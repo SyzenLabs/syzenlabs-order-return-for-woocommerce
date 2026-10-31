@@ -6,7 +6,7 @@
     },
     "race_staff": {
         "returns": 1,
-        "status": "approved",
+        "status": "rejected",
         "wc_refunds": 0
     },
     "race_refund": {

@@ -1,0 +1,8 @@
+> php scripts/test.php '--filter' 'PrivacyLifecycleTest|WorkflowTest|ReviewRegressionTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+....................                                              20 / 20 (100%)
+
+Time: 00:59.603, Memory: 26.00 MB
+
+OK (20 tests, 233 assertions)

@@ -45,7 +45,7 @@ final class RefundService {
 				$op = $store->begin( $request->getOrderId(), $op_key, 'refund', $identity );
 				if ( is_wp_error( $op ) ) {
 					return $op; }
-				$refund = wc_get_order( (int) ( $op->getResult()['refund_id'] ?? 0 ) );
+				$refund = \Syzerma\Support\Orders::fresh( (int) ( $op->getResult()['refund_id'] ?? 0 ) );
 				if ( 'succeeded' === $op->getState() && $refund instanceof \WC_Order_Refund && (int) $refund->get_meta( '_syzerma_return_id' ) === $return_id ) {
 					return new RefundResult(
 						array(
@@ -60,14 +60,11 @@ final class RefundService {
 			$fresh   = ( new RefundCalculator() )->quote( $request, $quote->get( 'amounts', array() ) );
 			if ( is_wp_error( $fresh ) || ! hash_equals( $quote->getFingerprint(), $fresh->getFingerprint() ) || $quote->getTotal() !== $fresh->getTotal() || $quote->getLines() !== $fresh->getLines() ) {
 				return $this->error( 'stale_quote', __( 'The order or return changed. Generate a new refund preview before confirming.', 'syzenlabs-order-return-for-woocommerce' ) ); }
-			$order    = wc_get_order( $request->getOrderId() );
+			$order    = \Syzerma\Support\Orders::fresh( $request->getOrderId() );
 			$gateways = WC()->payment_gateways()->payment_gateways();
 			$gateway  = $gateways[ $order->get_payment_method() ] ?? null;
 			if ( 'gateway' === $mode && ( ! $gateway || ! $gateway->supports( 'refunds' ) ) ) {
 				return $this->error( 'gateway', __( 'The original gateway does not support automatic refunds. Handle the payment separately, then record an externally paid refund.', 'syzenlabs-order-return-for-woocommerce' ) ); }
-			$op = $store->begin( $request->getOrderId(), $op_key, 'refund', $identity );
-			if ( is_wp_error( $op ) ) {
-					return $op; }
 			$payload = array(
 				'return_id'   => $return_id,
 				'mode'        => $mode,
@@ -79,7 +76,11 @@ final class RefundService {
 				'fingerprint' => $fresh->getFingerprint(),
 				'stage'       => 'prepared',
 			);
-			$store->finish( $op->getId(), 'running', $payload );
+			// Recovery identity is in the same durable insert as the exclusive claim.
+			$op = $store->begin( $request->getOrderId(), $op_key, 'refund', $identity, $payload );
+			if ( is_wp_error( $op ) ) {
+				return $op; }
+
 			$reason = $request->getDisplayId() . ' / operation ' . $op->getId();
 			$tag    = static function ( $refund ) use ( $request, $op, $mode, $reason ) {
 				if ( $refund instanceof \WC_Order_Refund && $refund->get_parent_id() === $request->getOrderId() && $refund->get_reason() === $reason ) {
@@ -97,13 +98,25 @@ final class RefundService {
 			add_action( 'woocommerce_create_refund', $tag, 1 );
 			add_action( 'woocommerce_after_order_refund_object_save', $saved, 1 );
 			try {
-				$attempted = true;
-				$refund    = wc_create_refund(
+				$payload['stage'] = 'native_started';
+				$store->finish( $op->getId(), 'running', $payload );
+				$attempted    = true;
+				$native_lines = $fresh->getLines();
+				// WC 8.0 uses callback-less array_filter: a literal string 0 loses its tax-rate ID.
+				foreach ( $native_lines as &$native_line ) {
+					foreach ( $native_line['refund_tax'] as &$native_tax ) {
+						if ( '0' === $native_tax ) {
+							$native_tax = '0.0'; }
+					}
+					unset( $native_tax );
+				}
+				unset( $native_line );
+				$refund = wc_create_refund(
 					array(
 						'order_id'       => $request->getOrderId(),
 						'amount'         => $fresh->getTotal(),
 						'reason'         => $reason,
-						'line_items'     => $fresh->getLines(),
+						'line_items'     => $native_lines,
 						'refund_payment' => 'gateway' === $mode,
 						'restock_items'  => $restock,
 					)
@@ -115,8 +128,8 @@ final class RefundService {
 			}
 			if ( is_wp_error( $refund ) ) {
 						$payload['stage'] = 'wc_reported_error';
-					$store->finish( $op->getId(), 'gateway' === $mode ? 'uncertain' : 'failed', $payload );
-						return $this->error( 'refund_error', 'gateway' === $mode ? __( 'WooCommerce reported an error after a possible gateway attempt. The return remains Received. Verify the gateway outcome and reconcile before any further refund.', 'syzenlabs-order-return-for-woocommerce' ) : __( 'The manual refund record could not be created. Review the order before retrying.', 'syzenlabs-order-return-for-woocommerce' ) );
+					$store->finish( $op->getId(), 'uncertain', $payload );
+						return $this->error( 'refund_error', 'gateway' === $mode ? __( 'WooCommerce reported an error after a possible gateway attempt. The return remains Received. Verify the gateway outcome and reconcile before any further refund.', 'syzenlabs-order-return-for-woocommerce' ) : __( 'The manual refund outcome is unresolved. Review WooCommerce accounting and any stock changes, then reconcile before retrying.', 'syzenlabs-order-return-for-woocommerce' ) );
 			}
 			$payload['refund_id'] = $refund->get_id();
 			$payload['stage']     = 'wc_confirmed';
@@ -138,7 +151,7 @@ final class RefundService {
 	public function finalize( int $operation_id, int $refund_id, int $actor_id, string $mode, array $payload ) {
 		$store  = new OperationStore();
 		$op     = $store->find( $operation_id );
-		$refund = wc_get_order( $refund_id );
+		$refund = \Syzerma\Support\Orders::fresh( $refund_id );
 		if ( ! $op || 'refund' !== $op->get( 'kind' ) || ! $refund instanceof \WC_Order_Refund || $refund->get_parent_id() !== (int) $op->get( 'order_id' ) || ! ( new Workflow() )->authorized( $actor_id ) || ! user_can( $actor_id, 'edit_shop_order', $refund->get_parent_id() ) ) {
 			return $this->error( 'refund', __( 'A verified refund record and order permission are required.', 'syzenlabs-order-return-for-woocommerce' ) ); }
 		$request = ( new ReturnRepository() )->find( (int) $payload['return_id'] );
@@ -155,7 +168,7 @@ final class RefundService {
 							'mode'      => $mode,
 						)
 					); }
-				if ( in_array( $request->getStatus(), array( 'refunded', 'completed' ), true ) && 'uncertain' === $op->getState() && $request->getRefundId() && ! wc_get_order( $request->getRefundId() ) ) {
+				if ( in_array( $request->getStatus(), array( 'refunded', 'completed' ), true ) && 'uncertain' === $op->getState() && $request->getRefundId() && ! \Syzerma\Support\Orders::fresh( $request->getRefundId() ) ) {
 					$repo->update(
 						$request,
 						array(

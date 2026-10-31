@@ -1,0 +1,54 @@
+> php scripts/test.php '--filter' 'ReviewRegressionTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFF.FF                                                            8 / 8 (100%)
+
+Time: 00:11.968, Memory: 22.00 MB
+
+There were 7 failures:
+
+1) Syzerma\Tests\ReviewRegressionTest::test_ordinary_editor_cannot_read_modify_or_delete_returns_through_xmlrpc
+Failed asserting that Array (...) is an instance of class "IXR_Error".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:8
+
+2) Syzerma\Tests\ReviewRegressionTest::test_staff_transition_reloads_state_committed_between_initial_read_and_mutex
+Failed asserting that Syzerma\Domain\ReturnRequest Object (...) is an instance of class "WP_Error".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:14
+
+3) Syzerma\Tests\ReviewRegressionTest::test_amount_entry_remains_available_when_maximum_quote_exceeds_order_balance
+Failed asserting that '<section class="syzerma-card"><h2>Review refund</h2><p>Refund selected product amounts and recorded taxes only. Shipping and fees are excluded.</p>\n
+<div class="syzerma-notice">WooCommerce refund records changed outside this return. Review the order and a fresh preview before proceeding.</div><p class="syzerma-notice">Enter valid nonnegative product amounts within the remaining paid totals and currency precision. A zero-money outcome must use Close without refund.</p></section>\n
+' contains "name="amounts[".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:18
+
+4) Syzerma\Tests\ReviewRegressionTest::test_native_manual_error_after_stock_mutation_keeps_a_reconciliation_hold
+Failed asserting that null is not null.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:24
+
+5) Syzerma\Tests\ReviewRegressionTest::test_new_notes_on_anonymized_terminal_returns_are_requeued_and_repeated_erasure_is_safe
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:28
+
+6) Syzerma\Tests\ReviewRegressionTest::test_crash_after_claim_insert_has_complete_identity_and_recoverable_payload
+Failed asserting that 0 is identical to 13959.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:39
+
+7) Syzerma\Tests\ReviewRegressionTest::test_retention_cursor_passes_a_full_protected_batch
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-''
++'Customer note'
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ReviewRegressionTest.php:44
+
+FAILURES!
+Tests: 8, Assertions: 27, Failures: 7.
+Script php scripts/test.php handling the test event returned with error code 1

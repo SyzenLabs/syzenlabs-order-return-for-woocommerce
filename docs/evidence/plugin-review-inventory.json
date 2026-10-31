@@ -11,38 +11,38 @@
     {
       "check": "ECHO_UNESCAPED",
       "path": "templates/emails/plain/return-status.php",
-      "line": 6,
+      "line": 8,
       "excerpt": "echo $data['return_id'] . \"\\n\" . $outcome . \"\\n\" . $data['status'] . \"\\n\\n\"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
     },
     {
       "check": "ECHO_UNESCAPED",
       "path": "templates/emails/plain/return-status.php",
-      "line": 7,
-      "excerpt": "foreach ( $data['items'] as $item ) { echo $item['quantity'] . ' \u00d7 ' . $item['name'] . \"\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
-    },
-    {
-      "check": "ECHO_UNESCAPED",
-      "path": "templates/emails/plain/return-status.php",
-      "line": 9,
-      "excerpt": "if ( 'approved' === $kind ) { echo $data['return_address'] . \"\\n\" . wp_strip_all_tags( str_replace( array( '</p>', '<br>', '<br />' ), \"\\n\", $data['instructions'] ) ) . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca"
-    },
-    {
-      "check": "ECHO_UNESCAPED",
-      "path": "templates/emails/plain/return-status.php",
       "line": 10,
-      "excerpt": "if ( 'rejected' === $kind ) { echo $data['rejection_reason'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+      "excerpt": "echo $item['quantity'] . ' \u00d7 ' . $item['name'] . \"\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
     },
     {
       "check": "ECHO_UNESCAPED",
       "path": "templates/emails/plain/return-status.php",
-      "line": 11,
-      "excerpt": "if ( 'completed' === $kind && ! $data['refund_id'] ) { echo $data['resolution'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+      "line": 13,
+      "excerpt": "echo $data['return_address'] . \"\\n\" . wp_strip_all_tags( str_replace( array( '</p>', '<br>', '<br />' ), \"\\n\", $data['instructions'] ) ) . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
     },
     {
       "check": "ECHO_UNESCAPED",
       "path": "templates/emails/plain/return-status.php",
-      "line": 12,
-      "excerpt": "if ( in_array( $kind, array( 'refunded', 'completed' ), true ) && $data['refund_id'] ) { echo $data['refund_amount'] . ' \u00b7 ' . $data['refund_mode'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+      "line": 15,
+      "excerpt": "echo $data['rejection_reason'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 17,
+      "excerpt": "echo $data['resolution'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 19,
+      "excerpt": "echo $data['refund_amount'] . ' \u00b7 ' . $data['refund_mode'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
     },
     {
       "check": "PLUGIN_ACTIVATION",

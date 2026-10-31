@@ -10,10 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Syzerma\Domain\Operation;
 final class OperationStore {
 	/** @return Operation|\WP_Error */
-	public function begin( int $order_id, string $key, string $kind, array $payload ) {
+	public function begin( int $order_id, string $key, string $kind, array $payload, array $initial_result = array() ) {
 		global $wpdb;
 		if ( ! \Syzerma\Installer::ready() || ! preg_match( '/^[A-Za-z0-9_-]{8,128}$/D', $key ) || ! in_array( $kind, array( 'submit', 'workflow', 'refund', 'notification' ), true ) ) {
 			return new \WP_Error( 'operation', __( 'Invalid operation or unavailable storage.', 'syzenlabs-order-return-for-woocommerce' ) ); }
+		$initial_json = wp_json_encode( $initial_result );
+		if ( false === $initial_json || strlen( $initial_json ) > 65535 ) {
+			return new \WP_Error( 'operation', __( 'Invalid recovery payload.', 'syzenlabs-order-return-for-woocommerce' ) );
+		}
 		$fingerprint = hash( 'sha256', wp_json_encode( $payload ) );
 		$this->recoverStale( $order_id );
 		$existing = $this->byKey( $key );
@@ -35,7 +39,9 @@ final class OperationStore {
 				'fingerprint'      => $fingerprint,
 				'created_at'       => gmdate( 'Y-m-d H:i:s' ),
 				'updated_at'       => gmdate( 'Y-m-d H:i:s' ),
-				'result'           => '{}',
+				'result'           => $initial_json,
+				'return_id'        => $initial_result['return_id'] ?? null,
+				'wc_refund_id'     => $initial_result['refund_id'] ?? null,
 			)
 		);
 		$wpdb->suppress_errors( $old );

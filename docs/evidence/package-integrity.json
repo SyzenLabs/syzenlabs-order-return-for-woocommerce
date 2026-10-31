@@ -1,0 +1,24 @@
+{
+  "files": 74,
+  "sha256": "0b20edbbafb73fd0d2af94140d106badfb6065b435dc06663cf8214b20832214",
+  "source_byte_match": true,
+  "excluded_private_dev_data": true,
+  "branding_dimensions": {
+    "icon-256x256.png": [
+      256,
+      256
+    ],
+    "banner-772x250.png": [
+      772,
+      250
+    ],
+    "banner-1544x500.png": [
+      1544,
+      500
+    ],
+    "icon-128x128.png": [
+      128,
+      128
+    ]
+  }
+}

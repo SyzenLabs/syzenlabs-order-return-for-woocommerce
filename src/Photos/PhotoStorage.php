@@ -252,31 +252,59 @@ final class PhotoStorage {
 	 // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Private repeated metadata IDs are not exposed by get_post_meta().
 		return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE post_id=%d AND meta_key='_syzerma_photo' ORDER BY meta_id LIMIT 3", $return_id ) ) );
 	}
+	/** Delete only generated regular files in an independently verified owned root. */
+	public function purgeGeneratedFiles(): bool {
+		if ( ! $this->available() ) {
+			return false; }
+		foreach ( array( '/staged', '' ) as $sub ) {
+			foreach ( new \DirectoryIterator( $this->root . $sub ) as $entry ) {
+				if ( ! $entry->isLink() && $entry->isFile() && $this->validToken( $entry->getFilename() ) ) {
+					$path = $entry->getPathname();
+					wp_delete_file( $path );
+					if ( is_file( $path ) ) {
+						return false; }
+				}
+			}
+		}
+		return true;
+	}
 	public function cleanupOrphans( bool $dry_run = false ): array {
-		$eligible = array();
+		$eligible       = array();
+		$eligible_count = 0;
 		if ( ! $this->available() ) {
 			return $eligible; }
 		global $wpdb;
 		foreach ( array( '/staged', '' ) as $sub ) {
+			$key      = 'syzerma_orphan_cursor_' . substr( hash( 'sha256', $this->root . $sub ), 0, 24 );
+			$iterator = new \DirectoryIterator( $this->root . $sub );
+			$offset   = $dry_run ? 0 : max( 0, (int) get_option( $key, 0 ) );
+			try {
+				$iterator->seek( $offset );
+			} catch ( \OutOfBoundsException $error ) {
+				$iterator->rewind(); }
 			$scanned = 0;
-			foreach ( new \DirectoryIterator( $this->root . $sub ) as $entry ) {
-				if ( ++$scanned > 1000 ) {
-					break; }
-				$token = $entry->getFilename();
-				if ( ! $this->validToken( $token ) || $entry->isLink() || ! $entry->isFile() || $entry->getMTime() > time() - DAY_IN_SECONDS ) {
-					continue; }
-				if ( '' === $sub ) {
-				 // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- An old moved file is removable only when no live plugin-owned photo metadata references it.
-					$used = $wpdb->get_var( $wpdb->prepare( "SELECT m.meta_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE p.post_type='syzerma_return' AND m.meta_key='_syzerma_photo' AND m.meta_value LIKE %s LIMIT 1", '%' . $wpdb->esc_like( $token ) . '%' ) );
-					if ( $used ) {
-						continue; }
+			while ( $iterator->valid() && $scanned++ < 1000 && $eligible_count < 100 ) {
+				$token = $iterator->getFilename();
+				if ( $this->validToken( $token ) && ! $iterator->isLink() && $iterator->isFile() && $iterator->getMTime() <= time() - DAY_IN_SECONDS ) {
+					$used = false;
+					if ( '' === $sub ) {
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Current reference check before deleting an old generated private file.
+						$used = $wpdb->get_var( $wpdb->prepare( "SELECT m.meta_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE p.post_type='syzerma_return' AND m.meta_key='_syzerma_photo' AND m.meta_value LIKE %s LIMIT 1", '%' . $wpdb->esc_like( $token ) . '%' ) );
+					}
+					if ( ! $used ) {
+						$eligible[] = $token;
+						++$eligible_count;
+						if ( ! $dry_run ) {
+							wp_delete_file( $iterator->getPathname() ); }
+					}
 				}
-				$eligible[] = $token;
-				if ( ! $dry_run ) {
-					wp_delete_file( $entry->getPathname() ); }
-				if ( count( $eligible ) >= 100 ) {
-					break 2; }
+				$iterator->next();
 			}
+			// Directory changes can shift offsets; wrap at EOF so skipped entries are revisited.
+			if ( ! $dry_run ) {
+				update_option( $key, $iterator->valid() ? (int) $iterator->key() : 0, false ); }
+			if ( $eligible_count >= 100 ) {
+				break; }
 		}
 		return $eligible;
 	}

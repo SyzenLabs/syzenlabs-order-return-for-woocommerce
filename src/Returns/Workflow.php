@@ -155,6 +155,14 @@ final class Workflow {
 							)
 						)
 					);
+					$current            = $repo->find( $return_id );
+					$data               = get_post_meta( $return_id, '_syzerma_data', true );
+					$data['updated_at'] = time();
+					$repo->saveData( $return_id, $data );
+					Database::check( wp_update_post( array( 'ID' => $return_id ), true ) );
+					// New private content must have a fresh retention period, including after erasure.
+					if ( get_post_meta( $return_id, '_syzerma_anonymized', true ) ) {
+						Database::check( delete_post_meta( $return_id, '_syzerma_anonymized' ) ); }
 					return true;
 				}
 			);

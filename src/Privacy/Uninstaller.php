@@ -22,6 +22,8 @@ final class Uninstaller {
 			if ( get_metadata_by_mid( 'post', (int) $id ) ) {
 					return; }
 		}
+		if ( ! $storage->purgeGeneratedFiles() ) {
+			return; }
 		do {
 			// Private prefixed statuses are internal, so query all explicit business statuses instead of core's "any".
 			$ids = get_posts(
@@ -45,10 +47,10 @@ final class Uninstaller {
 		} while ( 100 === $batch_count );
 		foreach ( array( 'items', 'log', 'operations' ) as $table ) {
 			$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'syzerma_' . $table ) ); }
-		foreach ( array( 'syzerma_settings', 'syzerma_schema_version', 'syzerma_schema_error', 'syzerma_policy_page_id' ) as $option ) {
+		foreach ( array( 'syzerma_settings', 'syzerma_schema_version', 'syzerma_schema_error', 'syzerma_policy_page_id', 'syzerma_retention_cursor' ) as $option ) {
 			delete_option( $option ); }
 		// Merchant policy pages remain independent content, even when originally generated here.
-		$prefixes = array( 'woocommerce_syzerma_', '_transient_syzerma_', '_transient_timeout_syzerma_' );
+		$prefixes = array( 'syzerma_orphan_cursor_', 'woocommerce_syzerma_', '_transient_syzerma_', '_transient_timeout_syzerma_' );
 		foreach ( $prefixes as $prefix ) {
 			$names = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
 			foreach ( $names as $name ) {

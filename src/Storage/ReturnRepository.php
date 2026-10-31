@@ -26,6 +26,10 @@ final class ReturnRepository {
 				'query_var'           => false,
 				'supports'            => array(),
 				'can_export'          => false,
+				'capability_type'     => array( 'syzerma_return', 'syzerma_returns' ),
+				'map_meta_cap'        => false,
+				// Only custom service entry points may read or mutate return records.
+				'capabilities'        => array_fill_keys( array( 'read', 'read_post', 'edit_post', 'delete_post', 'edit_posts', 'edit_others_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'delete_private_posts', 'delete_published_posts', 'delete_others_posts', 'edit_private_posts', 'edit_published_posts', 'create_posts' ), 'do_not_allow' ),
 			)
 		);
 		foreach ( self::statuses() as $status ) {
@@ -115,6 +119,9 @@ final class ReturnRepository {
 		);
 	}
 	public function find( int $id ): ?ReturnRequest {
+		// A pre-lock read must never survive a later worker's commit in process-local caches.
+		wp_cache_delete( $id, 'posts' );
+		wp_cache_delete( $id, 'post_meta' );
 		$post = get_post( $id );
 		if ( ! $post || 'syzerma_return' !== $post->post_type ) {
 			return null; }

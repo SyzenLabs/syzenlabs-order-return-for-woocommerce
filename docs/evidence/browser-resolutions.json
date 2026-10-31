@@ -2,6 +2,7 @@
   "passed": [
     "reject",
     "manual",
+    "partial",
     "no_refund",
     "uncertain"
   ],

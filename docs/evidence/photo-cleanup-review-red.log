@@ -1,0 +1,22 @@
+> php scripts/test.php '--filter' 'PhotoCleanupReviewTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FF                                                                  2 / 2 (100%)
+
+Time: 00:17.863, Memory: 22.00 MB
+
+There were 2 failures:
+
+1) Syzerma\Tests\PhotoCleanupReviewTest::test_orphan_cleanup_eventually_moves_past_one_thousand_live_files
+Failed asserting that file "/home/sam/.cache/syzerma-order-return-tests/orphan-cursor-d17b7d32-9e70-4985-b4e8-2809375ba603/d9599d7cdc82e838bc7c2e9c846c68a458d4ce0b08a29ab2.png" does not exist.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PhotoCleanupReviewTest.php:10
+
+2) Syzerma\Tests\PhotoCleanupReviewTest::test_opt_in_uninstall_removes_generated_staged_and_orphan_files_only
+Failed asserting that file "/home/sam/.cache/syzerma-order-return-tests/private-hpos/staged/4fbbb12fee4e841499a33689e3929386519f027c695bcc94.png" does not exist.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PhotoCleanupReviewTest.php:16
+
+FAILURES!
+Tests: 2, Assertions: 4, Failures: 2.
+Script php scripts/test.php handling the test event returned with error code 1

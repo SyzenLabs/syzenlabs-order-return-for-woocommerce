@@ -6,12 +6,12 @@ Check date: 2026-10-31. All data mutations occurred in `syzerma_test_{legacy,hpo
 
 | Environment | Order storage | Result | Evidence |
 |---|---|---|---|
-| Local PHP 8.2.29 / WP 7.1.4 / WC 11.2.1 | Legacy, sync off | 62 tests / 533 assertions | evidence/matrix-legacy.log |
-| Same current versions, separate root/DB | HPOS, sync off | 62 tests / 533 assertions | evidence/matrix-hpos.log |
-| Official Local PHP 7.4.30 / WP 6.5 / WC 8.0.0 | Legacy, sync off | 62 tests / 533 assertions | evidence/matrix-minimum.log |
+| Local PHP 8.2.29 / WP 7.1.4 / WC 11.2.1 | Legacy, sync off | 73 tests / 606 assertions | evidence/matrix-legacy.log |
+| Same current versions, separate root/DB | HPOS, sync off | 73 tests / 606 assertions | evidence/matrix-hpos.log |
+| Official Local PHP 7.4.30 / WP 6.5 / WC 8.0.0 | Legacy, sync off | 73 tests / 606 assertions | evidence/matrix-minimum.log |
 | Current versions, fresh extracted ZIP | Legacy, sync off | Independent browser customer/admin/manual-refund smoke | evidence/zip-browser.log |
 
-Official current releases were checked against primary release APIs (evidence/official-release-versions.json). HPOS support was declared only after executing both storage suites. The suites cover eligibility boundaries, real variation exclusions, deleted products, historical discounts/multiple taxes/0- and 3-decimal currencies, workflow transitions, ownership, SQL rollback, locks, request/refund replay, failure after a possible gateway payment, reconciliation, seven emails, retention/privacy and opt-in uninstall preserving WC accounting. Forced schema creation failure leaves the old schema version, blocks mutations, displays a staff notice and recovers after the database problem is removed.
+Official current releases were checked against primary release APIs (evidence/official-release-versions.json). HPOS support was declared only after executing both storage suites. The final suites include all eight accepted fresh-review findings plus two related filesystem cleanup regressions and cover eligibility boundaries, real variation exclusions, deleted products, historical discounts/multiple taxes/0- and 3-decimal currencies, workflow transitions, ownership, SQL rollback, locks, request/refund replay, failure after a possible gateway payment, reconciliation, seven emails, retention/privacy and opt-in uninstall preserving WC accounting. Forced schema creation failure leaves the old schema version, blocks mutations, displays a staff notice and recovers after the database problem is removed.
 
 `composer lint` runs syntax and WPCS checks. `composer audit --locked` has no advisories or abandoned packages (evidence/composer-audit.json). No npm runtime/build tooling was introduced. GitHub source-check workflow is supplied; hosted CI was not run in this local session.
 

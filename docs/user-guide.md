@@ -30,7 +30,7 @@ Received requests offer a server-generated preview based on historical discounte
 
 “Record money already paid outside the gateway” creates a manual WooCommerce accounting record. It sends no money. The explicit already-paid checkbox is required. Never use it to promise a future payment. Successful native record creation and local linking precede the financial state change.
 
-Ambiguous errors, interrupted workers and local finalization failures retain an order hold and Received status. Do not repeat a payment. Check the actual provider and WooCommerce records. Reconciliation can link an existing matching refund after explicit financial verification, or release a hold only after verifying no payment and no matching record. It never sends money or restocks. Deleted linked refunds also require reviewed repair. Unrelated WooCommerce/plugin writers are outside the plugin’s mutex, so review new external accounting changes and refresh stale previews.
+Ambiguous errors in either refund mode, interrupted workers and local finalization failures retain an order hold and Received status. Do not repeat a payment. Check the actual provider and WooCommerce records. Reconciliation can link an existing matching refund after explicit financial verification, or release a hold only after verifying no payment and no matching record. It never sends money or restocks. If restocking may have started, check and correct partial inventory changes and explicitly confirm this before releasing a no-payment hold. Deleted linked refunds also require reviewed repair. Unrelated WooCommerce/plugin writers are outside the plugin’s mutex, so review new external accounting changes and refresh stale previews.
 
 ## Email, policy and privacy
 
@@ -38,7 +38,7 @@ Configure the seven return emails under WooCommerce → Settings → Emails. Mer
 
 Generate a policy draft from Returns → Settings. Review merchant contact placeholders, instructions, timing and local obligations before publishing. Generation reopens the linked page and never overwrites merchant edits or publishes it.
 
-WordPress Tools → Export/Erase Personal Data integrates account-owned return data. Open requests and financial holds are retained with an explanation. Eligible terminal records are anonymized and photos removed; native WooCommerce accounting is preserved. Retention defaults to 180 days after terminal resolution and can be disabled with zero. Daily bounded cleanup also removes old staged/orphan evidence. Deactivation preserves data. Uninstall preserves data by default; the explicit deletion option removes plugin-owned records/evidence/settings, leaving WooCommerce orders/refunds and the merchant policy page.
+WordPress Tools → Export/Erase Personal Data integrates account-owned return data. Open requests and financial holds are retained with an explanation. Eligible terminal records are anonymized and photos removed; native WooCommerce accounting is preserved. Retention defaults to 180 days after terminal resolution or the latest private note and can be disabled with zero. Daily bounded cleanup also removes old staged/orphan evidence. Deactivation preserves data. Uninstall preserves data by default; the explicit deletion option removes plugin-owned records/evidence/settings, leaving WooCommerce orders/refunds and the merchant policy page.
 
 ## Support and limitations
 

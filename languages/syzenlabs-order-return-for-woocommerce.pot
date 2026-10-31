@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-31T07:58:29+00:00\n"
+"POT-Creation-Date: 2026-10-31T08:25:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: syzenlabs-order-return-for-woocommerce\n"
@@ -78,14 +78,14 @@ msgstr ""
 #: src/Admin/Menu.php:12
 #: src/Admin/OrderPanel.php:24
 #: src/Frontend/AccountEndpoint.php:28
-#: templates/admin/queue.php:5
-#: templates/admin/settings.php:6
+#: templates/admin/queue.php:6
+#: templates/admin/settings.php:7
 msgid "Returns"
 msgstr ""
 
 #: src/Admin/Menu.php:14
-#: templates/admin/queue.php:6
-#: templates/admin/return-detail.php:6
+#: templates/admin/queue.php:7
+#: templates/admin/return-detail.php:7
 msgid "All returns"
 msgstr ""
 
@@ -141,20 +141,20 @@ msgid "Return / order"
 msgstr ""
 
 #: src/Admin/Queue.php:34
-#: templates/admin/return-detail.php:14
+#: templates/admin/return-detail.php:48
 msgid "Customer"
 msgstr ""
 
 #: src/Admin/Queue.php:35
-#: templates/admin/return-detail.php:8
-#: templates/myaccount/return-detail.php:10
+#: templates/admin/return-detail.php:12
+#: templates/myaccount/return-detail.php:24
 msgid "Requested products"
 msgstr ""
 
 #: src/Admin/Queue.php:36
 #: src/Privacy/Privacy.php:72
-#: templates/admin/queue.php:7
-#: templates/emails/return-status.php:7
+#: templates/admin/queue.php:12
+#: templates/emails/return-status.php:11
 msgid "Status"
 msgstr ""
 
@@ -163,7 +163,7 @@ msgid "Submitted"
 msgstr ""
 
 #: src/Admin/Queue.php:63
-#: templates/admin/return-detail.php:14
+#: templates/admin/return-detail.php:40
 msgid "Order"
 msgstr ""
 
@@ -187,11 +187,11 @@ msgstr ""
 msgid "The gateway refund was confirmed and linked."
 msgstr ""
 
-#: src/Admin/RefundPanel.php:96
+#: src/Admin/RefundPanel.php:99
 msgid "Operation does not match this return."
 msgstr ""
 
-#: src/Admin/RefundPanel.php:105
+#: src/Admin/RefundPanel.php:108
 msgid "Reconciliation saved. No new gateway payment or restock was performed."
 msgstr ""
 
@@ -436,14 +436,14 @@ msgid "Return ID"
 msgstr ""
 
 #: src/Privacy/Privacy.php:68
-#: templates/admin/queue.php:7
+#: templates/admin/queue.php:12
 msgid "Order ID"
 msgstr ""
 
 #: src/Privacy/Privacy.php:76
-#: templates/admin/return-detail.php:8
-#: templates/emails/return-status.php:8
-#: templates/myaccount/return-detail.php:10
+#: templates/admin/return-detail.php:16
+#: templates/emails/return-status.php:16
+#: templates/myaccount/return-detail.php:30
 msgid "Reason"
 msgstr ""
 
@@ -451,9 +451,8 @@ msgstr ""
 msgid "Customer notes"
 msgstr ""
 
-#. translators: %d: photo position.
 #: src/Privacy/Privacy.php:84
-#: templates/admin/return-detail.php:10
+#: templates/admin/return-detail.php:28
 msgid "Resolution"
 msgstr ""
 
@@ -489,23 +488,32 @@ msgstr ""
 msgid "Order permission and explicit financial confirmation are required."
 msgstr ""
 
-#: src/Refunds/Reconciler.php:105
+#: src/Refunds/Reconciler.php:104
+#: src/Refunds/Reconciler.php:136
+msgid "Operation changed. Reload before reconciling."
+msgstr ""
+
+#: src/Refunds/Reconciler.php:108
 msgid "No matching refund with the confirmed financial outcome was found. Order, products, quantities, amount, tax and currency must all agree."
 msgstr ""
 
-#: src/Refunds/Reconciler.php:125
+#: src/Refunds/Reconciler.php:128
 msgid "Verify with the gateway that no payment occurred before releasing this hold."
 msgstr ""
 
-#: src/Refunds/Reconciler.php:133
+#: src/Refunds/Reconciler.php:138
+msgid "Check and correct any partial stock changes before releasing this hold."
+msgstr ""
+
+#: src/Refunds/Reconciler.php:141
 msgid "A previously confirmed refund must be repaired with a verified matching record; its financial history cannot be cleared as no payment."
 msgstr ""
 
-#: src/Refunds/Reconciler.php:136
+#: src/Refunds/Reconciler.php:144
 msgid "A matching WooCommerce refund exists. Review and reconcile that record instead."
 msgstr ""
 
-#: src/Refunds/Reconciler.php:148
+#: src/Refunds/Reconciler.php:156
 msgid "Staff verified with the gateway that no payment occurred. The operation hold was released."
 msgstr ""
 
@@ -537,40 +545,40 @@ msgstr ""
 msgid "The original gateway does not support automatic refunds. Handle the payment separately, then record an externally paid refund."
 msgstr ""
 
-#: src/Refunds/RefundService.php:119
+#: src/Refunds/RefundService.php:132
 msgid "WooCommerce reported an error after a possible gateway attempt. The return remains Received. Verify the gateway outcome and reconcile before any further refund."
 msgstr ""
 
-#: src/Refunds/RefundService.php:119
-msgid "The manual refund record could not be created. Review the order before retrying."
+#: src/Refunds/RefundService.php:132
+msgid "The manual refund outcome is unresolved. Review WooCommerce accounting and any stock changes, then reconcile before retrying."
 msgstr ""
 
-#: src/Refunds/RefundService.php:126
+#: src/Refunds/RefundService.php:139
 msgid "The WooCommerce refund exists, but local finalization failed. Do not send another payment. Reconcile the existing refund."
 msgstr ""
 
-#: src/Refunds/RefundService.php:131
+#: src/Refunds/RefundService.php:144
 msgid "The operation did not finish normally. Review the order and operation history before retrying."
 msgstr ""
 
-#: src/Refunds/RefundService.php:143
+#: src/Refunds/RefundService.php:156
 msgid "A verified refund record and order permission are required."
 msgstr ""
 
-#: src/Refunds/RefundService.php:146
+#: src/Refunds/RefundService.php:159
 msgid "Refund identity or financial outcome does not match."
 msgstr ""
 
-#: src/Refunds/RefundService.php:174
+#: src/Refunds/RefundService.php:187
 msgid "Staff repaired the deleted financial record using a verified matching existing refund. No new payment or restock was made."
 msgstr ""
 
-#: src/Refunds/RefundService.php:215
+#: src/Refunds/RefundService.php:228
 msgid "The merchant recorded an externally paid refund."
 msgstr ""
 
-#: src/Refunds/RefundService.php:215
-#: templates/myaccount/return-detail.php:9
+#: src/Refunds/RefundService.php:228
+#: templates/myaccount/return-detail.php:19
 msgid "The gateway refund was confirmed."
 msgstr ""
 
@@ -734,11 +742,15 @@ msgstr ""
 msgid "Invalid operation or unavailable storage."
 msgstr ""
 
-#: src/Storage/OperationStore.php:22
+#: src/Storage/OperationStore.php:19
+msgid "Invalid recovery payload."
+msgstr ""
+
+#: src/Storage/OperationStore.php:26
 msgid "This command key was already used for a different action."
 msgstr ""
 
-#: src/Storage/OperationStore.php:43
+#: src/Storage/OperationStore.php:49
 msgid "This order has an active or unresolved operation. Staff must review its operation history."
 msgstr ""
 
@@ -755,12 +767,12 @@ msgid "Close"
 msgstr ""
 
 #: src/Support/Assets.php:27
-#: templates/myaccount/returns-list.php:9
+#: templates/myaccount/returns-list.php:24
 msgid "Previous"
 msgstr ""
 
 #: src/Support/Assets.php:28
-#: templates/myaccount/returns-list.php:9
+#: templates/myaccount/returns-list.php:28
 msgid "Next"
 msgstr ""
 
@@ -796,692 +808,692 @@ msgstr ""
 msgid "Refunded"
 msgstr ""
 
-#: templates/admin/communications.php:5
+#: templates/admin/communications.php:6
 msgid "Communication log"
 msgstr ""
 
-#: templates/admin/communications.php:5
+#: templates/admin/communications.php:6
 msgid "Sent means accepted by the mail layer. It does not prove inbox delivery. Review running/unknown outcomes before manually resending."
 msgstr ""
 
-#: templates/admin/communications.php:6
+#: templates/admin/communications.php:10
 msgid "No notification attempts recorded."
 msgstr ""
 
-#: templates/admin/communications.php:8
+#: templates/admin/communications.php:20
 msgid "Sent (mail layer accepted)"
 msgstr ""
 
-#: templates/admin/communications.php:8
+#: templates/admin/communications.php:21
 msgid "Failed"
 msgstr ""
 
-#: templates/admin/communications.php:8
+#: templates/admin/communications.php:22
 msgid "Disabled"
 msgstr ""
 
-#: templates/admin/communications.php:8
+#: templates/admin/communications.php:23
 msgid "Running / outcome not confirmed"
 msgstr ""
 
-#: templates/admin/communications.php:8
+#: templates/admin/communications.php:25
 msgid "Unknown"
 msgstr ""
 
-#: templates/admin/communications.php:9
+#: templates/admin/communications.php:31
 msgid "Resend this notification? This does not repeat the return action or payment."
 msgstr ""
 
-#: templates/admin/communications.php:9
+#: templates/admin/communications.php:31
 msgid "Resend email"
 msgstr ""
 
-#: templates/admin/queue.php:5
+#: templates/admin/queue.php:6
 msgid "Syzenlabs Order Return"
 msgstr ""
 
-#: templates/admin/queue.php:5
+#: templates/admin/queue.php:6
 msgid "Review customer requests and manage the next step."
 msgstr ""
 
-#: templates/admin/queue.php:5
+#: templates/admin/queue.php:6
 msgid "Settings & policy"
 msgstr ""
 
-#: templates/admin/queue.php:6
+#: templates/admin/queue.php:7
 msgid "Return statuses"
 msgstr ""
 
-#: templates/admin/queue.php:7
+#: templates/admin/queue.php:12
 msgid "Search RMA or customer"
 msgstr ""
 
-#: templates/admin/queue.php:7
+#: templates/admin/queue.php:12
 msgid "Customer ID"
 msgstr ""
 
-#: templates/admin/queue.php:7
+#: templates/admin/queue.php:12
 msgid "All statuses"
 msgstr ""
 
-#: templates/admin/queue.php:7
+#: templates/admin/queue.php:16
 msgid "Filter returns"
 msgstr ""
 
-#: templates/admin/queue.php:8
+#: templates/admin/queue.php:17
 msgid "Apply this decision to the selected returns?"
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "Bulk decision"
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "Select a decision"
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "Approve selected"
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "Reject selected"
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "Shared public rejection reason (required for rejection)"
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "I reviewed the selected returns and confirm this decision."
 msgstr ""
 
-#: templates/admin/queue.php:9
+#: templates/admin/queue.php:18
 msgid "Apply bulk decision"
 msgstr ""
 
-#: templates/admin/reconciliation.php:5
+#: templates/admin/reconciliation.php:6
 msgid "Reconcile uncertain refund"
 msgstr ""
 
-#: templates/admin/reconciliation.php:5
+#: templates/admin/reconciliation.php:6
 msgid "Check the original gateway and the WooCommerce order. A matching record alone does not prove money moved. Linking never sends money or restocks."
 msgstr ""
 
-#: templates/admin/reconciliation.php:6
+#: templates/admin/reconciliation.php:10
 msgid "Matching WooCommerce records:"
 msgstr ""
 
-#: templates/admin/reconciliation.php:6
+#: templates/admin/reconciliation.php:14
 msgid "None found."
 msgstr ""
 
-#: templates/admin/reconciliation.php:7
+#: templates/admin/reconciliation.php:15
 msgid "If money was paid but its refund record is missing, create a matching manual refund in WooCommerce without sending another payment, then link it as externally paid. Verify every amount, tax rate and product quantity."
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:16
 msgid "Save the verified financial outcome?"
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:16
 msgid "Existing WooCommerce refund ID (for linking)"
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:16
 msgid "Verified financial outcome"
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:16
 msgid "I verified this gateway payment and matching gateway-confirmed refund record"
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
-#: templates/admin/refund-panel.php:13
+#: templates/admin/reconciliation.php:16
+#: templates/admin/refund-panel.php:34
 msgid "I have already refunded this amount outside the payment gateway"
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:16
 msgid "I verified with the gateway that no payment occurred and no matching refund record exists"
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:16
 msgid "I checked the order, lines, amount, tax, currency and actual financial outcome."
 msgstr ""
 
-#: templates/admin/reconciliation.php:8
+#: templates/admin/reconciliation.php:20
+msgid "I checked and corrected any stock changes before releasing this hold."
+msgstr ""
+
+#: templates/admin/reconciliation.php:20
 msgid "Save reconciliation"
 msgstr ""
 
-#: templates/admin/refund-panel.php:6
+#: templates/admin/refund-panel.php:7
 msgid "Review refund"
 msgstr ""
 
-#: templates/admin/refund-panel.php:6
+#: templates/admin/refund-panel.php:7
 msgid "Refund selected product amounts and recorded taxes only. Shipping and fees are excluded."
 msgstr ""
 
-#: templates/admin/refund-panel.php:7
+#: templates/admin/refund-panel.php:11
 msgid "WooCommerce refund records changed outside this return. Review the order and a fresh preview before proceeding."
 msgstr ""
 
-#: templates/admin/refund-panel.php:9
+#: templates/admin/refund-panel.php:21
 msgid "Confirm this explicit financial command?"
 msgstr ""
 
-#: templates/admin/refund-panel.php:10
+#: templates/admin/refund-panel.php:25
 msgid "Confirm reviewed amount"
 msgstr ""
 
-#: templates/admin/refund-panel.php:10
-#: templates/admin/refund-panel.php:13
+#: templates/admin/refund-panel.php:25
+#: templates/admin/refund-panel.php:34
 msgid "Record externally paid refund"
 msgstr ""
 
-#: templates/admin/refund-panel.php:10
+#: templates/admin/refund-panel.php:25
 msgid "Refund through original gateway"
 msgstr ""
 
-#: templates/admin/refund-panel.php:11
+#: templates/admin/refund-panel.php:29
 msgid "recorded tax"
 msgstr ""
 
-#: templates/admin/refund-panel.php:12
+#: templates/admin/refund-panel.php:30
 msgid "Restock selected: yes"
 msgstr ""
 
-#: templates/admin/refund-panel.php:12
+#: templates/admin/refund-panel.php:30
 msgid "Restock selected: no"
 msgstr ""
 
-#: templates/admin/refund-panel.php:13
+#: templates/admin/refund-panel.php:34
 msgid "Process gateway refund"
 msgstr ""
 
-#: templates/admin/refund-panel.php:13
+#: templates/admin/refund-panel.php:34
 msgid "Cancel preview"
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:43
 msgid "Refund amount excluding tax"
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:43
 msgid "Refund method"
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:43
 msgid "Original payment gateway"
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:43
 msgid "Record money already paid outside the gateway"
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:47
 msgid "Automatic refunds are unavailable for this order’s gateway."
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:47
 msgid "Restock selected returned units once with this refund"
 msgstr ""
 
-#: templates/admin/refund-panel.php:14
+#: templates/admin/refund-panel.php:47
 msgid "Preview refund"
 msgstr ""
 
-#: templates/admin/return-detail.php:6
-#: templates/myaccount/return-detail.php:6
+#: templates/admin/return-detail.php:7
+#: templates/myaccount/return-detail.php:7
 msgid "Return request"
 msgstr ""
 
-#: templates/admin/return-detail.php:7
+#: templates/admin/return-detail.php:11
 msgid "Order operation requires review"
 msgstr ""
 
-#: templates/admin/return-detail.php:7
+#: templates/admin/return-detail.php:11
 msgid "The business status is unchanged. Do not issue another payment while this operation is unresolved."
 msgstr ""
 
 #. translators: %d: photo position.
-#: templates/admin/return-detail.php:9
-#: templates/myaccount/return-detail.php:12
+#: templates/admin/return-detail.php:24
+#: templates/myaccount/return-detail.php:46
 #, php-format
 msgid "Return evidence photo %d"
 msgstr ""
 
-#. translators: %d: photo position.
-#: templates/admin/return-detail.php:10
+#: templates/admin/return-detail.php:32
 msgid "Linked WooCommerce refund"
 msgstr ""
 
-#. translators: %d: photo position.
-#: templates/admin/return-detail.php:10
+#: templates/admin/return-detail.php:32
 msgid "Externally paid"
 msgstr ""
 
-#. translators: %d: photo position.
-#: templates/admin/return-detail.php:10
+#: templates/admin/return-detail.php:32
 msgid "Gateway confirmed"
 msgstr ""
 
-#: templates/admin/return-detail.php:12
+#: templates/admin/return-detail.php:34
 msgid "Timeline & internal notes"
 msgstr ""
 
-#: templates/admin/return-detail.php:12
+#: templates/admin/return-detail.php:38
 msgid "Staff note"
 msgstr ""
 
-#: templates/admin/return-detail.php:12
+#: templates/admin/return-detail.php:38
 msgid "Private"
 msgstr ""
 
-#: templates/admin/return-detail.php:12
+#: templates/admin/return-detail.php:38
 msgid "Customer visible"
 msgstr ""
 
-#: templates/admin/return-detail.php:13
+#: templates/admin/return-detail.php:39
 msgid "Add private staff note"
 msgstr ""
 
-#: templates/admin/return-detail.php:13
+#: templates/admin/return-detail.php:39
 msgid "Save private note"
 msgstr ""
 
-#: templates/admin/return-detail.php:14
+#: templates/admin/return-detail.php:40
 msgid "Order & customer"
 msgstr ""
 
-#: templates/admin/return-detail.php:14
+#: templates/admin/return-detail.php:48
 msgid "Order unavailable"
 msgstr ""
 
-#: templates/admin/return-detail.php:15
+#: templates/admin/return-detail.php:49
 msgid "Next action"
 msgstr ""
 
-#: templates/admin/return-detail.php:15
+#: templates/admin/return-detail.php:53
 msgid "This return is resolved. You can still add private notes."
 msgstr ""
 
-#: templates/admin/return-detail.php:17
+#: templates/admin/return-detail.php:57
 msgid "Approve return"
 msgstr ""
 
-#: templates/admin/return-detail.php:17
+#: templates/admin/return-detail.php:58
 msgid "Reject return"
 msgstr ""
 
-#: templates/admin/return-detail.php:17
+#: templates/admin/return-detail.php:59
 msgid "Mark received"
 msgstr ""
 
-#: templates/admin/return-detail.php:17
+#: templates/admin/return-detail.php:60
 msgid "Close without refund"
 msgstr ""
 
-#: templates/admin/return-detail.php:17
+#: templates/admin/return-detail.php:60
 msgid "Complete return"
 msgstr ""
 
-#: templates/admin/return-detail.php:19
+#: templates/admin/return-detail.php:67
 msgid "Public rejection reason"
 msgstr ""
 
-#: templates/admin/return-detail.php:19
+#: templates/admin/return-detail.php:67
 msgid "Public no-refund resolution"
 msgstr ""
 
-#: templates/admin/return-detail.php:20
+#: templates/admin/return-detail.php:71
 msgid "Approval sends return instructions only. Mark received after the products arrive."
 msgstr ""
 
-#: templates/admin/return-detail.php:21
+#: templates/admin/return-detail.php:75
 msgid "Approved instructions"
 msgstr ""
 
-#: templates/admin/settings.php:6
+#: templates/admin/settings.php:7
 msgid "Settings & return policy"
 msgstr ""
 
-#: templates/admin/settings.php:6
+#: templates/admin/settings.php:7
 msgid "Manage return eligibility, reasons, instructions and customer data."
 msgstr ""
 
-#: templates/admin/settings.php:8
+#: templates/admin/settings.php:12
 msgid "Settings sections"
 msgstr ""
 
-#: templates/admin/settings.php:9
+#: templates/admin/settings.php:15
 msgid "General"
 msgstr ""
 
-#: templates/admin/settings.php:9
+#: templates/admin/settings.php:16
 msgid "Reasons"
 msgstr ""
 
-#: templates/admin/settings.php:9
+#: templates/admin/settings.php:17
 msgid "Instructions"
 msgstr ""
 
-#: templates/admin/settings.php:9
+#: templates/admin/settings.php:18
 msgid "Photos"
 msgstr ""
 
-#: templates/admin/settings.php:9
-#: templates/admin/settings.php:26
+#: templates/admin/settings.php:19
+#: templates/admin/settings.php:62
 msgid "Notifications"
 msgstr ""
 
-#: templates/admin/settings.php:9
-#: templates/admin/settings.php:29
+#: templates/admin/settings.php:20
+#: templates/admin/settings.php:65
 msgid "Return policy"
 msgstr ""
 
-#: templates/admin/settings.php:9
-#: templates/admin/settings.php:27
+#: templates/admin/settings.php:21
+#: templates/admin/settings.php:63
 msgid "Privacy & data"
 msgstr ""
 
-#: templates/admin/settings.php:14
+#: templates/admin/settings.php:28
 msgid "Return eligibility"
 msgstr ""
 
-#: templates/admin/settings.php:15
+#: templates/admin/settings.php:29
 msgid "Return window starts from"
 msgstr ""
 
-#: templates/admin/settings.php:16
+#: templates/admin/settings.php:32
 msgid "Order created date and time"
 msgstr ""
 
-#: templates/admin/settings.php:16
+#: templates/admin/settings.php:33
 msgid "Merchant-recorded delivery date"
 msgstr ""
 
-#: templates/admin/settings.php:17
+#: templates/admin/settings.php:37
 msgid "Delivery mode requires the delivery timestamp recorded on the order. Missing dates are never inferred from order completion."
 msgstr ""
 
-#: templates/admin/settings.php:18
+#: templates/admin/settings.php:38
 msgid "Return window (1–365 days)"
 msgstr ""
 
-#: templates/admin/settings.php:19
+#: templates/admin/settings.php:39
 msgid "Eligible order statuses"
 msgstr ""
 
-#: templates/admin/settings.php:21
+#: templates/admin/settings.php:44
 msgid "Dates are displayed in the store timezone."
 msgstr ""
 
-#: templates/admin/settings.php:22
+#: templates/admin/settings.php:45
 msgid "Return reasons"
 msgstr ""
 
-#: templates/admin/settings.php:22
+#: templates/admin/settings.php:45
 msgid "One reason per line. Add, delete or rearrange lines to change the list."
 msgstr ""
 
-#: templates/admin/settings.php:22
+#: templates/admin/settings.php:45
 msgid "Customers choose one reason for their whole request. Existing requests keep their original reason."
 msgstr ""
 
-#: templates/admin/settings.php:23
+#: templates/admin/settings.php:46
 msgid "Return instructions"
 msgstr ""
 
-#: templates/admin/settings.php:23
+#: templates/admin/settings.php:46
 msgid "Merchant return address"
 msgstr ""
 
-#: templates/admin/settings.php:24
+#: templates/admin/settings.php:47
 msgid "Instructions shown after approval"
 msgstr ""
 
-#: templates/admin/settings.php:24
+#: templates/admin/settings.php:60
 msgid "Approval sends instructions only. It does not issue a payment."
 msgstr ""
 
-#: templates/admin/settings.php:25
-#: templates/myaccount/return-detail.php:12
+#: templates/admin/settings.php:61
+#: templates/myaccount/return-detail.php:42
 msgid "Photo evidence"
 msgstr ""
 
-#: templates/admin/settings.php:25
+#: templates/admin/settings.php:61
 msgid "Allow up to three optional photos per request"
 msgstr ""
 
-#: templates/admin/settings.php:25
+#: templates/admin/settings.php:61
 msgid "JPEG, PNG or WebP; at most 2 MiB and 20 megapixels per image. Private storage outside the public document root is required."
 msgstr ""
 
-#: templates/admin/settings.php:26
+#: templates/admin/settings.php:62
 msgid "Configure the seven return emails in WooCommerce"
 msgstr ""
 
-#: templates/admin/settings.php:27
+#: templates/admin/settings.php:63
 msgid "Delete terminal evidence and notes after days (0 disables cleanup)"
 msgstr ""
 
-#: templates/admin/settings.php:27
+#: templates/admin/settings.php:63
 msgid "Open and unresolved returns are protected. Financial links remain. Hosting backups require separate handling."
 msgstr ""
 
-#: templates/admin/settings.php:27
+#: templates/admin/settings.php:63
 msgid "Delete plugin-owned data when uninstalling (orders and refunds are preserved)"
 msgstr ""
 
-#: templates/admin/settings.php:27
+#: templates/admin/settings.php:63
 msgid "Export personal data"
 msgstr ""
 
-#: templates/admin/settings.php:27
+#: templates/admin/settings.php:63
 msgid "Erase personal data"
 msgstr ""
 
-#: templates/admin/settings.php:28
+#: templates/admin/settings.php:64
 msgid "Save settings"
 msgstr ""
 
-#: templates/emails/return-status.php:9
-#: templates/myaccount/return-detail.php:11
+#: templates/emails/return-status.php:20
+#: templates/myaccount/return-detail.php:38
 msgid "Merchant return instructions"
 msgstr ""
 
-#: templates/emails/return-status.php:12
+#: templates/emails/return-status.php:32
 msgid "Externally paid refund recorded"
 msgstr ""
 
-#: templates/emails/return-status.php:12
+#: templates/emails/return-status.php:32
 msgid "Gateway refund confirmed"
 msgstr ""
 
-#: templates/emails/return-status.php:13
+#: templates/emails/return-status.php:33
 msgid "View return"
 msgstr ""
 
-#: templates/myaccount/return-detail.php:6
-#: templates/myaccount/return-form.php:6
-#: templates/myaccount/returns-list.php:6
+#: templates/myaccount/return-detail.php:7
+#: templates/myaccount/return-form.php:7
+#: templates/myaccount/returns-list.php:7
 msgid "Your returns"
 msgstr ""
 
-#: templates/myaccount/return-detail.php:7
+#: templates/myaccount/return-detail.php:11
 msgid "Pending merchant review. Wait for approval and return instructions before sending your products."
 msgstr ""
 
-#: templates/myaccount/return-detail.php:8
+#: templates/myaccount/return-detail.php:15
 msgid "Return rejected"
 msgstr ""
 
-#: templates/myaccount/return-detail.php:9
+#: templates/myaccount/return-detail.php:19
 msgid "The merchant recorded a refund paid outside the gateway."
 msgstr ""
 
-#: templates/myaccount/return-detail.php:9
+#: templates/myaccount/return-detail.php:23
 msgid "Closed without a refund."
 msgstr ""
 
-#: templates/myaccount/return-detail.php:10
+#: templates/myaccount/return-detail.php:30
 msgid "Maximum product refund subject to review; shipping and fees are excluded:"
 msgstr ""
 
 #. translators: %d: photo position.
-#: templates/myaccount/return-detail.php:13
+#: templates/myaccount/return-detail.php:47
 msgid "Return timeline"
 msgstr ""
 
-#: templates/myaccount/return-form.php:7
+#: templates/myaccount/return-form.php:8
 msgid "Request a return"
 msgstr ""
 
-#: templates/myaccount/return-form.php:7
+#: templates/myaccount/return-form.php:8
 msgid "Select products, tell us why and submit for merchant review."
 msgstr ""
 
-#: templates/myaccount/return-form.php:8
+#: templates/myaccount/return-form.php:9
 msgid "Return window ends:"
 msgstr ""
 
-#: templates/myaccount/return-form.php:9
+#: templates/myaccount/return-form.php:10
 msgid "Select at least one product line."
 msgstr ""
 
-#: templates/myaccount/return-form.php:11
+#: templates/myaccount/return-form.php:12
 msgid "Products to return"
 msgstr ""
 
-#: templates/myaccount/return-form.php:11
+#: templates/myaccount/return-form.php:12
 msgid "Each selection includes all remaining returnable units of that product line."
 msgstr ""
 
-#: templates/myaccount/return-form.php:13
+#: templates/myaccount/return-form.php:17
 msgid "Reason for this return"
 msgstr ""
 
-#: templates/myaccount/return-form.php:13
+#: templates/myaccount/return-form.php:17
 msgid "Select a reason"
 msgstr ""
 
-#: templates/myaccount/return-form.php:14
+#: templates/myaccount/return-form.php:22
 msgid "Additional notes (optional)"
 msgstr ""
 
-#: templates/myaccount/return-form.php:14
+#: templates/myaccount/return-form.php:22
 msgid "Up to 5,000 characters. Avoid payment details or other sensitive information."
 msgstr ""
 
-#: templates/myaccount/return-form.php:15
+#: templates/myaccount/return-form.php:26
 msgid "Photo evidence (optional)"
 msgstr ""
 
-#: templates/myaccount/return-form.php:15
+#: templates/myaccount/return-form.php:26
 msgid "Choose up to three photos within the upload limit."
 msgstr ""
 
-#: templates/myaccount/return-form.php:15
+#: templates/myaccount/return-form.php:26
 msgid "Up to three JPEG, PNG or WebP images. Each must fit the lower of 2 MiB and the host limit, and 20 megapixels. Only you and authorized staff can view them."
 msgstr ""
 
-#: templates/myaccount/return-form.php:16
+#: templates/myaccount/return-form.php:30
 msgid "Photo uploads are temporarily unavailable. You can submit your return without photos."
 msgstr ""
 
-#: templates/myaccount/return-form.php:17
+#: templates/myaccount/return-form.php:31
 msgid "Submitting a request does not guarantee approval or a refund. The merchant will review your return."
 msgstr ""
 
-#: templates/myaccount/return-form.php:17
+#: templates/myaccount/return-form.php:31
 msgid "Submit return request"
 msgstr ""
 
-#: templates/myaccount/returns-list.php:6
+#: templates/myaccount/returns-list.php:7
 msgid "Review the status and next steps for your return requests."
 msgstr ""
 
-#: templates/myaccount/returns-list.php:6
+#: templates/myaccount/returns-list.php:7
 msgid "View orders"
 msgstr ""
 
-#: templates/myaccount/returns-list.php:7
+#: templates/myaccount/returns-list.php:11
 msgid "No returns found"
 msgstr ""
 
-#: templates/myaccount/returns-list.php:7
+#: templates/myaccount/returns-list.php:11
 msgid "Eligible orders offer a Request return action in your order history."
 msgstr ""
 
-#: templates/myaccount/returns-list.php:9
+#: templates/myaccount/returns-list.php:20
 msgid "Returns pages"
 msgstr ""
 
-#: templates/policy/return-policy.php:5
+#: templates/policy/return-policy.php:6
 msgid "Return requests"
 msgstr ""
 
 #. translators: 1: window days, 2: basis description.
-#: templates/policy/return-policy.php:6
+#: templates/policy/return-policy.php:7
 #, php-format
 msgid "You may request a return of eligible products within %1$d days of %2$s."
 msgstr ""
 
 #. translators: 1: window days, 2: basis description.
-#: templates/policy/return-policy.php:6
+#: templates/policy/return-policy.php:7
 msgid "the delivery date recorded by our staff"
 msgstr ""
 
 #. translators: 1: window days, 2: basis description.
-#: templates/policy/return-policy.php:6
+#: templates/policy/return-policy.php:7
 msgid "the order-created date and time"
 msgstr ""
 
-#. translators: 1: window days, 2: basis description.
-#: templates/policy/return-policy.php:7
+#: templates/policy/return-policy.php:11
 msgid "Self-service returns require a recorded delivery date. Contact us if delivery information is missing."
 msgstr ""
 
-#: templates/policy/return-policy.php:8
+#: templates/policy/return-policy.php:12
 msgid "Sign in to My Account, open an eligible order and choose Request return. Select the product lines, choose one reason and add any helpful notes. Each selected line includes all remaining returnable units. Guest customers should contact the store for assistance."
 msgstr ""
 
-#: templates/policy/return-policy.php:9
+#: templates/policy/return-policy.php:13
 msgid "Products marked not returnable are excluded. We review each request before approval. Wait for our approval and instructions before sending goods. Approval and receipt do not guarantee a refund."
 msgstr ""
 
-#: templates/policy/return-policy.php:10
+#: templates/policy/return-policy.php:14
 msgid "Sending approved returns"
 msgstr ""
 
-#: templates/policy/return-policy.php:11
+#: templates/policy/return-policy.php:22
 msgid "[Merchant: add your return address before publishing.]"
 msgstr ""
 
-#: templates/policy/return-policy.php:13
+#: templates/policy/return-policy.php:24
 msgid "Refund review"
 msgstr ""
 
-#: templates/policy/return-policy.php:13
+#: templates/policy/return-policy.php:24
 msgid "After goods are marked received, we review the paid product amounts and their recorded taxes. Shipping and fees are not included in the self-service return refund. A refund may be reduced after review. We communicate the actual refund or a public no-refund resolution in your return history. Payment timing depends on the original gateway or the separate payment method used by the store."
 msgstr ""
 
-#: templates/policy/return-policy.php:14
+#: templates/policy/return-policy.php:25
 msgid "Photos and personal data"
 msgstr ""
 
-#: templates/policy/return-policy.php:14
+#: templates/policy/return-policy.php:25
 msgid "Optional evidence photos are stored privately and are available only to the request owner and authorized store staff. Return information is used to process requests, maintain their history and notify you. See our privacy policy for retention and personal-data requests."
 msgstr ""
 
-#: templates/policy/return-policy.php:15
+#: templates/policy/return-policy.php:26
 msgid "Contact"
 msgstr ""
 
-#: templates/policy/return-policy.php:15
+#: templates/policy/return-policy.php:26
 msgid "[Merchant: add your support email or contact-page link before publishing.]"
 msgstr ""
 
-#: templates/policy/return-policy.php:16
+#: templates/policy/return-policy.php:27
 msgid "Merchant review required: this draft describes the configured return workflow. Review and adapt it for your products, store practices and applicable obligations before publication."
 msgstr ""

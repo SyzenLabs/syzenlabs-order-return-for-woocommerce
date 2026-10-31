@@ -30,7 +30,7 @@ Execution authority: user requested the full plan, H01–H10, tests, commits and
 8. Complete; see task evidence and commit range below.
 9. Complete; see task evidence and commit range below.
 10. Complete; see task evidence and commit range below.
-11. Release verification passed; final review pending.
+11. Complete: implementation, final review fixes, runtime/browser verification and installable ZIP.
 
 - Ruling: continue directly on master — latest user instruction overrides the earlier feature-branch request — implementation commits will be on master; baseline documentation remains recoverable.
 
@@ -153,3 +153,20 @@ Task 10: complete (commits dcf2056..aca76ae, tests: scripts/local-run composer t
 
 - H01–H10 acceptance mapping is in docs/handoff-acceptance.md. Native order/product editor adapters have service/integration coverage; exhaustive browser editing certification across both legacy/HPOS host editors is not claimed.
 Task 11: complete (commits aca76ae..d87eae2, tests: scripts/local-run composer test → OK (62 tests, 533 assertions))
+
+### Final whole-branch review and one fix pass
+
+- Fresh gpt-6-astra review of b91b779..6de790e identified C1 plus I1–I7. Accepted all eight. No minors were deferred. Full findings, triggers and fixes are in docs/final-review.md.
+- RED: reproduced seven current-runtime failures, minimum-WC native zero-tax failure, and a separate-process warmed native-cache failure. Added actual XML-RPC Editor/customer CRUD/list denial, deterministic delayed-lock interleaving, editable partial-refund UI, native stock mutation failure, post-erasure notes/idempotency, JPY zero-rate execution, claim-insert crash and protected-batch traversal tests.
+- Initial GREEN: 9 regressions / 51 assertions on current and minimum runtimes; extended generic-route assertions are included in the final full-suite matrix.
+- Generic CPT CRUD now fails closed even for administrators; custom return adapters retain their explicit authorization. Return and native financial reads clear pre-lock caches; reconciliation refreshes operation state inside its mutex. Recovery identity is atomic with claim insertion and native-start staging precedes effects.
+- Ruling: treat manual native errors as uncertain too, and require explicit stock verification/correction for restock-hold release — native WC can mutate stock before returning an error — more errors require staff reconciliation, preventing automatic duplicate inventory changes.
+- Ruling: requeue newly added staff notes after anonymization and measure their retention from the latest note — terminal notes remain an authorized feature — adding notes can extend retention of that new content; prior erased identity stays erased.
+- Final: Ruling: retain the documented external-provider/SMTP/host/unrelated-writer boundaries declined by the reviewer — these need merchant-specific external acceptance rather than fabricated local passes — deployment may require further integration work. Every plugin-controlled Critical/Important finding was accepted and fixed.
+- During full-suite verification, preserved business versions for private-note-only updates (retention timestamps still refresh) and normalized retention page IDs to integers to keep the existing callback contract. Count-sensitive old RED fixtures were cleared only in the named disposable DBs; native WC accounting was retained. Filtered workflow/privacy/review regressions then passed 20 tests / 233 assertions.
+- Related self-audit extension to I7: two additional RED cases showed filesystem cleanup starvation behind 1,000 live files and generated staged/orphan bytes remaining after opt-in uninstall. Added bounded per-root continuation/wrap and verified-owner generated-file purging that preserves unrelated filenames. These are part of the same final fix pass, not findings attributed to the fresh reviewer.
+
+- Final verification: legacy/current PHP 8.2.29, HPOS/current without sync, and minimum PHP 7.4.30/WP 6.5/WC 8.0 each passed **73 tests / 606 assertions**. Full final matrix logs are tracked. Lint exits 0; Composer audit has zero advisories/abandoned packages. Final extracted package Plugin Check has 0 errors and 33 reviewed template-local/native-hook prefix warnings.
+- Final browser evidence: gateway completion; reject; externally paid/manual accounting; valid lower partial refund after an amount-only native refund; no-refund completion; uncertain/reconciliation; owner/foreign photo checks; parallel persisted one-reservation/decision/refund assertions. The final extracted ZIP independently passed no-JS customer/photos, staff approval/receipt and manual record/completion without Composer/Node.
+- Final package: 74 allowlisted files, 117097 bytes, SHA-256 0b20edbbafb73fd0d2af94140d106badfb6065b435dc06663cf8214b20832214. Byte equality with tracked runtime source and expected branding dimensions verified. No publishing, remote push or activation on the merchant site's DB was performed.
+- Deferred minors: none. Real provider settlement, human screen-reader review, SMTP delivery, other PHP/host cells and publication identity remain explicitly unexecuted external acceptance items, not fabricated passes.

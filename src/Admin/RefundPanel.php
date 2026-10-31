@@ -82,6 +82,9 @@ final class RefundPanel {
 		$gateways          = WC()->payment_gateways()->payment_gateways();
 		$gateway           = $order ? ( $gateways[ $order->get_payment_method() ] ?? null ) : null;
 		$gateway_available = $gateway && $gateway->supports( 'refunds' );
+		$amount_error      = is_wp_error( $quote ) && 'amount' === $quote->get_error_code();
+		$quote_lines       = is_wp_error( $quote ) ? array() : $quote->getLines();
+		$decimals          = \Syzerma\Refunds\Money::decimals( $view['currency'] );
 		require SYZERMA_DIR . 'templates/admin/refund-panel.php';
 	}
 	private function recovery( array $view ): void {
@@ -96,7 +99,7 @@ final class RefundPanel {
 			( new Actions() )->finish( __( 'Operation does not match this return.', 'syzenlabs-order-return-for-woocommerce' ), $request->getId() ); }
 		$confirmation = isset( $_POST['financial_confirmation'] ) ? sanitize_key( wp_unslash( $_POST['financial_confirmation'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above.
 		if ( 'no-payment' === $confirmation ) {
-			$result = ( new Reconciler() )->releaseNoPayment( $operation_id, get_current_user_id(), isset( $_POST['confirmed'] ) && '1' === $_POST['confirmed'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Explicit confirmation; action nonce checked in requestFromPost.
+			$result = ( new Reconciler() )->releaseNoPayment( $operation_id, get_current_user_id(), isset( $_POST['confirmed'] ) && '1' === $_POST['confirmed'], isset( $_POST['inventory_verified'] ) && '1' === $_POST['inventory_verified'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Explicit confirmation; action nonce checked in requestFromPost.
 		} else {
 			$refund_id = isset( $_POST['refund_id'] ) ? absint( $_POST['refund_id'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified above; record matched by service.
 			$confirmed = isset( $_POST['confirmed'] ) && '1' === $_POST['confirmed']; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Explicit checkbox.

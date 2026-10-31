@@ -45,12 +45,12 @@
 
 **Locations and evidence:**
 
-- `templates/emails/plain/return-status.php:6` — `echo $data['return_id'] . "\n" . $outcome . "\n" . $data['status'] . "\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
-- `templates/emails/plain/return-status.php:7` — `foreach ( $data['items'] as $item ) { echo $item['quantity'] . ' × ' . $item['name'] . "\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
-- `templates/emails/plain/return-status.php:9` — `if ( 'approved' === $kind ) { echo $data['return_address'] . "\n" . wp_strip_all_tags( str_replace( array( '</p>', '<br>', '<br />' ), "\n", $data['instructions'] ) ) . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca`
-- `templates/emails/plain/return-status.php:10` — `if ( 'rejected' === $kind ) { echo $data['rejection_reason'] . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
-- `templates/emails/plain/return-status.php:11` — `if ( 'completed' === $kind && ! $data['refund_id'] ) { echo $data['resolution'] . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
-- `templates/emails/plain/return-status.php:12` — `if ( in_array( $kind, array( 'refunded', 'completed' ), true ) && $data['refund_id'] ) { echo $data['refund_amount'] . ' · ' . $data['refund_mode'] . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
+- `templates/emails/plain/return-status.php:8` — `echo $data['return_id'] . "\n" . $outcome . "\n" . $data['status'] . "\n\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
+- `templates/emails/plain/return-status.php:10` — `echo $item['quantity'] . ' × ' . $item['name'] . "\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
+- `templates/emails/plain/return-status.php:13` — `echo $data['return_address'] . "\n" . wp_strip_all_tags( str_replace( array( '</p>', '<br>', '<br />' ), "\n", $data['instructions'] ) ) . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
+- `templates/emails/plain/return-status.php:15` — `echo $data['rejection_reason'] . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
+- `templates/emails/plain/return-status.php:17` — `echo $data['resolution'] . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
+- `templates/emails/plain/return-status.php:19` — `echo $data['refund_amount'] . ' · ' . $data['refund_mode'] . "\n\n"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text.`
 
 **Suggested fix if confirmed:** Inspect output context and all upstream code; use esc_html/esc_attr/esc_url or a wp_kses allowlist for expected HTML. Avoid escaping too early.
 

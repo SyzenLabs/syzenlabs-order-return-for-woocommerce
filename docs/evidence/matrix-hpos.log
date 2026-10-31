@@ -1,8 +1,9 @@
 > php scripts/test.php
 PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
 
-..............................................................    62 / 62 (100%)
+................................................................. 65 / 73 ( 89%)
+........                                                          73 / 73 (100%)
 
-Time: 01:02.308, Memory: 168.00 MB
+Time: 01:52.048, Memory: 168.00 MB
 
-OK (62 tests, 533 assertions)
+OK (73 tests, 606 assertions)

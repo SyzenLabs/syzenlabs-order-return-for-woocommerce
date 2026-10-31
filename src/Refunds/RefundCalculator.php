@@ -10,7 +10,7 @@ use Syzerma\Domain\RefundQuote;
 final class RefundCalculator {
 	/** @return RefundQuote|\WP_Error */
 	public function quote( ReturnRequest $request, array $line_amounts ) {
-		$order = wc_get_order( $request->getOrderId() );
+		$order = \Syzerma\Support\Orders::fresh( $request->getOrderId() );
 		if ( ! $order || 'received' !== $request->getStatus() || $order->get_currency() !== $request->get( 'currency' ) ) {
 			return new \WP_Error( 'quote', __( 'Receive the return and verify the original order currency before quoting a refund.', 'syzenlabs-order-return-for-woocommerce' ) ); }
 		try {

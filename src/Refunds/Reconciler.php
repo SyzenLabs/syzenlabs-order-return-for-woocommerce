@@ -22,7 +22,7 @@ final class Reconciler {
 		$op = ( new OperationStore() )->find( $operation_id );
 		if ( ! $this->authorize( $op, $actor_id ) ) {
 			return new \WP_Error( 'permission', __( 'Permission denied.', 'syzenlabs-order-return-for-woocommerce' ) ); }
-		$order   = wc_get_order( (int) $op->get( 'order_id' ) );
+		$order   = \Syzerma\Support\Orders::fresh( (int) $op->get( 'order_id' ) );
 		$matches = array();
 		if ( $order ) {
 			foreach ( $order->get_refunds() as $refund ) {
@@ -99,7 +99,10 @@ final class Reconciler {
 		if ( is_wp_error( $lock ) ) {
 			return $lock; }
 		try {
-			$refund  = wc_get_order( $refund_id );
+			$op = $store->find( $operation_id );
+			if ( ! $this->authorize( $op, $actor_id ) ) {
+				return new \WP_Error( 'permission', __( 'Operation changed. Reload before reconciling.', 'syzenlabs-order-return-for-woocommerce' ) ); }
+			$refund  = \Syzerma\Support\Orders::fresh( $refund_id );
 			$payload = $op->getResult();
 			if ( ! $refund instanceof \WC_Order_Refund || ! $this->matches( $payload, $refund ) || ( 'gateway-confirmed' === $confirmation && ! $refund->get_refunded_payment() ) || ( 'manual-confirmed' === $confirmation && $refund->get_refunded_payment() ) || ( $refund->get_meta( '_syzerma_return_id' ) && (int) $refund->get_meta( '_syzerma_return_id' ) !== (int) $payload['return_id'] ) || ( $refund->get_meta( '_syzerma_operation_id' ) && (int) $refund->get_meta( '_syzerma_operation_id' ) !== $operation_id ) ) {
 				return new \WP_Error( 'mismatch', __( 'No matching refund with the confirmed financial outcome was found. Order, products, quantities, amount, tax and currency must all agree.', 'syzenlabs-order-return-for-woocommerce' ) ); }
@@ -118,7 +121,7 @@ final class Reconciler {
 			( new Workflow() )->publish( (int) $payload['return_id'] ); }
 		return $result;
 	}
-	public function releaseNoPayment( int $operation_id, int $actor_id, bool $confirmed ) {
+	public function releaseNoPayment( int $operation_id, int $actor_id, bool $confirmed, bool $inventory_verified = false ) {
 		$store = new OperationStore();
 		$op    = $store->find( $operation_id );
 		if ( ! $confirmed || ! $this->authorize( $op, $actor_id ) || ! in_array( $op->getState(), array( 'running', 'uncertain' ), true ) ) {
@@ -128,6 +131,11 @@ final class Reconciler {
 		if ( is_wp_error( $lock ) ) {
 			return $lock; }
 		try {
+			$op = $store->find( $operation_id );
+			if ( ! $this->authorize( $op, $actor_id ) || ! in_array( $op->getState(), array( 'running', 'uncertain' ), true ) ) {
+				return new \WP_Error( 'operation', __( 'Operation changed. Reload before reconciling.', 'syzenlabs-order-return-for-woocommerce' ) ); }
+			if ( ! empty( $op->getResult()['restock'] ) && 'prepared' !== ( $op->getResult()['stage'] ?? '' ) && ! $inventory_verified ) {
+				return new \WP_Error( 'inventory', __( 'Check and correct any partial stock changes before releasing this hold.', 'syzenlabs-order-return-for-woocommerce' ) ); }
 			$request = ( new ReturnRepository() )->find( (int) ( $op->getResult()['return_id'] ?? 0 ) );
 			if ( $request && $request->getRefundId() ) {
 				return new \WP_Error( 'confirmed_payment', __( 'A previously confirmed refund must be repaired with a verified matching record; its financial history cannot be cleared as no payment.', 'syzenlabs-order-return-for-woocommerce' ) ); }
@@ -155,7 +163,7 @@ final class Reconciler {
 			$locks->release( $lock ); }
 	}
 	public function created( int $refund_id ): void {
-		$refund = wc_get_order( $refund_id );
+		$refund = \Syzerma\Support\Orders::fresh( $refund_id );
 		if ( ! $refund instanceof \WC_Order_Refund || $refund->get_meta( '_syzerma_operation_id' ) ) {
 			return; }
 		foreach ( ( new ReturnRepository() )->forOrder( $refund->get_parent_id() ) as $request ) {
