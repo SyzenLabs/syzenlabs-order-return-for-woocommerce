@@ -21,3 +21,5 @@ add_filter('pre_wp_mail', '__return_true');
 foreach (WC()->mailer()->get_emails() as $mail) {
  if (0 !== strpos($mail->id, 'syzerma_')) { add_filter('woocommerce_email_enabled_' . $mail->id, '__return_false'); }
 }
+
+add_filter('action_scheduler_allow_async_request_runner', '__return_false');

@@ -1,0 +1,17 @@
+> php scripts/test.php '--filter' 'test_failed_file_deletion'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.714, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\PrivacyLifecycleTest::test_failed_file_deletion_is_reported_as_retained
+Failed asserting that true is false.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PrivacyLifecycleTest.php:29
+
+FAILURES!
+Tests: 1, Assertions: 3, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

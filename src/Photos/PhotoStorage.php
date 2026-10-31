@@ -25,7 +25,7 @@ final class PhotoStorage {
 	}
 
 	private function marker(): string {
-		return 'syzerma:' . hash( 'sha256', realpath( ABSPATH ) . $GLOBALS['wpdb']->prefix ); }
+		return 'syzerma:' . hash( 'sha256', realpath( ABSPATH ) . '|' . DB_NAME . '|' . $GLOBALS['wpdb']->prefix ); }
 	private function safeRoot(): bool {
 		if ( '' === $this->root || '/' !== substr( $this->root, 0, 1 ) || preg_match( '~(?:^|/)\.\.(?:/|$)~', $this->root ) ) {
 			return false; }
@@ -60,6 +60,8 @@ final class PhotoStorage {
 		if ( is_link( $marker ) ) {
 			return false; }
 		if ( file_exists( $marker ) && $this->marker() !== trim( (string) file_get_contents( $marker ) ) ) {
+			return false; }
+		if ( ! file_exists( $marker ) && array_diff( scandir( $this->root ), array( '.', '..' ) ) ) {
 			return false; }
 		if ( ! file_exists( $marker ) && false === file_put_contents( $marker, $this->marker(), LOCK_EX ) ) {
 			return false; }
@@ -227,12 +229,52 @@ final class PhotoStorage {
 		$meta = get_metadata_by_mid( 'post', $photo_id );
 		if ( ! $meta || '_syzerma_photo' !== $meta->meta_key || 'syzerma_return' !== get_post_type( $meta->post_id ) || ! $this->available() ) {
 			return; }
-		$token = $meta->meta_value['token'] ?? '';
+		$token = is_array( $meta->meta_value ) ? ( $meta->meta_value['token'] ?? '' ) : '';
+		if ( ! $this->validToken( $token ) ) {
+			return; }
+		$candidate = $this->root . '/' . $token;
+		if ( is_link( $candidate ) ) {
+			return; }
 		if ( $this->validToken( $token ) ) {
 			$path = $this->root . '/' . $token;
 			if ( is_file( $path ) && ! is_link( $path ) ) {
 					wp_delete_file( $path ); }
 		}
+		if ( is_file( $candidate ) ) {
+			return; }
 		delete_metadata_by_mid( 'post', $photo_id );
+	}
+	public function ids( int $return_id ): array {
+		global $wpdb;
+	 // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Private repeated metadata IDs are not exposed by get_post_meta().
+		return array_map( 'intval', $wpdb->get_col( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE post_id=%d AND meta_key='_syzerma_photo' ORDER BY meta_id LIMIT 3", $return_id ) ) );
+	}
+	public function cleanupOrphans( bool $dry_run = false ): array {
+		$eligible = array();
+		if ( ! $this->available() ) {
+			return $eligible; }
+		global $wpdb;
+		foreach ( array( '/staged', '' ) as $sub ) {
+			$scanned = 0;
+			foreach ( new \DirectoryIterator( $this->root . $sub ) as $entry ) {
+				if ( ++$scanned > 1000 ) {
+					break; }
+				$token = $entry->getFilename();
+				if ( ! $this->validToken( $token ) || $entry->isLink() || ! $entry->isFile() || $entry->getMTime() > time() - DAY_IN_SECONDS ) {
+					continue; }
+				if ( '' === $sub ) {
+				 // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- An old moved file is removable only when no live plugin-owned photo metadata references it.
+					$used = $wpdb->get_var( $wpdb->prepare( "SELECT m.meta_id FROM {$wpdb->postmeta} m JOIN {$wpdb->posts} p ON p.ID=m.post_id WHERE p.post_type='syzerma_return' AND m.meta_key='_syzerma_photo' AND m.meta_value LIKE %s LIMIT 1", '%' . $wpdb->esc_like( $token ) . '%' ) );
+					if ( $used ) {
+						continue; }
+				}
+				$eligible[] = $token;
+				if ( ! $dry_run ) {
+					wp_delete_file( $entry->getPathname() ); }
+				if ( count( $eligible ) >= 100 ) {
+					break 2; }
+			}
+		}
+		return $eligible;
 	}
 }

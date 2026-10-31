@@ -30,4 +30,9 @@ class PhotoStorageTest extends TestCase {
   $this->assertFalse($s->available());$this->assertInstanceOf(\WP_Error::class,$s->stage(array($this->image())));
   $this->assertSame(array(),$s->stage(array()));
  }
+ public function test_an_existing_nonempty_unmarked_directory_is_never_adopted():void {
+  $this->requireClass(PhotoStorage::class);$root=getenv('HOME').'/.cache/syzerma-order-return-tests/unowned-'.wp_generate_uuid4();mkdir($root,0700,true);file_put_contents($root.'/unrelated.txt','Preserve this file');
+  try{$this->assertFalse((new PhotoStorage($root))->available());$this->assertFileExists($root.'/unrelated.txt');}finally{foreach(glob($root.'/*') as $file){if(is_file($file)){unlink($file);}}if(is_dir($root.'/staged')){rmdir($root.'/staged');}if(is_file($root.'/.syzerma-owner')){unlink($root.'/.syzerma-owner');}rmdir($root);}
+ }
+
 }

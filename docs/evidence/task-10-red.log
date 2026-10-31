@@ -1,0 +1,47 @@
+> php scripts/test.php '--filter' 'PolicyTest|PrivacyLifecycleTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFF                                                               5 / 5 (100%)
+
+Time: 00:00.012, Memory: 18.00 MB
+
+There were 5 failures:
+
+1) Syzerma\Tests\PolicyTest::test_policy_is_settings_derived_draft_and_reuses_edited_published_page
+Required implementation is not present: Syzerma\Settings\PolicyGenerator
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PolicyTest.php:6
+
+2) Syzerma\Tests\PolicyTest::test_customer_cannot_generate_or_publish_a_policy
+Required implementation is not present: Syzerma\Settings\PolicyGenerator
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PolicyTest.php:11
+
+3) Syzerma\Tests\PrivacyLifecycleTest::test_export_is_owner_scoped_and_erasure_protects_open_returns_and_wc_orders
+Required implementation is not present: Syzerma\Privacy\Privacy
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PrivacyLifecycleTest.php:7
+
+4) Syzerma\Tests\PrivacyLifecycleTest::test_terminal_retention_dry_run_then_cleanup_preserves_open_and_held_returns
+Required implementation is not present: Syzerma\Privacy\Privacy
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PrivacyLifecycleTest.php:12
+
+5) Syzerma\Tests\PrivacyLifecycleTest::test_deactivation_and_default_uninstall_keep_data
+Required implementation is not present: Syzerma\Privacy\Privacy
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PrivacyLifecycleTest.php:17
+
+FAILURES!
+Tests: 5, Assertions: 5, Failures: 5.
+Script php scripts/test.php handling the test event returned with error code 1

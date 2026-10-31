@@ -1,0 +1,17 @@
+> php scripts/test.php '--filter' 'test_cleanup_respects_the_order_mutex'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.614, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\PrivacyLifecycleTest::test_cleanup_respects_the_order_mutex_used_by_financial_commands
+Failed asserting that true is false.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PrivacyLifecycleTest.php:34
+
+FAILURES!
+Tests: 1, Assertions: 3, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

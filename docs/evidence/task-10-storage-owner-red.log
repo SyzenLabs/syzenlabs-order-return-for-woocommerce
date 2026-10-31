@@ -1,0 +1,17 @@
+> php scripts/test.php '--filter' 'test_an_existing_nonempty'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.013, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\PhotoStorageTest::test_an_existing_nonempty_unmarked_directory_is_never_adopted
+Failed asserting that true is false.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PhotoStorageTest.php:35
+
+FAILURES!
+Tests: 1, Assertions: 2, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

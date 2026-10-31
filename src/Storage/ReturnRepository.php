@@ -220,7 +220,17 @@ final class ReturnRepository {
 				$args['s'] = mb_substr( sanitize_text_field( $search ), 0, 200 ); }
 		}
 
-		$wp_query = new \WP_Query( $args );
+		$after_id                 = max( 0, (int) $query->get( 'after_id', 0 ) );
+		$where                    = static function ( $sql, $wp_query ) use ( $after_id ) {
+			global $wpdb;
+			return $after_id && $wp_query->get( 'syzerma_after_id' ) === $after_id ? $sql . $wpdb->prepare( ' AND %i.ID>%d', $wpdb->posts, $after_id ) : $sql;
+		};
+		$args['syzerma_after_id'] = $after_id;
+		add_filter( 'posts_where', $where, 10, 2 );
+		try {
+			$wp_query = new \WP_Query( $args );
+		} finally {
+			remove_filter( 'posts_where', $where, 10 ); }
 		return new ReturnPage(
 			array(
 				'items' => array_values( array_filter( array_map( array( $this, 'find' ), $wp_query->posts ) ) ),
@@ -277,5 +287,11 @@ final class ReturnRepository {
 		global $wpdb;
 		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_log WHERE id=%d", $id ), ARRAY_A );
 		return $row ? $row : null;
+	}
+	public function scrubEvents( int $return_id ): void {
+		global $wpdb;
+		// Financial linkage lives in return metadata, the operation record and WooCommerce.
+		// Scrub the complete log in one bounded SQL update, not only the 500-row display window.
+		Database::check( $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}syzerma_log SET note=%s,payload=%s,actor_id=CASE WHEN actor_type=%s THEN 0 ELSE actor_id END WHERE return_id=%d", '', '{}', 'customer', $return_id ) ) );
 	}
 }

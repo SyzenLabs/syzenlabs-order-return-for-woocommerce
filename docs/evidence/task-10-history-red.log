@@ -1,0 +1,17 @@
+> php scripts/test.php '--filter' 'test_retention_scrubs_notes'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:02.223, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\PrivacyLifecycleTest::test_retention_scrubs_notes_beyond_the_bounded_timeline_view
+Failed asserting that 502 is identical to 0.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PrivacyLifecycleTest.php:40
+
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

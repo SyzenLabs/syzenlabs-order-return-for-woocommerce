@@ -1,0 +1,18 @@
+{
+  "wordpress": {
+    "version": "7.1.4",
+    "current": "7.1.4",
+    "php_version": "7.4",
+    "download": "https://downloads.wordpress.org/release/wordpress-7.1.4.zip",
+    "response": "upgrade",
+    "source": "https://api.wordpress.org/core/version-check/1.7/"
+  },
+  "woocommerce": {
+    "version": "11.2.1",
+    "requires": "7.0",
+    "requires_php": "7.4",
+    "download_link": "https://downloads.wordpress.org/plugin/woocommerce.11.2.1.zip",
+    "source": "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=woocommerce"
+  },
+  "checked_date": "2026-10-31"
+}

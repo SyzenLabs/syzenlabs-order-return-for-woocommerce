@@ -21,6 +21,8 @@ final class Plugin {
 			return;
 		}
 		$this->booted = true;
+		( new \Syzerma\Privacy\Privacy() )->hooks();
+		( new \Syzerma\Settings\PolicyGenerator() )->hooks();
 		( new \Syzerma\Notifications\Notifications() )->hooks();
 		( new \Syzerma\Admin\RefundPanel() )->hooks();
 		( new \Syzerma\Refunds\Reconciler() )->hooks();

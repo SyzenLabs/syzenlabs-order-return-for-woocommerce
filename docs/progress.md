@@ -116,8 +116,20 @@ Task 8: complete (commits 1c90576..79459e9, tests: scripts/local-run composer te
 ### Task 9 evidence
 
 - RED: four initial notification tests failed before implementation; a deterministic claim-race test reproduced two sends before insertion ownership was enforced.
-- GREEN: notification suite 6 tests / 58 assertions; prior complete suite 43 tests / 412 assertions; lint exit 0. The extra configuration/variant test was added after that full run and passes in the filtered suite.
+- GREEN: notification suite 6 tests / 59 assertions; prior complete suite 43 tests / 412 assertions; lint exit 0. The extra configuration/variant test was added after that full run and passes in the filtered suite.
 - Seven WC email configurations, merchant/current-owner recipients, subject/heading/body placeholders, HTML/plain rendering, approval/rejection instructions, gateway/manual and refunded/no-refund completion wording, disabled/failed outcomes and normal replay claims exercised.
 - Persisted delivery claims now distinguish the inserting worker from a replaying worker, closing the check/insert race. Delivery problems cannot roll back committed returns or payments. Resends use separate persisted keys and an internal audit entry.
 - Browser: the native WooCommerce email editor saved subject/body at 390px with no document overflow or JavaScript errors. Override and native-refund-email interactions documented in docs/email-overrides.md.
 - Ruling: instantiate one reusable WC_Email subclass seven times — preserves separate IDs/settings/recipients and both formats while centralizing safe public rendering — per-type behavior is maintained in a bounded kind map rather than seven nearly identical classes.
+Task 9: complete (commits 79459e9..dcf2056, tests: scripts/local-run composer test -- --filter NotificationTest → OK (6 tests, 59 assertions))
+
+### Task 10 evidence
+
+- RED: policy/privacy classes were absent; separate regressions reproduced skipped erasure pages, unreported file-deletion failure, adoption of an unowned nonempty directory, missing contact export, cleanup ignoring the order mutex, and incomplete history scrubbing.
+- GREEN: combined policy/privacy/photo suite 14 tests / 121 assertions; prior complete suite 55 tests / 505 assertions; lint exit 0. The final contact-export assertion and fix are covered by the filtered rerun. Dry-run output is in docs/evidence/task-10-retention-dry-run.json.
+- Policy creates one settings-derived draft and reuses edited/published content. Browser settings fit 390px and repeated generation reused the same edit URL.
+- WordPress privacy export is account-scoped and excludes staff notes/private paths. Terminal erasure covers contact snapshots, customer/staff notes, complete log payloads and photos while preserving WC orders/refunds. Open/held records and failed deletions are reported as retained. Daily retention and 24-hour orphan cleanup are bounded; retention can be disabled.
+- Default deactivation/uninstall preserves records. Opt-in uninstall was executed in the disposable DB and preserved native orders/refunds, merchant policy pages and unrelated options; schema was rebuilt after the test.
+- Ruling: use keyset pagination with a short-lived per-requester erasure cursor — anonymization removes author ownership, so offset pagination skipped rows — interrupted requests should be restarted through WordPress privacy tools.
+- Ruling: bind private storage markers to site, database and prefix, and reject nonempty unmarked directories — separate isolated databases must never share orphan-cleanup ownership — site/database migrations require administrator-controlled storage migration.
+- Test-only Action Scheduler async runners are disabled after a browser timeout exposed unrelated fixture queue draining. No production queue behavior was changed.

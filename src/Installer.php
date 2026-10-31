@@ -105,7 +105,7 @@ final class Installer {
 	}
 	public static function enginesReady(): bool {
 		global $wpdb;
-		foreach ( array( $wpdb->posts, $wpdb->postmeta, $wpdb->prefix . 'syzerma_items', $wpdb->prefix . 'syzerma_log', $wpdb->prefix . 'syzerma_operations' ) as $table ) {
+		foreach ( array( $wpdb->posts, $wpdb->postmeta, $wpdb->options, $wpdb->prefix . 'syzerma_items', $wpdb->prefix . 'syzerma_log', $wpdb->prefix . 'syzerma_operations' ) as $table ) {
 			$engine = $wpdb->get_var( $wpdb->prepare( 'SELECT ENGINE FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME=%s', $table ) );
 			if ( 'InnoDB' !== $engine ) {
 				return false; }
@@ -118,6 +118,15 @@ final class Installer {
 
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( 'syzerma_retention' );
+		global $wp_rewrite;
+		$wp_rewrite->endpoints = array_values(
+			array_filter(
+				$wp_rewrite->endpoints,
+				static function ( $endpoint ) {
+					return 'returns' !== $endpoint[1];
+				}
+			)
+		);
 		flush_rewrite_rules();
 	}
 }
