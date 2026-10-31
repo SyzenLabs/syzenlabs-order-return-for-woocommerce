@@ -14,6 +14,10 @@ for f in site.iterdir():
   shutil.copytree(f,dest,dirs_exist_ok=True)
  elif f.suffix=='.php': shutil.copy2(f,dest)
 plugins=wp/'wp-content/plugins';plugins.mkdir(parents=True,exist_ok=True)
+(wp/'wp-content/themes').mkdir(parents=True,exist_ok=True)
+for theme in (site/'wp-content/themes').iterdir():
+ if theme.is_dir() and theme.name.startswith('twentytwenty'):
+  shutil.copytree(theme,wp/'wp-content/themes'/theme.name,dirs_exist_ok=True)
 for name,src in [('woocommerce',root.parent/'woocommerce'),(root.name,root)]:
  dest=plugins/name
  if not dest.exists(): dest.symlink_to(src,target_is_directory=True)

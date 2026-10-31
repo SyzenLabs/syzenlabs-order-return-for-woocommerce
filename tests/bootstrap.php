@@ -13,6 +13,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 if (file_exists(dirname(__DIR__) . '/syzenlabs-order-return-for-woocommerce.php')) {
  require_once dirname(__DIR__) . '/syzenlabs-order-return-for-woocommerce.php';
 }
+if (class_exists('Syzerma\\Plugin')) { \Syzerma\Plugin::instance()->boot(); \Syzerma\Plugin::instance()->init(); }
 require __DIR__ . '/Fixtures/TestCase.php';
 // Tests never send real mail or run asynchronous external services.
 add_filter('pre_wp_mail', '__return_true');

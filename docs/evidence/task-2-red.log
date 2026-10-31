@@ -1,0 +1,47 @@
+> php scripts/test.php '--filter' 'PersistenceTest|ConcurrencyTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFF                                                               5 / 5 (100%)
+
+Time: 00:00.008, Memory: 18.00 MB
+
+There were 5 failures:
+
+1) Syzerma\Tests\ConcurrencyTest::test_two_database_connections_cannot_both_hold_an_order_lock
+Required implementation is not present: Syzerma\Storage\OrderLock
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/ConcurrencyTest.php:6
+
+2) Syzerma\Tests\PersistenceTest::test_schema_is_idempotent_private_transactional_and_uses_site_prefix
+Required implementation is not present: Syzerma\Storage\ReturnRepository
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PersistenceTest.php:10
+
+3) Syzerma\Tests\PersistenceTest::test_request_items_and_event_persist_together_and_find_is_private
+Required implementation is not present: Syzerma\Storage\ReturnRepository
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PersistenceTest.php:20
+
+4) Syzerma\Tests\PersistenceTest::test_failed_item_write_leaves_no_request_or_event
+Required implementation is not present: Syzerma\Storage\ReturnRepository
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PersistenceTest.php:29
+
+5) Syzerma\Tests\PersistenceTest::test_operation_replay_and_active_order_claim
+Required implementation is not present: Syzerma\Storage\OperationStore
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PersistenceTest.php:39
+
+FAILURES!
+Tests: 5, Assertions: 5, Failures: 5.
+Script php scripts/test.php handling the test event returned with error code 1

@@ -42,3 +42,12 @@ Execution authority: user requested the full plan, H01–H10, tests, commits and
 - Fixture correction: snapshot a freshly loaded WC order before/after lifecycle commands; the just-saved object omits hook-written bookkeeping fields. This tests persisted order preservation rather than in-memory object identity.
 - Ruling: exclude WordPress filename/camelCase sniffs that conflict with the plan's PSR-4 filenames and fixed contracts, plus mandatory-docblock style checks — retain formatting, security, escaping, SQL and translation checks — less automatic PHPDoc coverage, mitigated by explicit service documentation.
 - Ruling: move execution of the minimum-version integration matrix to the release gate in Task 11 — Local has only PHP 8.2.29, and locked dependencies support 7.4 but that is not runtime evidence — candidate minimums must remain explicitly unverified until that gate.
+Task 1: complete (commits b91b779..f396313, tests: scripts/local-run composer test -- --filter BootstrapTest → Tests: 3, Assertions: 14, Risky: 1.)
+
+### Task 2 evidence
+
+- RED: 5 persistence/concurrency tests failed on absent implementation classes.
+- GREEN: complete current suite 8 tests / 43 assertions, no errors or risky tests. Composer lint exit 0 after formatting and documented uncached storage queries.
+- Fixed the Task 1 fixture risk by including the actual bundled theme directory in the isolated filesystem. PHPUnit now fails on risky tests; earlier green log and completion line retain that historical risk honestly.
+- Private CPT and statuses, versioned InnoDB schema, immutable values, transaction rollback/cache cleanup, indexed item/log/operation storage, idempotency fingerprint conflicts, durable active-order claim and two-connection MySQL mutex implemented.
+- Nondefault prefix is syrt_. SQL writes fail closed when schema/transaction prerequisites are unavailable. Additional crash-recovery tests are tracked for financial Task 8.
