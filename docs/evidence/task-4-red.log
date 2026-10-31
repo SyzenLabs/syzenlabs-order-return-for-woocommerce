@@ -1,0 +1,33 @@
+> php scripts/test.php '--filter' 'WorkflowTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.020, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Syzerma\Tests\WorkflowTest::test_transition_matrix_requires_resolutions_and_never_generic_refunds
+Required implementation is not present: Syzerma\Returns\Workflow
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/WorkflowTest.php:9
+
+2) Syzerma\Tests\WorkflowTest::test_replay_stale_versions_snapshot_and_private_notes
+Required implementation is not present: Syzerma\Returns\Workflow
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/WorkflowTest.php:21
+
+3) Syzerma\Tests\WorkflowTest::test_subscriber_cannot_transition_or_add_notes
+Required implementation is not present: Syzerma\Returns\Workflow
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/WorkflowTest.php:37
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3.
+Script php scripts/test.php handling the test event returned with error code 1

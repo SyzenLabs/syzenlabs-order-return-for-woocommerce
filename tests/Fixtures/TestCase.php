@@ -23,4 +23,10 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase {
   $order->add_item($item); $order->set_status('completed'); $order->set_date_created(time()); $order->set_total((float) $total + 6); $order->save();
   return $order;
  }
+ protected function request(?\WC_Order $order=null) {
+  $order=$order ?: $this->order();$rows=array();
+  foreach($order->get_items() as $item){$rows[]=array('order_item_id'=>$item->get_id(),'product_id'=>$item->get_product_id(),'variation_id'=>$item->get_variation_id(),'quantity'=>$item->get_quantity(),'name'=>$item->get_name(),'sku'=>'','quoted_total'=>$item->get_total(),'taxes'=>$item->get_taxes()['total']);}
+  return (new \Syzerma\Storage\ReturnRepository())->create(new \Syzerma\Domain\CreateReturn(array('order_id'=>$order->get_id(),'customer_id'=>$order->get_customer_id(),'customer_name'=>'Alex Morgan','customer_email'=>'alex.morgan@example.com','currency'=>$order->get_currency(),'reason_id'=>'wrong-size','reason_label'=>'Wrong size','notes'=>'Customer note','items'=>$rows)));
+ }
+
 }

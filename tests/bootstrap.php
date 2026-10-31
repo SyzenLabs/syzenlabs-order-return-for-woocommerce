@@ -17,3 +17,7 @@ if (class_exists('Syzerma\\Plugin')) { \Syzerma\Plugin::instance()->boot(); \Syz
 require __DIR__ . '/Fixtures/TestCase.php';
 // Tests never send real mail or run asynchronous external services.
 add_filter('pre_wp_mail', '__return_true');
+
+foreach (WC()->mailer()->get_emails() as $mail) {
+ if (0 !== strpos($mail->id, 'syzerma_')) { add_filter('woocommerce_email_enabled_' . $mail->id, '__return_false'); }
+}

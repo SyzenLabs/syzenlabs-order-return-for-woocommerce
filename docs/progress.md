@@ -61,3 +61,11 @@ Task 2: complete (commits f396313..dce4a0a, tests: scripts/local-run composer te
 - H02/H06: no delivery fallback; reasons are request-wide; safe instruction allowlist and plain address. Native product/variation exclusions and shared legacy/HPOS delivery controls registered.
 - Ruling: use an accessible one-reason-per-line textarea for add/remove/reorder — supports the required keyboard operations with no drag dependency — less visual affordance than draggable rows.
 - Browser verification of variation editing and both order editors remains in the integrated Task 11 matrix; no manual pass claimed yet.
+Task 3: complete (commits dce4a0a..d88cb82, tests: scripts/local-run composer test -- --filter 'EligibilityTest|SettingsTest' → OK (6 tests, 43 assertions))
+
+### Task 4 evidence
+
+- RED: WorkflowTest failed three missing-implementation assertions.
+- GREEN: table-driven workflow suite 3 tests / 96 assertions; full suite and lint recorded under docs/evidence/task-4-*.
+- Status and event writes occur in one transaction under the order mutex, with expected-version and durable replay checks. Approval snapshots instructions/address, rejection releases physical reservations, no-refund completion consumes them, internal notes remain separate, and generic transitions reject Refunded.
+- No gateway or refund API is called by workflow transitions. Committed public events publish only after the local transaction.

@@ -1,0 +1,12 @@
+> php scripts/lint.php
+
+FILE: ...nt/plugins/syzenlabs-order-return-for-woocommerce/src/Returns/Workflow.php
+--------------------------------------------------------------------------------
+FOUND 1 ERROR AFFECTING 1 LINE
+--------------------------------------------------------------------------------
+ 124 | ERROR | Use Yoda Condition checks, you must.
+--------------------------------------------------------------------------------
+
+Time: 1.19 secs; Memory: 8MB
+
+Script php scripts/lint.php handling the lint event returned with error code 1
