@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/e2e/customer-return.py", line 17, in <module>
+    assert 'return=' in page.url,page.locator('body').inner_text()[-2000:]
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: There has been a critical error on this website. Please check your site admin email inbox for instructions. If you continue to have problems, please try the support forums.
+
+Learn more about troubleshooting WordPress.

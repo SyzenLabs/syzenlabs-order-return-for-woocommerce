@@ -79,3 +79,13 @@ Task 4: complete (commits d88cb82..c4bce41, tests: scripts/local-run composer te
 - Ruling: direct local filesystem access is intentional for protected evidence — WordPress FTP/remote-filesystem fallback would break the privacy/atomic-local-storage contract — documented PHPCS exception covers filesystem alternatives only.
 - Full Task 4 lint initially found a Yoda-style error after its commit; corrected it in this deliverable and reran lint. Task 4 behavior tests remained green.
 - Apache/Nginx HTTP retrieval remains a Task 11 integration matrix item; PHP authorization/storage tests are not represented as web-server verification.
+Task 5: complete (commits c4bce41..c8e2011, tests: scripts/local-run composer test -- --filter PhotoStorageTest → OK (3 tests, 36 assertions))
+
+### Task 6 evidence
+
+- RED: CustomerPortalTest failed before submission/account classes existed. Separate endpoint regression failed before adding WooCommerce's custom query-var registration. Browser POST failed before loading WC notice functions in the admin-post context.
+- GREEN: CustomerPortalTest 4 tests / 32 assertions; full suite 24 tests / 250 assertions; lint exit 0. Logs under docs/evidence/task-6-*.
+- Actual browser: no-JavaScript submission with three private photos; Pending confirmation/detail/history; owner retrieval with no-store/nosniff; another customer denied return/photo access; 390px document width; selection-error focus; native photo dialog next/Escape/focus restoration.
+- Explicit public view models omit internal notes, private file tokens and pre-approval instructions. Server validates ownership/nonce, eligible item IDs, whole remaining quantities, reason and note limits under the shared mutex; operation replay returns the first request.
+- Ruling: browser acceptance uses Python Playwright in an external dev environment instead of introducing npm and *.spec.js — same real-browser journeys, no frontend build dependency — contributors need the documented Python browser environment.
+- Ruling: browser fixtures use current in-window dates while preserving Alex/product/tax/shipping amounts — fixed March dates would correctly be expired under the live October clock — screenshots differ from the historical design date; deterministic boundary tests use fixed timestamps.

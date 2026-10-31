@@ -1,0 +1,33 @@
+> php scripts/test.php '--filter' 'CustomerPortalTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.009, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Syzerma\Tests\CustomerPortalTest::test_whole_line_submission_replays_and_does_not_duplicate_reservations
+Required implementation is not present: Syzerma\Returns\RequestService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CustomerPortalTest.php:12
+
+2) Syzerma\Tests\CustomerPortalTest::test_nonce_reason_notes_quantities_foreign_items_and_ownership_are_checked
+Required implementation is not present: Syzerma\Returns\RequestService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CustomerPortalTest.php:19
+
+3) Syzerma\Tests\CustomerPortalTest::test_owner_only_public_detail_and_order_action
+Required implementation is not present: Syzerma\Frontend\AccountEndpoint
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CustomerPortalTest.php:25
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3.
+Script php scripts/test.php handling the test event returned with error code 1

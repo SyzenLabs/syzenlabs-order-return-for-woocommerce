@@ -21,6 +21,10 @@ final class Plugin {
 			return;
 		}
 		$this->booted = true;
+		( new \Syzerma\Support\Assets() )->hooks();
+		( new \Syzerma\Frontend\AccountEndpoint() )->hooks();
+		( new \Syzerma\Frontend\OrderAction() )->hooks();
+		( new \Syzerma\Frontend\Actions() )->hooks();
 		( new \Syzerma\Photos\PhotoStorage() )->hooks();
 		( new \Syzerma\Admin\SettingsPage() )->hooks();
 		( new \Syzerma\Admin\ProductEligibility() )->hooks();
