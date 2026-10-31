@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<ruleset name="Syzenlabs">
+ <description>WordPress coding standards for runtime PHP.</description>
+ <file>src</file><file>syzenlabs-order-return-for-woocommerce.php</file>
+ <arg name="extensions" value="php"/>
+ <config name="installed_paths" value="vendor/wp-coding-standards/wpcs,vendor/phpcsstandards/phpcsutils,vendor/phpcsstandards/phpcsextra"/>
+ <rule ref="WordPress">
+  <exclude name="WordPress.Files.FileName"/>
+  <exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+  <exclude name="Squiz.Commenting"/>
+  <exclude name="Generic.Commenting.DocComment"/>
+ </rule>
+</ruleset>

@@ -1,0 +1,44 @@
+# SDD ledger — plan: docs/2026-10-30-free-version-implementation-plan.md
+
+Branch: master (user explicitly requested master during setup). Baseline: b91b779. Started: 2026-10-31.
+
+Execution authority: user requested the full plan, H01–H10, tests, commits and local ZIP; no publishing or live-site mutations.
+
+## Decisions and interface pre-flight
+
+- Ruling: work in the requested dedicated plugin directory on a new feature branch — repository contains documentation only and the user explicitly chose this destination — a separate worktree would require copying runtime code back for LocalWP integration.
+- Ruling: retain this ledger in tracked docs/progress.md and link the skill workspace ledger to it — the user requires persistent progress beyond scratch cleanup — extra documentation in Git only.
+- Ruling: adopt the plan's proposed Free defaults as implementation defaults — user authorized implementation governed by that plan and routine choices — merchants may change documented settings.
+- Tasks 1→2–11: PSR-4 Syzerma, PHP 7.4 syntax, no host Composer requirement; no interface conflicts.
+- Tasks 2→3–10: immutable domain getters, private CPT, repository queries, shared order locks and operation claims; all mutations fail closed without transactional tables. No conflicting consumers.
+- Tasks 3→4/6/8/10: order-time values and whole remaining lines; delivery requires explicit timestamp, retired reason labels remain snapshots.
+- Tasks 4→6–9: six statuses, financial transition inaccessible to generic workflow; events dispatch after commit only.
+- Tasks 5→6/7/10: random protected file identifiers and authorization, no public attachment URLs.
+- Tasks 6/7→8: POST/nonces/capabilities/ownership stay in adapters and service authorization; quote is regenerated and fingerprint checked.
+- Tasks 8→9/10: uncertain outcomes preserve Received and block related commands; notifications/privacy cannot clear payment holds.
+- Tasks 9/10→11: delivery claims, terminal retention, policy draft reuse; packaging excludes tests/design prototypes/private state.
+
+## Tasks
+
+1. In progress: Local runtime discovered afresh: PHP 8.2.29, MySQL 8.4.0; installed headers WP 7.1.4 / WC 11.2.1. No existing test suite.
+2. Pending.
+3. Pending.
+4. Pending.
+5. Pending.
+6. Pending.
+7. Pending.
+8. Pending.
+9. Pending.
+10. Pending.
+11. Pending.
+
+- Ruling: continue directly on master — latest user instruction overrides the earlier feature-branch request — implementation commits will be on master; baseline documentation remains recoverable.
+
+### Task 1 evidence
+
+- Dependency install succeeded: Composer 2.8.6, PHPUnit 9.6, WPCS and PHPCS, PHP platform 7.4.33 (locked dependencies).
+- Local service was stopped; started through Local's authenticated startSite control. Created only syzerma_test_legacy / syzerma_test_hpos and a separate WordPress filesystem/config. No existing site activation/configuration changes.
+- RED: BootstrapTest loaded WordPress/WooCommerce and failed three implementation-presence assertions. GREEN: 3 tests / 14 assertions; lint exited 0.
+- Fixture correction: snapshot a freshly loaded WC order before/after lifecycle commands; the just-saved object omits hook-written bookkeeping fields. This tests persisted order preservation rather than in-memory object identity.
+- Ruling: exclude WordPress filename/camelCase sniffs that conflict with the plan's PSR-4 filenames and fixed contracts, plus mandatory-docblock style checks — retain formatting, security, escaping, SQL and translation checks — less automatic PHPDoc coverage, mitigated by explicit service documentation.
+- Ruling: move execution of the minimum-version integration matrix to the release gate in Task 11 — Local has only PHP 8.2.29, and locked dependencies support 7.4 but that is not runtime evidence — candidate minimums must remain explicitly unverified until that gate.

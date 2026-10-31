@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+launcher=$(python3 - <<'PY'
+import json,pathlib
+p=pathlib.Path.home()/'.config/Local'
+for k,s in json.loads((p/'sites.json').read_text()).items():
+ if s.get('name')=='mywp':
+  print(p/'ssh-entry'/f'{k}.sh'); break
+else: raise SystemExit('Local mywp site not found')
+PY
+)
+# Apply only Local's generated environment exports; never execute its interactive shell.
+eval "$(sed -n '/^export /p' "$launcher")"
+exec "$@"

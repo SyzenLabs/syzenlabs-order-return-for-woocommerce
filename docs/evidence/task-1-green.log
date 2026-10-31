@@ -1,0 +1,14 @@
+> php scripts/test.php '--filter' 'BootstrapTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+.R.                                                                 3 / 3 (100%)
+
+Time: 00:00.429, Memory: 20.00 MB
+
+There was 1 risky test:
+
+1) Syzerma\Tests\BootstrapTest::test_boot_is_idempotent_and_does_not_touch_orders
+Test code or tested code did not (only) close its own output buffers
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 3, Assertions: 14, Risky: 1.

@@ -1,0 +1,5 @@
+/vendor/
+/.superpowers/
+/.phpunit.result.cache
+/dist/
+/tests/.runtime/

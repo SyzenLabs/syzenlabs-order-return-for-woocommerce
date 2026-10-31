@@ -1,0 +1,35 @@
+<?php
+/** Plugin lifecycle. @package Syzerma */
+namespace Syzerma;
+
+final class Plugin {
+	private static $instance;
+	private $booted = false;
+	public static function instance(): self {
+		if ( ! self::$instance ) {
+			self::$instance = new self(); }
+		return self::$instance;
+	}
+	public static function compatible( string $wc, string $wp, string $php ): bool {
+		return (bool) preg_match( '/^\d+\.\d+/', $wc ) && version_compare( $wc, '8.0', '>=' ) && version_compare( $wp, '6.5', '>=' ) && version_compare( $php, '7.4', '>=' );
+	}
+	public function boot(): void {
+		if ( $this->booted ) {
+			return; }
+		if ( ! class_exists( 'WooCommerce' ) || ! self::compatible( defined( 'WC_VERSION' ) ? WC_VERSION : '', get_bloginfo( 'version' ), PHP_VERSION ) ) {
+			add_action( 'admin_notices', array( $this, 'dependencyNotice' ) );
+			return;
+		}
+		$this->booted = true;
+		add_action( 'init', array( $this, 'init' ) );
+	}
+	public function init(): void {
+		// WordPress 4.6+ loads directory translations just in time; defer all translated work to init.
+		Installer::upgrade();
+	}
+	public function dependencyNotice(): void {
+		if ( current_user_can( 'activate_plugins' ) ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Syzenlabs Order Return requires WordPress 6.5+, WooCommerce 8.0+ and PHP 7.4+.', 'syzenlabs-order-return-for-woocommerce' ) . '</p></div>';
+		}
+	}
+}

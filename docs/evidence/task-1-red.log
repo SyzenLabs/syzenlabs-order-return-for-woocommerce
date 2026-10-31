@@ -1,0 +1,33 @@
+> php scripts/test.php '--filter' 'BootstrapTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.008, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Syzerma\Tests\BootstrapTest::test_dependency_guard_rejects_missing_old_and_invalid_versions
+Required implementation is not present: Syzerma\Plugin
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/BootstrapTest.php:8
+
+2) Syzerma\Tests\BootstrapTest::test_boot_is_idempotent_and_does_not_touch_orders
+Required implementation is not present: Syzerma\Plugin
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/BootstrapTest.php:15
+
+3) Syzerma\Tests\BootstrapTest::test_disposable_guard_rejects_live_database
+Required implementation is not present: Syzerma\Installer
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/BootstrapTest.php:23
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3.
+Script php scripts/test.php handling the test event returned with error code 1
