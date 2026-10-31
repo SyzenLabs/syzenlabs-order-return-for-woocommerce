@@ -1,0 +1,264 @@
+{
+  "createTime": "2026-10-31T04:57:33.929183Z",
+  "designTheme": {
+    "bodyFont": "INTER",
+    "bodyFontFamily": "Inter",
+    "colorMode": "LIGHT",
+    "colorVariant": "FIDELITY",
+    "customColor": "#2563eb",
+    "designMd": "---\nname: Canonical Free Returns\ncolors:\n  surface: '#FFFFFF'\n  surface-dim: '#F4F4F5'\n  surface-bright: '#FFFFFF'\n  surface-container-lowest: '#FFFFFF'\n  surface-container-low: '#FAFAFA'\n  surface-container: '#F4F4F5'\n  surface-container-high: '#E4E4E7'\n  surface-container-highest: '#D4D4D8'\n  on-surface: '#18181B'\n  on-surface-variant: '#52525B'\n  inverse-surface: '#2e3039'\n  inverse-on-surface: '#f0f0fb'\n  outline: '#71717A'\n  outline-variant: '#D4D4D8'\n  surface-tint: '#2563EB'\n  primary: '#004ac6'\n  on-primary: '#FFFFFF'\n  primary-container: '#2563eb'\n  on-primary-container: '#FFFFFF'\n  inverse-primary: '#b4c5ff'\n  secondary: '#1d4ed8'\n  on-secondary: '#ffffff'\n  secondary-container: '#4069f2'\n  on-secondary-container: '#fffbff'\n  tertiary: '#943700'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#bc4800'\n  on-tertiary-container: '#ffede6'\n  error: '#B91C1C'\n  on-error: '#FFFFFF'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#dbe1ff'\n  primary-fixed-dim: '#b4c5ff'\n  on-primary-fixed: '#00174b'\n  on-primary-fixed-variant: '#003ea8'\n  secondary-fixed: '#dce1ff'\n  secondary-fixed-dim: '#b7c4ff'\n  on-secondary-fixed: '#001551'\n  on-secondary-fixed-variant: '#0039b5'\n  tertiary-fixed: '#ffdbcd'\n  tertiary-fixed-dim: '#ffb596'\n  on-tertiary-fixed: '#360f00'\n  on-tertiary-fixed-variant: '#7d2d00'\n  background: '#F4F4F5'\n  on-background: '#18181B'\n  surface-variant: '#e1e2ed'\ntypography:\n  headline-lg:\n    fontFamily: Inter\n    fontSize: 24px\n    fontWeight: '600'\n    lineHeight: 32px\n  headline-md:\n    fontFamily: Inter\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  headline-sm:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '600'\n    lineHeight: 24px\n  body-lg:\n    fontFamily: Inter\n    fontSize: 16px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-md:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '400'\n    lineHeight: 20px\n  body-sm:\n    fontFamily: Inter\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 18px\n  label-lg:\n    fontFamily: Inter\n    fontSize: 14px\n    fontWeight: '500'\n    lineHeight: 20px\n  label-md:\n    fontFamily: Inter\n    fontSize: 13px\n    fontWeight: '500'\n    lineHeight: 16px\n  label-sm:\n    fontFamily: Inter\n    fontSize: 12px\n    fontWeight: '500'\n    lineHeight: 16px\nrounded:\n  sm: 0.125rem\n  DEFAULT: 0.25rem\n  md: 0.375rem\n  lg: 0.5rem\n  xl: 0.75rem\n  full: 9999px\nspacing:\n  gutter: 16px\n  margin: 24px\n  space-xs: 4px\n  space-sm: 8px\n  space-md: 12px\n  space-lg: 16px\n  space-xl: 24px\n  space-2xl: 32px\n---\n\nname: Syzenlabs Canonical Free Returns\ncolors:\n  primary: '#2563EB'\n  primary-container: '#2563EB'\n  surface-tint: '#2563EB'\n  on-primary: '#FFFFFF'\n  on-primary-container: '#FFFFFF'\n  secondary: '#1D4ED8'\n  background: '#F4F4F5'\n  on-background: '#18181B'\n  surface: '#FFFFFF'\n  surface-bright: '#FFFFFF'\n  surface-dim: '#F4F4F5'\n  surface-container-lowest: '#FFFFFF'\n  surface-container-low: '#FAFAFA'\n  surface-container: '#F4F4F5'\n  surface-container-high: '#E4E4E7'\n  surface-container-highest: '#D4D4D8'\n  on-surface: '#18181B'\n  on-surface-variant: '#52525B'\n  outline: '#71717A'\n  outline-variant: '#D4D4D8'\n  error: '#B91C1C'\n  on-error: '#FFFFFF'\nrounded:\n  DEFAULT: 0.5rem\n  lg: 0.5rem\nspacing:\n  space-xs: 4px\n  space-sm: 8px\n  space-md: 12px\n  space-lg: 16px\n  space-xl: 24px\n  space-2xl: 32px\n---\n# Syzenlabs Free Returns UI — canonical design contract\nUse the existing modern shadcn-style visual direction. Primary #2563EB, hover #1D4ED8, canvas #F4F4F5, surface #FFFFFF, text #18181B, muted #52525B, border #D4D4D8. Inter with system fallback; 13px admin, 16px customer body. 8px control/card corners, 4/8/12/16/24/32px spacing. Table cells 12px vertical; min row 56px, expanding for long text. WordPress's actual 160px sidebar and 32px desktop toolbar are host context; use native mobile collapsed admin menu, never a custom 240/56 SaaS shell. Example ACME theme chrome is outside plugin ownership; annotate in handoff only. No conflicting purple or alternative primary tokens.\nComponents named syzerma/button, syzerma/notice, syzerma/status-badge, syzerma/return-row, syzerma/dialog, syzerma/photo-viewer, syzerma/form-control. Document default/hover/focus/disabled/loading/error/success. Six business statuses only: Pending, Approved, Rejected, Received, Refunded, Completed. Operation processing/failure/uncertainty are notices, never business statuses. Explicit readable status labels, not color alone.\nAll fields have for/id associations; checkbox/icon names; fieldset/legend for methods; linked errors/error summary; aria-live results. Dialog semantics, initial focus, focus trap, Escape unless an active financial operation makes dismissal unsafe, return focus. Buttons target 44px on mobile. Keyboard photo next/previous, real alt, selected src. Text uses textContent; no unsafe typed-content HTML injection. Explicit 390px layouts: no page overflow; responsive card rows, stacked forms, full-width dialogs, long translated/RTL/currency states.\nShared fixture: Alex Morgan, alex.morgan@example.com; order #10482 placed March 24, 2026 at 10:14; request RMA-2026-1042 submitted March 28, 2026 at 14:22; all times 24-hour site timezone. Relaxed Tailored Linen Shirt, Coastal Blue / M, SKU LIN-BLU-M, 2 x $30 = $60 plus $6 recorded tax; Straight-Leg Selvedge Jeans, Dark Indigo / 32x32, SKU JEA-IND-32, $70 + $7 recorded tax; shipping $5; order total $148. Only both shirts selected; maximum request refund $66. Reason Wrong size, one request-level reason. Merchant example address Acme Returns, 123 Market Street, Austin, TX 78701, United States, configurable and never a Syzenlabs fulfillment service.\nFree scope excludes labels, QR, carriers/tracking/pickup, SMS/wallet/PDF/slips, store credit/bonuses/exchanges/warranty promises, warehouse bays/grades/inspectors/scanners, analytics/export/manual staff requests/chat/cancellation, bulk receive, arbitrary statuses. Ordinary WordPress Analytics host navigation and store footer remain allowed.\nWorkflow: Pending approve/reject. Approval sends merchant instructions only, no payment. Approved mark received. Received review gateway refund, record externally paid refund, close without refund. Refunded complete return without new payment. Rejected/Completed read-only resolution, authorized staff internal notes allowed. Explicit refund-only optional restock, never on completion. Shipping/fees excluded from Free refund. No guaranteed payout timing.",
+    "font": "INTER",
+    "headlineFont": "INTER",
+    "headlineFontFamily": "Inter",
+    "labelFont": "INTER",
+    "labelFontFamily": "Inter",
+    "namedColors": {
+      "background": "#F4F4F5",
+      "error": "#B91C1C",
+      "error_container": "#ffdad6",
+      "inverse_on_surface": "#f0f0fb",
+      "inverse_primary": "#b4c5ff",
+      "inverse_surface": "#2e3039",
+      "on-background": "#18181B",
+      "on-error": "#FFFFFF",
+      "on-primary": "#FFFFFF",
+      "on-primary-container": "#FFFFFF",
+      "on-surface": "#18181B",
+      "on-surface-variant": "#52525B",
+      "on_background": "#191b23",
+      "on_error": "#ffffff",
+      "on_error_container": "#93000a",
+      "on_primary": "#ffffff",
+      "on_primary_container": "#eeefff",
+      "on_primary_fixed": "#00174b",
+      "on_primary_fixed_variant": "#003ea8",
+      "on_secondary": "#ffffff",
+      "on_secondary_container": "#fffbff",
+      "on_secondary_fixed": "#001551",
+      "on_secondary_fixed_variant": "#0039b5",
+      "on_surface": "#191b23",
+      "on_surface_variant": "#434655",
+      "on_tertiary": "#ffffff",
+      "on_tertiary_container": "#ffede6",
+      "on_tertiary_fixed": "#360f00",
+      "on_tertiary_fixed_variant": "#7d2d00",
+      "outline": "#71717A",
+      "outline-variant": "#D4D4D8",
+      "outline_variant": "#c3c6d7",
+      "primary": "#004ac6",
+      "primary_container": "#2563eb",
+      "primary_fixed": "#dbe1ff",
+      "primary_fixed_dim": "#b4c5ff",
+      "secondary": "#1d4ed8",
+      "secondary_container": "#4069f2",
+      "secondary_fixed": "#dce1ff",
+      "secondary_fixed_dim": "#b7c4ff",
+      "surface": "#FFFFFF",
+      "surface-bright": "#FFFFFF",
+      "surface-container": "#F4F4F5",
+      "surface-container-high": "#E4E4E7",
+      "surface-container-highest": "#D4D4D8",
+      "surface-container-low": "#FAFAFA",
+      "surface-container-lowest": "#FFFFFF",
+      "surface-dim": "#F4F4F5",
+      "surface-tint": "#2563EB",
+      "surface_bright": "#faf8ff",
+      "surface_container": "#ededf9",
+      "surface_container_high": "#e7e7f3",
+      "surface_container_highest": "#e1e2ed",
+      "surface_container_low": "#f3f3fe",
+      "surface_container_lowest": "#ffffff",
+      "surface_dim": "#d9d9e5",
+      "surface_tint": "#0053db",
+      "surface_variant": "#e1e2ed",
+      "tertiary": "#943700",
+      "tertiary_container": "#bc4800",
+      "tertiary_fixed": "#ffdbcd",
+      "tertiary_fixed_dim": "#ffb596"
+    },
+    "overridePrimaryColor": "#2563eb",
+    "overrideSecondaryColor": "#1d4ed8",
+    "roundness": "ROUND_FOUR",
+    "spacing": {
+      "gutter": "16px",
+      "margin": "24px",
+      "space-2xl": "32px",
+      "space-lg": "16px",
+      "space-md": "12px",
+      "space-sm": "8px",
+      "space-xl": "24px",
+      "space-xs": "4px"
+    },
+    "spacingScale": 2,
+    "typography": {
+      "body-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+      },
+      "body-md": {
+        "fontFamily": "Inter",
+        "fontSize": "14px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      },
+      "body-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "18px"
+      },
+      "headline-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "24px",
+        "fontWeight": "600",
+        "lineHeight": "32px"
+      },
+      "headline-md": {
+        "fontFamily": "Inter",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px"
+      },
+      "headline-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "16px",
+        "fontWeight": "600",
+        "lineHeight": "24px"
+      },
+      "label-lg": {
+        "fontFamily": "Inter",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px"
+      },
+      "label-md": {
+        "fontFamily": "Inter",
+        "fontSize": "13px",
+        "fontWeight": "500",
+        "lineHeight": "16px"
+      },
+      "label-sm": {
+        "fontFamily": "Inter",
+        "fontSize": "12px",
+        "fontWeight": "500",
+        "lineHeight": "16px"
+      }
+    }
+  },
+  "deviceType": "DESKTOP",
+  "metadata": {
+    "userRole": "OWNER"
+  },
+  "name": "projects/8776734224410825316",
+  "origin": "STITCH",
+  "projectType": "PROJECT_DESIGN",
+  "screenInstances": [
+    {
+      "height": 1083,
+      "id": "1a8887262b8a447fa17aa75d6ba643e9",
+      "label": "05 WooCommerce Controls & Handoff",
+      "sourceScreen": "projects/8776734224410825316/screens/1a8887262b8a447fa17aa75d6ba643e9",
+      "width": 1280,
+      "y": 6124
+    },
+    {
+      "height": 1024,
+      "id": "4cb3858c85fb4abda4c1a39d090db194",
+      "label": "04 WooCommerce Return Notifications",
+      "sourceScreen": "projects/8776734224410825316/screens/4cb3858c85fb4abda4c1a39d090db194",
+      "width": 1280,
+      "y": 4844
+    },
+    {
+      "height": 1131,
+      "id": "66d34fa407374d78a6efe61265773184",
+      "label": "03 Returns Settings Policy & Privacy",
+      "sourceScreen": "projects/8776734224410825316/screens/66d34fa407374d78a6efe61265773184",
+      "width": 1280,
+      "x": 1024,
+      "y": 3457
+    },
+    {
+      "height": 884,
+      "id": "8399865929285290755",
+      "sourceScreen": "projects/8776734224410825316/screens/8399865929285290755",
+      "width": 390
+    },
+    {
+      "height": 1024,
+      "id": "9494249fe3c542dfaac486b90e728cec",
+      "label": "04 WooCommerce Return Notifications",
+      "sourceScreen": "projects/8776734224410825316/screens/9494249fe3c542dfaac486b90e728cec",
+      "width": 1280,
+      "x": 5056,
+      "y": 3457
+    },
+    {
+      "height": 1093,
+      "id": "9c236c8d03574b1694ae69dafda849c0",
+      "label": "02 Customer Returns Portal",
+      "sourceScreen": "projects/8776734224410825316/screens/9c236c8d03574b1694ae69dafda849c0",
+      "width": 1280,
+      "y": 2108
+    },
+    {
+      "height": 1056,
+      "id": "9d73b9c0028a4fb2995c38ac7e5553db",
+      "label": "01 Staff Returns Workspace",
+      "sourceScreen": "projects/8776734224410825316/screens/9d73b9c0028a4fb2995c38ac7e5553db",
+      "width": 1280,
+      "y": 796
+    },
+    {
+      "height": 1096,
+      "id": "a0b13462550d40ef9fde50e53d6116bb",
+      "label": "02 Customer Returns Portal",
+      "sourceScreen": "projects/8776734224410825316/screens/a0b13462550d40ef9fde50e53d6116bb",
+      "width": 1280,
+      "x": 2368,
+      "y": 3457
+    },
+    {
+      "height": 540,
+      "id": "assets_0d8a275a86dc41ab803154f5ef5a0b8d",
+      "sourceAsset": "assets/0d8a275a86dc41ab803154f5ef5a0b8d",
+      "type": "DESIGN_SYSTEM_INSTANCE",
+      "width": 960,
+      "y": 3457
+    },
+    {
+      "height": 540,
+      "id": "assets_4a55f97f2ee241fa8cd107876505b678",
+      "sourceAsset": "assets/4a55f97f2ee241fa8cd107876505b678",
+      "type": "DESIGN_SYSTEM_INSTANCE",
+      "width": 960
+    },
+    {
+      "height": 1164,
+      "id": "bc0640560807476e8ac8b03ee9d9e71b",
+      "label": "03 Returns Settings Policy & Privacy",
+      "sourceScreen": "projects/8776734224410825316/screens/bc0640560807476e8ac8b03ee9d9e71b",
+      "width": 1280,
+      "x": 3712,
+      "y": 3457
+    },
+    {
+      "height": 1024,
+      "id": "d1bbb85099eb4cc490dac470a2e3e14c",
+      "label": "05 WooCommerce Controls & Handoff",
+      "sourceScreen": "projects/8776734224410825316/screens/d1bbb85099eb4cc490dac470a2e3e14c",
+      "width": 1280,
+      "x": 6400,
+      "y": 3457
+    }
+  ],
+  "thumbnailScreenshot": {
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/AEtjO1V79jj1nAW65H8YRwQIxKrGzDbc-kxIwMfsgMZDF0Sf1KdDJYks59ITwTNSLrOG0asvdWAYEp-sYh8CrRTA8D9R1whl8JT4Z0hE0SbDDuz-SLmO8ycjdn3jEhYdXiI3ZjItriCg7Q-gpaAWcOzwSbUOPPX-AUFhkOO5sOPX55rEgx98HUhG2LbPl-G4zDIRj5FgPH1Y7qfdX38DRclR4rmyQquiitoSjpuYELeBKJHD2t7EVxZSCCPshf8",
+    "name": "projects/8776734224410825316/files/9b2c7127cd914f4582dadad2dab1cc84"
+  },
+  "title": "Syzenlabs Free Returns — Clean Reviewed Design",
+  "updateTime": "2026-10-31T05:31:31.769246Z",
+  "visibility": "PRIVATE"
+}

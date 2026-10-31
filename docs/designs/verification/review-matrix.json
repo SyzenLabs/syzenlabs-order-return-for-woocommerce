@@ -1,0 +1,72 @@
+[
+  {
+    "issue": "Approval separated from refund",
+    "workspace": "staff-workspace",
+    "evidence": "Pending approve/reject; approved mark received; received refund/closure; refunded complete; terminal detail"
+  },
+  {
+    "issue": "Shipping-service scope removed",
+    "workspace": "customer-portal",
+    "evidence": "Submitted Pending; no label/QR/tracking/pickup/SMS/wallet/PDF promises"
+  },
+  {
+    "issue": "Whole-line request and optional evidence",
+    "workspace": "customer-portal",
+    "evidence": "Read-only remaining quantities; one of six request reasons; notes5000; optional3 JPEG/PNG/WebP; file validation/privacy"
+  },
+  {
+    "issue": "Unrelated Free/Pro/warehouse features removed",
+    "workspace": "staff-workspace",
+    "evidence": "No exports/manual staff requests/analytics/store credit/bay or inspection workflow; only bulk approve/reject"
+  },
+  {
+    "issue": "Refund review safety, failure and reconciliation",
+    "workspace": "staff-workspace",
+    "evidence": "Prior/remaining balances; exact manual consent; validation; explicit restock; unknown blocks payments; verified refund link"
+  },
+  {
+    "issue": "Settings semantics and private storage",
+    "workspace": "settings",
+    "evidence": "Order-created vs merchant date; Processing/Completed; reasons editor; outside-webroot protected storage"
+  },
+  {
+    "issue": "Policy draft and privacy",
+    "workspace": "settings",
+    "evidence": "Create/reuse draft and existing published page; no overwrite; retention180/off; open safeguard; preserve uninstall; WP tools"
+  },
+  {
+    "issue": "Seven notifications and WC email configuration",
+    "workspace": "emails",
+    "evidence": "Merchant new request plus6 customer messages; settings; HTML/plain; outcome variants; delivery/resend states"
+  },
+  {
+    "issue": "Product/variation eligibility and order panel",
+    "workspace": "integration-handoff",
+    "evidence": "Parent inherited exclusion; dedicated delivery date; none/one/multiple request panel; linked refunds"
+  },
+  {
+    "issue": "Orders entry point and six customer detail states",
+    "workspace": "customer-portal",
+    "evidence": "MyAccountOrders; eligible request link/existing requests; public timeline and correct resolution"
+  },
+  {
+    "issue": "Mobile layouts and accessibility",
+    "workspace": "all",
+    "evidence": "Actual1440/390 browser check; labels; dialog focus/Escape; image source/navigation; aria-live; errors"
+  },
+  {
+    "issue": "Component/state handoff and system notices",
+    "workspace": "integration-handoff",
+    "evidence": "Reusable syzerma components; focus/disabled/loading/error; contextual notice variants; long/RTL/currency"
+  },
+  {
+    "issue": "Connected prototype",
+    "workspace": "all",
+    "evidence": "Launcher+named in-workspace views; submit/approval/refund/rejection/manual/no-refund/reconciliation/policy journeys"
+  },
+  {
+    "issue": "Shared sample fixture and canonical tokens",
+    "workspace": "all",
+    "evidence": "Alex email; RMA1042/order10482; LIN-BLU-M; shirts60+6 jeans70+7 shipping5 total148; consistent dates/times;2563EB/zinc"
+  }
+]

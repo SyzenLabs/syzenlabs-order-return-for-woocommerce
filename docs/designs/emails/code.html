@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WooCommerce Settings › Emails › Returns Notifications</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#004ac6",
+            "secondary": "#1d4ed8",
+            "canvas": "#F4F4F5",
+            "surface": "#FFFFFF",
+            "on-surface": "#1b1b1e",
+            "muted-text": "#52525B",
+            "surface-container-high": "#eae7eb",
+            "wp-dark": "#1D2327",
+            "wp-subdark": "#2c3338",
+            "wp-blue": "#2271b1",
+            "wp-blue-hover": "#135e96"
+          },
+          fontFamily: {
+            "body-admin": ["Inter", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 17px;
+      line-height: 1;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 4px;
+    }
+    /* Authentic WP Nav stylings */
+    .wp-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      color: #c3c4c7;
+      font-size: 13px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: background-color 0.1s, color 0.1s;
+    }
+    .wp-menu-item:hover, .wp-menu-item.active {
+      color: #ffffff;
+      background-color: #2271b1;
+    }
+    .wp-menu-item.current {
+      background-color: #0073aa;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .wp-submenu-item {
+      display: block;
+      padding: 5px 12px 5px 32px;
+      color: #c3c4c7;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .wp-submenu-item:hover, .wp-submenu-item.current {
+      color: #72aee6;
+    }
+    .wp-submenu-item.current {
+      font-weight: 600;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-[#F0F0F1] text-[#2c3338] antialiased font-body-admin text-[13px] flex flex-col min-h-screen">
+<!-- 1. Authentic WordPress 32px Admin Top Bar -->
+<header class="h-8 bg-[#1D2327] text-[#c3c4c7] flex items-center justify-between px-3 text-[12px] select-none z-50 shrink-0 border-b border-[#2c3338]">
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 text-white hover:text-[#72aee6] cursor-pointer">
+<span class="material-symbols-outlined !text-[15px]">wordpress</span>
+</span>
+<span class="flex items-center gap-1 text-[#f0f0f1] hover:text-[#72aee6] cursor-pointer font-medium">
+<span class="material-symbols-outlined !text-[14px]">storefront</span>
+<span>Syzenlabs Demo Store</span>
+</span>
+<span class="text-[#50575e]">|</span>
+<span class="flex items-center gap-1 hover:text-[#72aee6] cursor-pointer">
+<span class="material-symbols-outlined !text-[14px]">refresh</span>
+<span>0</span>
+</span>
+<span class="flex items-center gap-1 hover:text-[#72aee6] cursor-pointer">
+<span class="material-symbols-outlined !text-[14px]">chat_bubble</span>
+<span>0</span>
+</span>
+<span class="flex items-center gap-1 hover:text-[#72aee6] cursor-pointer">
+<span class="material-symbols-outlined !text-[14px]">add</span>
+<span>New</span>
+</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="text-[#c3c4c7]">Howdy, <strong class="text-white font-medium">WooCommerce Admin</strong></span>
+<div class="w-5 h-5 rounded-full bg-[#3c434a] text-white flex items-center justify-center text-[10px] font-bold border border-[#50575e]">WA</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- 1. Authentic Native WordPress 160px Sidebar -->
+<aside aria-label="WordPress Administration Menu" class="w-40 min-h-[calc(100vh-32px)] bg-[#1D2327] text-[#c3c4c7] flex flex-col justify-between shrink-0 select-none border-r border-[#2c3338] z-30">
+<nav class="py-2 space-y-0.5">
+<a class="wp-menu-item" href="#dashboard">
+<span class="material-symbols-outlined !text-[16px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="wp-menu-item" href="#posts">
+<span class="material-symbols-outlined !text-[16px]">push_pin</span>
+<span>Posts</span>
+</a>
+<a class="wp-menu-item" href="#media">
+<span class="material-symbols-outlined !text-[16px]">perm_media</span>
+<span>Media</span>
+</a>
+<a class="wp-menu-item" href="#pages">
+<span class="material-symbols-outlined !text-[16px]">description</span>
+<span>Pages</span>
+</a>
+<!-- WooCommerce Parent Menu (Open/Active) -->
+<div class="pt-1">
+<a class="wp-menu-item active !bg-[#2271b1] text-white font-medium" href="#woocommerce">
+<span class="material-symbols-outlined !text-[16px]">shopping_cart</span>
+<span>WooCommerce</span>
+</a>
+<div class="bg-[#2c3338] py-1">
+<a class="wp-submenu-item" href="#wc-orders">Orders</a>
+<a class="wp-submenu-item" href="#wc-customers">Customers</a>
+<a class="wp-submenu-item" href="#wc-coupons">Coupons</a>
+<a class="wp-submenu-item" href="#wc-reports">Reports</a>
+<a class="wp-submenu-item current" href="#wc-settings">Settings</a>
+<a class="wp-submenu-item" href="#wc-status">Status</a>
+<a class="wp-submenu-item" href="#wc-extensions">Extensions</a>
+</div>
+</div>
+<a class="wp-menu-item" href="#products">
+<span class="material-symbols-outlined !text-[16px]">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="wp-menu-item" href="#analytics">
+<span class="material-symbols-outlined !text-[16px]">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="wp-menu-item" href="#appearance">
+<span class="material-symbols-outlined !text-[16px]">palette</span>
+<span>Appearance</span>
+</a>
+<a class="wp-menu-item" href="#plugins">
+<span class="material-symbols-outlined !text-[16px]">extension</span>
+<span>Plugins</span>
+</a>
+<a class="wp-menu-item" href="#settings">
+<span class="material-symbols-outlined !text-[16px]">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-2 border-t border-[#2c3338] text-[11px] text-[#8c8f94] flex items-center justify-between">
+<span>WP 6.7.2</span>
+<span class="material-symbols-outlined !text-[14px]">chevron_left</span>
+</div>
+</aside>
+<!-- Main WooCommerce Settings Canvas -->
+<main class="flex-1 flex flex-col h-[calc(100vh-32px)] overflow-y-auto bg-[#F0F0F1]">
+<!-- WP Admin Settings Notice / Subheader -->
+<div class="bg-white border-b border-[#ccd0d4] px-6 py-4">
+<!-- Breadcrumb / Context header -->
+<h1 class="text-[22px] font-semibold text-[#1d2327] tracking-tight mb-2">WooCommerce Settings</h1>
+<!-- Native WooCommerce Settings Tabs -->
+<div class="flex items-center gap-1 border-b border-[#c3c4c7] -mb-4 pt-1 overflow-x-auto text-[13px]">
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#general">General</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#products-tab">Products</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#tax-tab">Tax</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#shipping-tab">Shipping</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#payments-tab">Payments</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#accounts-tab">Accounts &amp; Privacy</a>
+<!-- Active Emails Tab -->
+<a class="px-3.5 py-2 font-semibold text-[#1d2327] border-b-2 border-[#2271b1] bg-[#F0F0F1] rounded-t" href="#emails-tab">Emails</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#integration-tab">Integration</a>
+<a class="px-3.5 py-2 font-medium text-[#2271b1] hover:text-[#135e96] border-b-2 border-transparent" href="#advanced-tab">Advanced</a>
+</div>
+</div>
+<!-- Settings Subnav (Emails > Section context) -->
+<div class="bg-[#F0F0F1] px-6 pt-5 pb-3">
+<nav aria-label="Email Settings Sections" class="flex flex-wrap items-center gap-2 text-xs text-[#50575e]">
+<a class="text-[#2271b1] hover:underline" href="#standard-emails">Standard Email Notifications</a>
+<span>|</span>
+<a class="text-[#2271b1] hover:underline" href="#email-sender-options">Email Sender Options</a>
+<span>|</span>
+<a class="text-[#2271b1] hover:underline" href="#email-template-design">Email Design Template</a>
+<span>|</span>
+<span class="font-bold text-[#1d2327] bg-white px-2 py-0.5 rounded border border-[#ccd0d4]">Returns Notifications (7 RMA Templates)</span>
+</nav>
+<p class="text-[12px] text-[#646970] mt-1.5">
+          Email templates sent via WooCommerce to notify customers and store administrators throughout the return lifecycle.
+        </p>
+</div>
+<!-- Work Area -->
+<div class="px-6 pb-12 space-y-6">
+<!-- 2. Overview Table of all 7 canonical return notification templates -->
+<div class="bg-white border border-[#c3c4c7] shadow-sm rounded">
+<div class="px-4 py-3 border-b border-[#c3c4c7] flex flex-wrap items-center justify-between gap-2 bg-[#f6f7f7]">
+<div>
+<h2 class="font-semibold text-sm text-[#1d2327]">Return Notification Email Templates</h2>
+<p class="text-[12px] text-[#646970]">Configure and enable transactional RMA emails bounded to order return events.</p>
+</div>
+<div class="text-[12px] text-[#50575e]">
+<span class="font-semibold text-[#1d2327]" id="active-enabled-counter">7</span> of 7 emails enabled
+            </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse text-[13px]">
+<thead>
+<tr class="bg-[#f6f7f7] border-b border-[#c3c4c7] text-[12px] font-semibold text-[#50575e]">
+<th class="py-2.5 px-3 w-12 text-center" scope="col">#</th>
+<th class="py-2.5 px-3 w-16 text-center" scope="col">Status</th>
+<th class="py-2.5 px-3" scope="col">Email Template</th>
+<th class="py-2.5 px-3" scope="col">Recipient</th>
+<th class="py-2.5 px-3" scope="col">Trigger / Event Condition</th>
+<th class="py-2.5 px-3 text-right" scope="col">Configure</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dcdcde]">
+<!-- 01. Merchant: New Return Request -->
+<tr class="hover:bg-[#f6f7f7] transition-colors cursor-pointer" id="table-row-1" onclick="selectTemplate(1)">
+<td class="py-3 px-3 text-center font-mono text-xs text-[#646970]">01</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Merchant: New Return Request Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-1" onchange="toggleEmailEnabled(1, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-[#1d2327] flex items-center gap-1.5">
+<span>Merchant: New Return Request</span>
+<span class="text-[10px] bg-[#f0f6fc] text-[#0969da] px-1.5 py-0.2 rounded border border-[#b6e3ff]">Merchant Editable</span>
+</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_merchant_new_request</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f6f7f7] text-[#2c3338] text-[11px] font-mono border border-[#dcdcde]" id="tbl-recip-1">
+                      returns@syzenlabs-store.com
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">Customer submits new RMA in storefront portal</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 1" class="px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors" type="button">Manage</button>
+</td>
+</tr>
+<!-- 02. Customer: Return Request Received -->
+<tr class="hover:bg-[#f6f7f7] transition-colors cursor-pointer" id="table-row-2" onclick="selectTemplate(2)">
+<td class="py-3 px-3 text-center font-mono text-xs text-[#646970]">02</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Customer: Return Request Received Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-2" onchange="toggleEmailEnabled(2, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-[#1d2327]">Customer: Return Request Received</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_customer_received</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0f6fc] text-[#0969da] text-[11px] font-mono border border-[#b6e3ff]">
+                      {customer_email}
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">RMA logged; pending staff eligibility review</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 2" class="px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors" type="button">Manage</button>
+</td>
+</tr>
+<!-- 03. Customer: Return Approved (Selected Active by default) -->
+<tr class="bg-[#f0f6fc] hover:bg-[#e7f1fb] transition-colors cursor-pointer border-l-4 border-l-[#2271b1]" id="table-row-3" onclick="selectTemplate(3)">
+<td class="py-3 px-3 text-center font-mono text-xs font-bold text-[#2271b1]">03</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Customer: Return Approved Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-3" onchange="toggleEmailEnabled(3, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-bold text-[#2271b1] flex items-center gap-1.5">
+<span>Customer: Return Approved</span>
+<span class="text-[10px] bg-[#dafbe1] text-[#1a7f37] px-1.5 py-0.2 rounded font-medium border border-[#aceebb]">123 Market St Instructions</span>
+</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_customer_approved</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0f6fc] text-[#0969da] text-[11px] font-mono border border-[#b6e3ff]">
+                      {customer_email}
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">Staff marks approved; sends 123 Market St instructions (no pre-paid label, no payment promise)</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 3" class="px-2.5 py-1 text-xs font-semibold rounded bg-[#2271b1] text-white hover:bg-[#135e96] transition-colors" type="button">Editing</button>
+</td>
+</tr>
+<!-- 04. Customer: Return Rejected -->
+<tr class="hover:bg-[#f6f7f7] transition-colors cursor-pointer" id="table-row-4" onclick="selectTemplate(4)">
+<td class="py-3 px-3 text-center font-mono text-xs text-[#646970]">04</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Customer: Return Rejected Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-4" onchange="toggleEmailEnabled(4, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-[#1d2327]">Customer: Return Rejected</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_customer_rejected</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0f6fc] text-[#0969da] text-[11px] font-mono border border-[#b6e3ff]">
+                      {customer_email}
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">Staff rejects return with required public merchant reason</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 4" class="px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors" type="button">Manage</button>
+</td>
+</tr>
+<!-- 05. Customer: Returned Goods Received -->
+<tr class="hover:bg-[#f6f7f7] transition-colors cursor-pointer" id="table-row-5" onclick="selectTemplate(5)">
+<td class="py-3 px-3 text-center font-mono text-xs text-[#646970]">05</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Customer: Returned Goods Received Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-5" onchange="toggleEmailEnabled(5, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-[#1d2327]">Customer: Returned Goods Received</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_customer_goods_received</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0f6fc] text-[#0969da] text-[11px] font-mono border border-[#b6e3ff]">
+                      {customer_email}
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">Triggered when merchant manually marks package received in admin</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 5" class="px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors" type="button">Manage</button>
+</td>
+</tr>
+<!-- 06. Customer: Refund Issued -->
+<tr class="hover:bg-[#f6f7f7] transition-colors cursor-pointer" id="table-row-6" onclick="selectTemplate(6)">
+<td class="py-3 px-3 text-center font-mono text-xs text-[#646970]">06</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Customer: Refund Issued Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-6" onchange="toggleEmailEnabled(6, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-[#1d2327]">Customer: Refund Issued</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_customer_refund_issued</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0f6fc] text-[#0969da] text-[11px] font-mono border border-[#b6e3ff]">
+                      {customer_email}
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">Confirmed linked WC #10510 or externally paid ($66 refund, no store credit)</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 6" class="px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors" type="button">Manage</button>
+</td>
+</tr>
+<!-- 07. Customer: Return Completed -->
+<tr class="hover:bg-[#f6f7f7] transition-colors cursor-pointer" id="table-row-7" onclick="selectTemplate(7)">
+<td class="py-3 px-3 text-center font-mono text-xs text-[#646970]">07</td>
+<td class="py-3 px-3 text-center" onclick="event.stopPropagation()">
+<input aria-label="Enable Customer: Return Completed Email" checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="enable-chk-7" onchange="toggleEmailEnabled(7, this.checked)" type="checkbox"/>
+</td>
+<td class="py-3 px-3">
+<div class="font-semibold text-[#1d2327]">Customer: Return Completed</div>
+<span class="text-[11px] text-[#646970] font-mono">woocommerce_return_customer_completed</span>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#f0f6fc] text-[#0969da] text-[11px] font-mono border border-[#b6e3ff]">
+                      {customer_email}
+                    </span>
+</td>
+<td class="py-3 px-3 text-[#50575e] text-[12px]">Distinct paid with preserved refund vs no-refund policy outcome (no restock)</td>
+<td class="py-3 px-3 text-right">
+<button aria-label="Configure Template 7" class="px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors" type="button">Manage</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 3 & 4. Dual Workspace: Template Configuration Panel & Live Interactive Previews -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- 3. Active Template Settings Panel (5 cols) -->
+<div class="lg:col-span-5 bg-white border border-[#c3c4c7] rounded p-5 space-y-4 shadow-sm">
+<div class="flex items-center justify-between pb-3 border-b border-[#c3c4c7]">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-[#646970] font-bold">Template Configurator</span>
+<h3 class="font-semibold text-[15px] text-[#1d2327]" id="panel-title">03. Customer: Return Approved</h3>
+</div>
+<div class="flex items-center gap-2">
+<label class="text-xs text-[#50575e] font-medium cursor-pointer" for="template-active-toggle">Enable email:</label>
+<input checked="" class="w-4 h-4 rounded text-[#2271b1] focus:ring-[#2271b1] border-[#8c8f94] cursor-pointer" id="template-active-toggle" onchange="toggleCurrentTemplateStatus(this.checked)" type="checkbox"/>
+</div>
+</div>
+<!-- Configuration Form -->
+<form class="space-y-4 text-[13px]" id="template-form" onsubmit="event.preventDefault(); saveTemplateChanges();">
+<!-- Recipient Destination (Merchant editable on 01 only) -->
+<div>
+<label class="block font-medium text-[#1d2327] mb-1" for="form-recipient">
+                  Recipient(s) <span class="text-[11px] text-[#646970] font-normal" id="recipient-edit-note">(Customer email dynamically bound)</span>
+</label>
+<input class="w-full bg-[#f6f7f7] border border-[#8c8f94] rounded px-3 py-1.5 text-xs text-[#50575e] cursor-not-allowed" id="form-recipient" readonly="" type="text" value="{customer_email}"/>
+<p class="text-[11px] text-[#646970] mt-1" id="recipient-help-text">This email is automatically dispatched to the customer on Order #10482.</p>
+</div>
+<!-- Subject Line -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-medium text-[#1d2327]" for="form-subject">Subject</label>
+<span class="text-[11px] text-[#2271b1] hover:underline cursor-pointer" onclick="insertPlaceholder('{return_id}')">+ {return_id}</span>
+</div>
+<input class="w-full bg-white border border-[#8c8f94] rounded px-3 py-1.5 text-[13px] focus:ring-1 focus:ring-[#2271b1] focus:border-[#2271b1]" id="form-subject" type="text" value="Return Approved: Instructions for {order_number} ({return_id})"/>
+</div>
+<!-- Email Heading -->
+<div>
+<label class="block font-medium text-[#1d2327] mb-1" for="form-heading">Email Heading</label>
+<input class="w-full bg-white border border-[#8c8f94] rounded px-3 py-1.5 text-[13px] focus:ring-1 focus:ring-[#2271b1] focus:border-[#2271b1]" id="form-heading" type="text" value="Your return has been authorized"/>
+</div>
+<!-- Conditional / Public Merchant Reason (Visible for Template 04) -->
+<div class="hidden" id="merchant-reason-container">
+<label class="block font-medium text-[#1d2327] mb-1" for="form-merchant-reason">Public Merchant Rejection Reason <span class="text-red-600">*</span></label>
+<input class="w-full bg-white border border-[#8c8f94] rounded px-3 py-1.5 text-[13px] focus:ring-1 focus:ring-[#2271b1] focus:border-[#2271b1]" id="form-merchant-reason" type="text" value="Item was purchased outside the standard 30-day return policy window."/>
+<p class="text-[11px] text-[#646970] mt-1">Required notice explaining the policy outcome clearly to the customer.</p>
+</div>
+<!-- Message Body -->
+<div>
+<div class="flex items-center justify-between mb-1">
+<label class="font-medium text-[#1d2327]" for="form-body">Bounded Email Body Text</label>
+<span class="text-[11px] text-[#646970]">WooCommerce Template Tag Format</span>
+</div>
+<textarea class="w-full bg-white border border-[#8c8f94] rounded p-2.5 text-[12px] font-mono leading-relaxed focus:ring-1 focus:ring-[#2271b1] focus:border-[#2271b1]" id="form-body" rows="6">Hi {customer_name},
+
+Your return request for Order {order_number} ({return_id}) has been reviewed and approved.
+
+Please package your items securely and ship them to our authorized receiving address:
+Acme Returns
+123 Market Street
+Austin, TX 78701
+
+Important Notice: Standard return shipments do not include a pre-paid postage label. Please retain your carrier drop-off tracking receipt.
+
+Track your return status: {return_url}</textarea>
+</div>
+<!-- Bounded Variables Cluster -->
+<div class="p-3 bg-[#f6f7f7] rounded border border-[#c3c4c7]">
+<div class="text-[11px] font-semibold text-[#50575e] uppercase tracking-wider mb-1.5">Strict Bounded Placeholders:</div>
+<div class="flex flex-wrap gap-1">
+<button aria-label="Insert customer_name" class="px-2 py-0.5 bg-white border border-[#c3c4c7] text-xs font-mono rounded hover:border-[#2271b1] hover:text-[#2271b1] transition-colors" onclick="insertPlaceholder('{customer_name}')" type="button">{customer_name}</button>
+<button aria-label="Insert return_id" class="px-2 py-0.5 bg-white border border-[#c3c4c7] text-xs font-mono rounded hover:border-[#2271b1] hover:text-[#2271b1] transition-colors" onclick="insertPlaceholder('{return_id}')" type="button">{return_id}</button>
+<button aria-label="Insert order_number" class="px-2 py-0.5 bg-white border border-[#c3c4c7] text-xs font-mono rounded hover:border-[#2271b1] hover:text-[#2271b1] transition-colors" onclick="insertPlaceholder('{order_number}')" type="button">{order_number}</button>
+<button aria-label="Insert return_url" class="px-2 py-0.5 bg-white border border-[#c3c4c7] text-xs font-mono rounded hover:border-[#2271b1] hover:text-[#2271b1] transition-colors" onclick="insertPlaceholder('{return_url}')" type="button">{return_url}</button>
+<button aria-label="Insert merchant_address" class="px-2 py-0.5 bg-white border border-[#c3c4c7] text-xs font-mono rounded hover:border-[#2271b1] hover:text-[#2271b1] transition-colors" onclick="insertPlaceholder('{merchant_address}')" type="button">{merchant_address}</button>
+</div>
+</div>
+<!-- Email Format Switcher -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-medium text-[#1d2327] mb-1" for="form-format">Email Type</label>
+<select class="w-full bg-white border border-[#8c8f94] rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-[#2271b1] focus:border-[#2271b1]" id="form-format" onchange="toggleFormatView(this.value)">
+<option selected="" value="html">HTML (WooCommerce Default)</option>
+<option value="plain">Plain text</option>
+</select>
+</div>
+<div>
+<label class="block font-medium text-[#1d2327] mb-1" for="form-encoding">Character Encoding</label>
+<select class="w-full bg-white border border-[#8c8f94] rounded px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-[#2271b1]" id="form-encoding">
+<option>UTF-8 (Default)</option>
+<option>ISO-8859-1</option>
+</select>
+</div>
+</div>
+<!-- Form Buttons -->
+<div class="pt-3 border-t border-[#c3c4c7] flex items-center justify-between">
+<button class="text-xs text-[#646970] hover:text-[#1d2327] underline" onclick="resetDefaults()" type="button">Reset to Default</button>
+<button class="bg-[#2271b1] hover:bg-[#135e96] text-white px-4 py-1.5 rounded text-xs font-semibold transition-colors flex items-center gap-1 shadow-sm" type="submit">
+<span class="material-symbols-outlined !text-[15px]">save</span>
+<span>Save changes</span>
+</button>
+</div>
+</form>
+</div>
+<!-- 4. Interactive Live Preview & Simulation Harness (7 cols) -->
+<div class="lg:col-span-7 space-y-4">
+<!-- OUTSIDE PRODUCT BODY: Testing & Simulation Harness -->
+<section aria-label="Testing and Simulation Harness" class="bg-white border border-[#c3c4c7] rounded p-4 shadow-sm space-y-3">
+<div class="flex items-center justify-between border-b border-[#e2e4e7] pb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#2271b1] !text-[18px]">tune</span>
+<span class="font-semibold text-xs text-[#1d2327]">External Simulation &amp; Test Rig</span>
+</div>
+<span class="text-[11px] text-[#646970]">Does not affect production emails</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+<!-- Delivery State Sim -->
+<div>
+<label class="block font-medium text-[#50575e] mb-1" for="sim-state">Dispatch State:</label>
+<select class="w-full bg-white border border-[#8c8f94] rounded px-2 py-1 text-xs" id="sim-state" onchange="updateSimState(this.value)">
+<option value="sent">Dispatched / Sent (OK)</option>
+<option value="failed">SMTP Delivery Failure (Err)</option>
+<option value="disabled">Email Notification Disabled</option>
+<option value="resend">Queued for Resend</option>
+</select>
+</div>
+<!-- Viewport & Localization -->
+<div>
+<label class="block font-medium text-[#50575e] mb-1" for="sim-locale">Layout / Locale Preview:</label>
+<select class="w-full bg-white border border-[#8c8f94] rounded px-2 py-1 text-xs" id="sim-locale" onchange="toggleLocaleMode(this.value)">
+<option value="standard">Standard (LTR, Desktop 560px)</option>
+<option value="mobile">390px Mobile Viewport</option>
+<option value="rtl">RTL &amp; Long Name Stress Test</option>
+</select>
+</div>
+<!-- Template 07 Outcome variant -->
+<div>
+<label class="block font-medium text-[#50575e] mb-1" for="sim-outcome">T07 Closed Outcome:</label>
+<select class="w-full bg-white border border-[#8c8f94] rounded px-2 py-1 text-xs" id="sim-outcome" onchange="toggleCompletionOutcome(this.value)">
+<option value="refund">Resolved with Preserved Refund</option>
+<option value="norefund">Resolved with No-Refund Outcome</option>
+</select>
+</div>
+</div>
+<!-- Test Trigger Buttons -->
+<div class="pt-2 border-t border-[#e2e4e7] flex items-center justify-between">
+<div class="text-[11px] text-[#646970]">
+                  Fixture: <span class="font-mono text-[#1d2327]">Alex Morgan</span> (alex.morgan@example.com) · Order #10482
+                </div>
+<div class="flex items-center gap-2">
+<button class="bg-[#f6f7f7] border border-[#8c8f94] hover:bg-[#e7f1fb] text-[#2271b1] px-3 py-1 rounded text-xs font-medium flex items-center gap-1 transition-colors" onclick="triggerTestSend(currentSelectedId)" type="button">
+<span class="material-symbols-outlined !text-[14px]">send</span>
+<span>Send Test Email</span>
+</button>
+</div>
+</div>
+<!-- Simulator Status Pill / Banner -->
+<div class="hidden p-2 rounded text-xs flex items-center justify-between transition-all" id="sim-status-banner">
+<span id="sim-status-text">Status banner</span>
+<button aria-label="Dismiss banner" class="font-bold ml-2" onclick="document.getElementById('sim-status-banner').classList.add('hidden')" type="button">×</button>
+</div>
+</section>
+<!-- Interactive Canonical Email Preview Pane -->
+<div class="bg-white border border-[#c3c4c7] rounded shadow-sm overflow-hidden flex flex-col">
+<!-- Preview Chrome Header -->
+<div class="p-3 bg-[#f6f7f7] border-b border-[#c3c4c7] flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#2271b1] !text-[16px]">visibility</span>
+<span class="font-semibold text-xs text-[#1d2327]">Interactive Fixture Preview</span>
+<span class="text-[10px] bg-[#dcdcde] text-[#2c3338] font-mono px-1.5 py-0.5 rounded" id="preview-format-tag">HTML View</span>
+</div>
+<div class="flex items-center gap-2">
+<!-- HTML vs Plain Text Toggle -->
+<div class="flex items-center bg-[#eaeaea] p-0.5 rounded text-xs border border-[#c3c4c7]">
+<button class="px-2 py-0.5 rounded bg-white font-semibold text-[#1d2327] shadow-xs" id="btn-toggle-html" onclick="toggleFormatView('html')" type="button">HTML</button>
+<button class="px-2 py-0.5 rounded text-[#50575e] hover:text-[#1d2327]" id="btn-toggle-plain" onclick="toggleFormatView('plain')" type="button">Plain Text</button>
+</div>
+<!-- Quick template switcher -->
+<label class="sr-only" for="preview-template-select">Choose Template to Preview</label>
+<select class="text-xs bg-white border border-[#8c8f94] rounded py-1 px-2 focus:ring-1 focus:ring-[#2271b1]" id="preview-template-select" onchange="selectTemplate(parseInt(this.value))">
+<option value="1">01: Merchant: New Return Request</option>
+<option value="2">02: Customer: Return Request Received</option>
+<option selected="" value="3">03: Customer: Return Approved</option>
+<option value="4">04: Customer: Return Rejected</option>
+<option value="5">05: Customer: Returned Goods Received</option>
+<option value="6">06: Customer: Refund Issued</option>
+<option value="7">07: Customer: Return Completed</option>
+</select>
+</div>
+</div>
+<!-- Mock Email Client Meta -->
+<div class="p-3 border-b border-[#e2e4e7] bg-white text-xs space-y-1 font-mono">
+<div class="flex items-center">
+<span class="w-16 text-[#646970] font-sans font-medium">From:</span>
+<span class="text-[#1d2327]">Syzenlabs Returns &lt;returns@syzenlabs-store.com&gt;</span>
+</div>
+<div class="flex items-center">
+<span class="w-16 text-[#646970] font-sans font-medium">To:</span>
+<span class="text-[#1d2327]" id="preview-meta-to">Alex Morgan &lt;alex.morgan@example.com&gt;</span>
+</div>
+<div class="flex items-center">
+<span class="w-16 text-[#646970] font-sans font-medium">Subject:</span>
+<span class="text-[#1d2327] font-semibold" id="preview-meta-subject">Return Approved: Instructions for Order #10482 (RMA-2026-1042)</span>
+</div>
+</div>
+<!-- Email Simulation Canvas -->
+<div class="bg-[#F0F0F1] p-6 flex justify-center min-h-[520px] overflow-y-auto custom-scrollbar" id="preview-canvas-bg">
+<div class="w-full max-w-[560px] bg-white border border-[#c3c4c7] rounded shadow-sm overflow-hidden flex flex-col transition-all duration-200" id="email-frame-container">
+<!-- 1. HTML Email View -->
+<div class="flex flex-col" id="html-email-view">
+<!-- Standard WooCommerce Brand Header (Default Woo Purple/Blue #96588a or Merchant Royal Blue #2271b1) -->
+<div class="bg-[#2271b1] text-white p-6">
+<div class="text-[11px] uppercase tracking-wider text-blue-100 font-semibold mb-1">Syzenlabs Demo Store</div>
+<h2 class="text-[20px] font-bold leading-tight" id="email-header-text">Your return has been authorized</h2>
+</div>
+<!-- Email Content Body -->
+<div class="p-6 text-[13px] text-[#2c3338] leading-relaxed space-y-4" id="email-content-area">
+<p id="email-greeting">Hi Alex Morgan,</p>
+<!-- Dynamic Body Lines -->
+<div class="space-y-3" id="email-message-body">
+<!-- Injected via script -->
+</div>
+<!-- Canonical RMA Line Items Table (Shown on applicable templates) -->
+<div class="pt-2" id="preview-line-items-block">
+<div class="text-[11px] font-bold text-[#646970] uppercase tracking-wider mb-2">Return Details:</div>
+<table class="w-full text-left border border-[#e2e4e7] text-[12px]">
+<thead>
+<tr class="bg-[#f6f7f7] border-b border-[#e2e4e7] text-[11px] text-[#646970]">
+<th class="py-1.5 px-3">Item</th>
+<th class="py-1.5 px-3 text-center">Qty</th>
+<th class="py-1.5 px-3 text-right">Price</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e2e4e7]">
+<tr>
+<td class="py-2 px-3">
+<span class="font-medium text-[#1d2327]">Linen Shirt LIN-BLU-M</span>
+<div class="text-[10px] text-[#646970]">SKU: LIN-BLU-M · Order #10482</div>
+</td>
+<td class="py-2 px-3 text-center font-mono">2</td>
+<td class="py-2 px-3 text-right font-medium">$60.00</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-[#fafafa] border-t border-[#e2e4e7] text-[#646970]">
+<td class="py-1.5 px-3 text-right text-[11px]" colspan="2">Tax:</td>
+<td class="py-1.5 px-3 text-right font-mono">$6.00</td>
+</tr>
+<tr class="bg-[#fafafa] font-semibold border-t border-[#e2e4e7] text-[#1d2327]" id="preview-table-total-row">
+<td class="py-2 px-3 text-right text-[11px]" colspan="2">Return Value:</td>
+<td class="py-2 px-3 text-right font-mono" id="preview-table-total-val">$66.00</td>
+</tr>
+</tfoot>
+</table>
+</div>
+<!-- Authenticated Customer Return Action Link -->
+<div class="pt-2 pb-2 text-center" id="preview-action-btn-container">
+<a class="inline-block bg-[#2271b1] text-white text-xs font-semibold px-5 py-2.5 rounded shadow-sm hover:bg-[#135e96] transition-colors" href="/my-account/returns/RMA-2026-1042" id="preview-cta-btn">
+                          View Return Details in My Account
+                        </a>
+</div>
+<!-- Order Meta Footer -->
+<div class="text-[11px] text-[#646970] border-t border-[#e2e4e7] pt-4 space-y-1">
+<p>Order Placed: March 24, 2026 10:14 · Return Requested: March 28, 2026 14:22</p>
+<p>Total Order Amount: $148.00 (Order #10482)</p>
+</div>
+</div>
+<!-- WooCommerce Standard Footer -->
+<div class="bg-[#f6f7f7] p-4 text-center text-[11px] text-[#646970] border-t border-[#e2e4e7]">
+<p class="font-medium text-[#50575e]">Syzenlabs Demo Store</p>
+<p class="mt-0.5">123 Market Street, Austin, TX 78701 · Powered by WooCommerce</p>
+</div>
+</div>
+<!-- 2. Plain Text View (Hidden by default) -->
+<div class="hidden p-6 font-mono text-[12px] text-[#2c3338] bg-white leading-relaxed whitespace-pre-wrap" id="plain-email-view">
+<!-- Injected dynamically -->
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Interactive Data Script -->
+<script>
+    // Canonical Data Fixtures
+    const canonicalFixture = {
+      customerName: "Alex Morgan",
+      customerEmail: "alex.morgan@example.com",
+      merchantEmail: "returns@syzenlabs-store.com",
+      orderNumber: "#10482",
+      orderDate: "March 24, 2026 10:14",
+      orderTotal: "$148.00",
+      rmaId: "RMA-2026-1042",
+      rmaDate: "March 28, 2026 14:22",
+      itemName: "2x Linen Shirt LIN-BLU-M",
+      itemTotal: "$60.00",
+      taxTotal: "$6.00",
+      refundTotal: "$66.00",
+      addressLines: "Acme Returns\n123 Market Street\nAustin, TX 78701",
+      customerPortalUrl: "/my-account/returns/RMA-2026-1042"
+    };
+
+    // 7 Return Lifecycle Templates
+    const templates = {
+      1: {
+        id: 1,
+        title: "01. Merchant: New Return Request",
+        recipientType: "merchant",
+        recipient: "returns@syzenlabs-store.com",
+        subject: "[{site_title}] New Return Request #{return_id} for Order {order_number}",
+        heading: "New Return Request Received",
+        body: "A customer has submitted a new return request for Order {order_number} ({return_id}).\n\nCustomer: {customer_name} ({customer_email})\nItem: 2x Linen Shirt LIN-BLU-M\nRequested Outcome: Refund to original payment method\n\nPlease log in to the WooCommerce admin to review return eligibility.",
+        ctaText: "Review Return in Admin",
+        ctaUrl: "#woocommerce-rma-review",
+        showLineItems: true,
+        merchantEditable: true
+      },
+      2: {
+        id: 2,
+        title: "02. Customer: Return Request Received",
+        recipientType: "customer",
+        recipient: "{customer_email}",
+        subject: "We've received your return request for Order {order_number}",
+        heading: "Your return request is pending review",
+        body: "Hi {customer_name},\n\nWe have received your return request ({return_id}) for Order {order_number}.\n\nOur returns team is currently reviewing your request against our return policy guidelines. You will receive an update once the review is completed.",
+        ctaText: "View Return Status in My Account",
+        ctaUrl: "/my-account/returns/RMA-2026-1042",
+        showLineItems: true,
+        merchantEditable: false
+      },
+      3: {
+        id: 3,
+        title: "03. Customer: Return Approved",
+        recipientType: "customer",
+        recipient: "{customer_email}",
+        subject: "Return Approved: Instructions for {order_number} ({return_id})",
+        heading: "Your return has been authorized",
+        body: "Hi {customer_name},\n\nYour return request for Order {order_number} ({return_id}) has been reviewed and approved.\n\nPlease package your items securely and ship them to our authorized receiving address:\nAcme Returns\n123 Market Street\nAustin, TX 78701\n\nImportant Notice: Standard return shipments do not include a pre-paid postage label. Please ship via your carrier of choice and retain carrier tracking receipt for verification.\n\nTrack your return status: {return_url}",
+        ctaText: "View Instructions in My Account",
+        ctaUrl: "/my-account/returns/RMA-2026-1042",
+        showLineItems: true,
+        merchantEditable: false
+      },
+      4: {
+        id: 4,
+        title: "04. Customer: Return Rejected",
+        recipientType: "customer",
+        recipient: "{customer_email}",
+        subject: "Update on return request for Order {order_number} ({return_id})",
+        heading: "Return request not authorized",
+        merchantReason: "Item was purchased outside the standard 30-day return policy window.",
+        body: "Hi {customer_name},\n\nThank you for contacting us regarding Order {order_number} ({return_id}).\n\nFollowing review by our returns team, we regret to inform you that this return cannot be accepted.\n\nOfficial Reason: {merchant_reason}\n\nIf you have questions or believe this was marked in error, please reply to this email.",
+        ctaText: "View Order in My Account",
+        ctaUrl: "/my-account/returns/RMA-2026-1042",
+        showLineItems: true,
+        merchantEditable: false
+      },
+      5: {
+        id: 5,
+        title: "05. Customer: Returned Goods Received",
+        recipientType: "customer",
+        recipient: "{customer_email}",
+        subject: "We've received your returned items ({return_id})",
+        heading: "Returned items received at our facility",
+        body: "Hi {customer_name},\n\nThis is to notify you that our staff has manually confirmed receipt of your returned package for Order {order_number} ({return_id}).\n\nOur team will now perform a standard condition verification of the returned item(s).\n\nPlease note: This email confirms physical receipt only and does not represent completed refund processing.",
+        ctaText: "Check Return Status",
+        ctaUrl: "/my-account/returns/RMA-2026-1042",
+        showLineItems: true,
+        merchantEditable: false
+      },
+      6: {
+        id: 6,
+        title: "06. Customer: Refund Issued",
+        recipientType: "customer",
+        recipient: "{customer_email}",
+        subject: "Refund Issued: Order {order_number} ({return_id})",
+        heading: "Your refund of $66.00 has been issued",
+        body: "Hi {customer_name},\n\nYour return {return_id} has been processed and a refund of $66.00 has been confirmed.\n\nRefund Details:\n- Payment Reference: WooCommerce Refund linked to Order #10510 (Visa ending in 4242)\n- Amount: $66.00 ($60.00 subtotal + $6.00 tax)\n- Store Credit: No store credit was issued; funds refunded to original payment method.\n\nPlease allow 3–5 business days for the credit to appear on your payment statement.",
+        ctaText: "View Refund Receipt in My Account",
+        ctaUrl: "/my-account/returns/RMA-2026-1042",
+        showLineItems: true,
+        merchantEditable: false
+      },
+      7: {
+        id: 7,
+        title: "07. Customer: Return Completed",
+        recipientType: "customer",
+        recipient: "{customer_email}",
+        subject: "Return Case Closed: Order {order_number} ({return_id})",
+        heading: "Your return lifecycle is completed",
+        resolutionMode: "refund", // "refund" or "norefund"
+        body: "Hi {customer_name},\n\nAll actions for Return {return_id} (Order {order_number}) have been finalized and the return case is now officially closed.\n\nResolution Summary: Resolved with confirmed refund of $66.00 to original payment method. Inventory returned was processed with no restock penalty.\n\nThank you for shopping with Syzenlabs Demo Store.",
+        ctaText: "View Closed RMA in My Account",
+        ctaUrl: "/my-account/returns/RMA-2026-1042",
+        showLineItems: true,
+        merchantEditable: false
+      }
+    };
+
+    let currentSelectedId = 3;
+    let enabledTemplates = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true };
+    let currentFormat = "html";
+    let currentLocaleMode = "standard";
+
+    function selectTemplate(id) {
+      currentSelectedId = id;
+      const data = templates[id];
+      if (!data) return;
+
+      // Update Form Inputs
+      document.getElementById('panel-title').innerText = data.title;
+      document.getElementById('template-active-toggle').checked = enabledTemplates[id];
+
+      const recipInput = document.getElementById('form-recipient');
+      const recipNote = document.getElementById('recipient-edit-note');
+      const recipHelp = document.getElementById('recipient-help-text');
+
+      if (data.merchantEditable) {
+        recipInput.removeAttribute('readonly');
+        recipInput.classList.remove('bg-[#f6f7f7]', 'text-[#50575e]', 'cursor-not-allowed');
+        recipInput.classList.add('bg-white', 'text-[#1d2327]');
+        recipInput.value = data.recipient;
+        recipNote.innerText = "(Editable for store administrator notifications)";
+        recipHelp.innerText = "Enter the email address(es) that should receive new RMA merchant alerts (comma-separated).";
+      } else {
+        recipInput.setAttribute('readonly', 'readonly');
+        recipInput.classList.remove('bg-white', 'text-[#1d2327]');
+        recipInput.classList.add('bg-[#f6f7f7]', 'text-[#50575e]', 'cursor-not-allowed');
+        recipInput.value = "{customer_email}";
+        recipNote.innerText = "(Customer email dynamically bound)";
+        recipHelp.innerText = "This email is automatically dispatched to the customer on Order #10482.";
+      }
+
+      document.getElementById('form-subject').value = data.subject;
+      document.getElementById('form-heading').value = data.heading;
+      document.getElementById('form-body').value = data.body;
+
+      // Toggle rejection reason field
+      const reasonContainer = document.getElementById('merchant-reason-container');
+      if (id === 4) {
+        reasonContainer.classList.remove('hidden');
+        document.getElementById('form-merchant-reason').value = data.merchantReason || "Item was purchased outside the standard 30-day return policy window.";
+      } else {
+        reasonContainer.classList.add('hidden');
+      }
+
+      // Sync Table Row Highlight
+      for (let i = 1; i <= 7; i++) {
+        const row = document.getElementById(`table-row-${i}`);
+        if (row) {
+          if (i === id) {
+            row.className = "bg-[#f0f6fc] hover:bg-[#e7f1fb] transition-colors cursor-pointer border-l-4 border-l-[#2271b1]";
+            const btn = row.querySelector('button');
+            if (btn) {
+              btn.className = "px-2.5 py-1 text-xs font-semibold rounded bg-[#2271b1] text-white hover:bg-[#135e96] transition-colors";
+              btn.innerText = "Editing";
+            }
+          } else {
+            row.className = "hover:bg-[#f6f7f7] transition-colors cursor-pointer";
+            const btn = row.querySelector('button');
+            if (btn) {
+              btn.className = "px-2.5 py-1 text-xs font-medium rounded border border-[#2271b1] text-[#2271b1] hover:bg-[#f0f6fc] transition-colors";
+              btn.innerText = "Manage";
+            }
+          }
+        }
+      }
+
+      // Sync Dropdown Select
+      document.getElementById('preview-template-select').value = id;
+
+      // Render Preview
+      renderPreview();
+    }
+
+    function renderPreview() {
+      const data = templates[currentSelectedId];
+      if (!data) return;
+
+      const isRTL = currentLocaleMode === "rtl";
+      const customerDisplay = isRTL ? "أليكس مورغان (Alex Morgan Extremely-Long-Name-Test)" : canonicalFixture.customerName;
+
+      // Resolve variables
+      const recipientString = data.recipientType === "merchant" 
+        ? `Syzenlabs Admin <${data.recipient}>` 
+        : `${customerDisplay} <${canonicalFixture.customerEmail}>`;
+
+      const resolvedSubject = data.subject
+        .replace('{site_title}', 'Syzenlabs Demo Store')
+        .replace('{order_number}', canonicalFixture.orderNumber)
+        .replace('{return_id}', canonicalFixture.rmaId)
+        .replace('{customer_name}', customerDisplay);
+
+      const resolvedHeading = data.heading;
+
+      // Header Meta
+      document.getElementById('preview-meta-to').innerText = recipientString;
+      document.getElementById('preview-meta-subject').innerText = resolvedSubject;
+      document.getElementById('email-header-text').innerText = resolvedHeading;
+      document.getElementById('email-greeting').innerText = isRTL ? `مرحباً ${customerDisplay}،` : `Hi ${customerDisplay},`;
+
+      // CTA Link
+      const ctaBtn = document.getElementById('preview-cta-btn');
+      ctaBtn.innerText = data.ctaText;
+      ctaBtn.href = data.ctaUrl;
+
+      // Body Construction
+      const container = document.getElementById('email-message-body');
+      container.innerHTML = '';
+
+      let bodyText = data.body
+        .replace(/{customer_name}/g, customerDisplay)
+        .replace(/{customer_email}/g, canonicalFixture.customerEmail)
+        .replace(/{order_number}/g, canonicalFixture.orderNumber)
+        .replace(/{return_id}/g, canonicalFixture.rmaId)
+        .replace(/{return_url}/g, 'https://example.com' + canonicalFixture.customerPortalUrl)
+        .replace(/{merchant_reason}/g, data.merchantReason || "Item was purchased outside the standard 30-day return policy window.")
+        .replace(/{merchant_address}/g, canonicalFixture.addressLines);
+
+      const paragraphs = bodyText.split('\n\n');
+
+      paragraphs.forEach((para, idx) => {
+        const p = document.createElement('p');
+        p.innerText = para;
+        container.appendChild(p);
+
+        // Template 03: Inject 123 Market St Instructions Box strictly (NO $66 payment promises!)
+        if (data.id === 3 && idx === 1) {
+          const instBox = document.createElement('div');
+          instBox.className = "bg-[#f8fafc] border border-[#cbd5e1] p-3.5 rounded text-[13px] space-y-1.5 my-2";
+          instBox.innerHTML = `
+            <div class="font-bold text-[#0f172a] flex items-center gap-1.5">
+              <span class="material-symbols-outlined !text-[16px] text-[#2271b1]">location_on</span>
+              <span>Merchant Ship-Back Destination:</span>
+            </div>
+            <p class="font-medium text-[#334155] leading-relaxed">
+              Acme Returns<br>
+              123 Market Street<br>
+              Austin, TX 78701
+            </p>
+            <div class="pt-1.5 border-t border-[#e2e8f0] text-[12px] text-[#64748b]">
+              <strong>Shipping Requirement:</strong> Returns must be shipped with tracking. Standard return postage is customer-paid; retain carrier tracking receipt.
+            </div>
+          `;
+          container.appendChild(instBox);
+        }
+
+        // Template 04: Public Rejection Box
+        if (data.id === 4 && idx === 1) {
+          const rejBox = document.createElement('div');
+          rejBox.className = "bg-[#fff8f8] border border-[#ffcdd2] p-3 rounded text-[12px] text-[#b71c1c] my-2";
+          rejBox.innerHTML = `<strong>Official Merchant Statement:</strong> ${data.merchantReason || "Item was purchased outside the standard 30-day return policy window."}`;
+          container.appendChild(rejBox);
+        }
+      });
+
+      // Template 07: Outcome Customization
+      if (data.id === 7) {
+        const totalRow = document.getElementById('preview-table-total-row');
+        const totalVal = document.getElementById('preview-table-total-val');
+        if (data.resolutionMode === "norefund") {
+          totalVal.innerText = "$0.00 (No Refund)";
+        } else {
+          totalVal.innerText = "$66.00 (Preserved)";
+        }
+      }
+
+      // Plain Text Representation
+      const plainTextContent = `========================================================
+SYZENLABS DEMO STORE
+${resolvedHeading.toUpperCase()}
+========================================================
+
+From: Syzenlabs Returns <returns@syzenlabs-store.com>
+To: ${recipientString}
+Subject: ${resolvedSubject}
+
+${bodyText}
+
+--------------------------------------------------------
+Return Items:
+- 2x Linen Shirt LIN-BLU-M: $60.00
+- Tax: $6.00
+${data.id === 7 && data.resolutionMode === 'norefund' ? 'Outcome: Resolved with no refund issued' : 'Outcome: $66.00 Refund (Order #10482)'}
+--------------------------------------------------------
+
+Direct authenticated return portal:
+https://example.com/my-account/returns/RMA-2026-1042
+
+Order Placed: March 24, 2026 10:14 | RMA Date: March 28, 2026 14:22
+--
+Syzenlabs Demo Store
+123 Market Street, Austin, TX 78701
+Powered by WooCommerce`;
+
+      document.getElementById('plain-email-view').innerText = plainTextContent;
+
+      // RTL Styling Check
+      const frame = document.getElementById('email-frame-container');
+      if (isRTL) {
+        frame.setAttribute('dir', 'rtl');
+        container.style.textAlign = 'right';
+      } else {
+        frame.removeAttribute('dir');
+        container.style.textAlign = 'left';
+      }
+    }
+
+    function toggleFormatView(val) {
+      currentFormat = val;
+      const htmlView = document.getElementById('html-email-view');
+      const plainView = document.getElementById('plain-email-view');
+      const btnHtml = document.getElementById('btn-toggle-html');
+      const btnPlain = document.getElementById('btn-toggle-plain');
+      const tag = document.getElementById('preview-format-tag');
+      const formSelect = document.getElementById('form-format');
+
+      if (formSelect) formSelect.value = val;
+
+      if (val === 'plain') {
+        htmlView.classList.add('hidden');
+        plainView.classList.remove('hidden');
+        btnPlain.className = "px-2 py-0.5 rounded bg-white font-semibold text-[#1d2327] shadow-xs";
+        btnHtml.className = "px-2 py-0.5 rounded text-[#50575e] hover:text-[#1d2327]";
+        tag.innerText = "Plain Text View";
+      } else {
+        htmlView.classList.remove('hidden');
+        plainView.classList.add('hidden');
+        btnHtml.className = "px-2 py-0.5 rounded bg-white font-semibold text-[#1d2327] shadow-xs";
+        btnPlain.className = "px-2 py-0.5 rounded text-[#50575e] hover:text-[#1d2327]";
+        tag.innerText = "HTML View";
+      }
+    }
+
+    function toggleLocaleMode(val) {
+      currentLocaleMode = val;
+      const frame = document.getElementById('email-frame-container');
+      if (val === 'mobile') {
+        frame.style.maxWidth = '390px';
+      } else {
+        frame.style.maxWidth = '560px';
+      }
+      renderPreview();
+    }
+
+    function toggleCompletionOutcome(val) {
+      templates[7].resolutionMode = val;
+      if (val === "norefund") {
+        templates[7].body = "Hi {customer_name},\n\nAll actions for Return {return_id} (Order {order_number}) have been finalized and the return case is now officially closed.\n\nResolution Summary: Closed with no refund under the merchant inspection guidelines. No restock was credited.\n\nThank you for contacting Syzenlabs Demo Store.";
+      } else {
+        templates[7].body = "Hi {customer_name},\n\nAll actions for Return {return_id} (Order {order_number}) have been finalized and the return case is now officially closed.\n\nResolution Summary: Resolved with confirmed refund of $66.00 to original payment method. Inventory returned was processed with no restock penalty.\n\nThank you for shopping with Syzenlabs Demo Store.";
+      }
+
+      if (currentSelectedId === 7) {
+        document.getElementById('form-body').value = templates[7].body;
+        renderPreview();
+      }
+    }
+
+    function updateSimState(state) {
+      const banner = document.getElementById('sim-status-banner');
+      const text = document.getElementById('sim-status-text');
+
+      banner.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-300', 'bg-red-50', 'text-red-800', 'border-red-300', 'bg-amber-50', 'text-amber-800', 'border-amber-300', 'bg-blue-50', 'text-blue-800', 'border-blue-300');
+      banner.classList.add('border');
+
+      if (state === 'sent') {
+        banner.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-300');
+        text.innerHTML = `<strong>Simulation:</strong> 250 OK - Transactional email accepted by customer MX mail exchange.`;
+      } else if (state === 'failed') {
+        banner.classList.add('bg-red-50', 'text-red-800', 'border-red-300');
+        text.innerHTML = `<strong>Simulation:</strong> 550 SMTP Recipient Rejected - alex.morgan@example.com (Mailbox Full/Hard Bounce simulated).`;
+      } else if (state === 'disabled') {
+        banner.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+        text.innerHTML = `<strong>Simulation:</strong> Event suppressed. Template is currently disabled in WooCommerce configuration.`;
+      } else if (state === 'resend') {
+        banner.classList.add('bg-blue-50', 'text-blue-800', 'border-blue-300');
+        text.innerHTML = `<strong>Simulation:</strong> Re-send action queued in Action Scheduler for background processing.`;
+      }
+    }
+
+    function toggleEmailEnabled(id, isChecked) {
+      enabledTemplates[id] = isChecked;
+      if (id === currentSelectedId) {
+        document.getElementById('template-active-toggle').checked = isChecked;
+      }
+      recalcEnabledCounter();
+    }
+
+    function toggleCurrentTemplateStatus(isChecked) {
+      enabledTemplates[currentSelectedId] = isChecked;
+      const chk = document.getElementById(`enable-chk-${currentSelectedId}`);
+      if (chk) chk.checked = isChecked;
+      recalcEnabledCounter();
+    }
+
+    function recalcEnabledCounter() {
+      let count = 0;
+      for (let i = 1; i <= 7; i++) {
+        if (enabledTemplates[i]) count++;
+      }
+      document.getElementById('active-enabled-counter').innerText = count;
+    }
+
+    function insertPlaceholder(token) {
+      const textarea = document.getElementById('form-body');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      textarea.value = text.substring(0, start) + token + text.substring(end);
+      textarea.focus();
+      textarea.selectionStart = textarea.selectionEnd = start + token.length;
+    }
+
+    function saveTemplateChanges() {
+      const data = templates[currentSelectedId];
+      data.subject = document.getElementById('form-subject').value;
+      data.heading = document.getElementById('form-heading').value;
+      data.body = document.getElementById('form-body').value;
+
+      if (data.merchantEditable) {
+        const customRecip = document.getElementById('form-recipient').value.trim();
+        if (customRecip) {
+          data.recipient = customRecip;
+          const tblBadge = document.getElementById('tbl-recip-1');
+          if (tblBadge) tblBadge.innerText = customRecip;
+        }
+      }
+
+      if (currentSelectedId === 4) {
+        data.merchantReason = document.getElementById('form-merchant-reason').value;
+      }
+
+      renderPreview();
+
+      const banner = document.getElementById('sim-status-banner');
+      const text = document.getElementById('sim-status-text');
+      banner.className = "p-2 rounded text-xs flex items-center justify-between border bg-emerald-50 text-emerald-800 border-emerald-300 transition-all";
+      banner.classList.remove('hidden');
+      text.innerHTML = `<strong>Success:</strong> Changes saved for template "${data.title}".`;
+      setTimeout(() => banner.classList.add('hidden'), 4000);
+    }
+
+    function resetDefaults() {
+      selectTemplate(currentSelectedId);
+    }
+
+    function triggerTestSend(id) {
+      const t = templates[id];
+      const target = (t.recipientType === 'merchant') ? t.recipient : canonicalFixture.customerEmail;
+      const banner = document.getElementById('sim-status-banner');
+      const text = document.getElementById('sim-status-text');
+      banner.className = "p-2 rounded text-xs flex items-center justify-between border bg-emerald-50 text-emerald-800 border-emerald-300 transition-all";
+      banner.classList.remove('hidden');
+      text.innerHTML = `<strong>Test Email Sent:</strong> Dispatched "${t.title}" fixture sample to ${target}.`;
+      setTimeout(() => banner.classList.add('hidden'), 5000);
+    }
+
+    // Initialize Default State
+    document.addEventListener('DOMContentLoaded', () => {
+      selectTemplate(3);
+    });
+  </script>
+</body></html>

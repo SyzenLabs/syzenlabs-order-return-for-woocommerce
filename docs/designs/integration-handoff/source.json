@@ -1,0 +1,27 @@
+{
+  "deviceType": "DESKTOP",
+  "height": "2048",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/44be20b8fd8d490890cf0375c6473f34:download",
+    "mimeType": "text/html",
+    "name": "projects/8776734224410825316/files/44be20b8fd8d490890cf0375c6473f34"
+  },
+  "name": "projects/8776734224410825316/screens/d1bbb85099eb4cc490dac470a2e3e14c",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/9d03c869c303496ca7d977fe0c7dfc38:download",
+    "mimeType": "png",
+    "name": "projects/8776734224410825316/files/9d03c869c303496ca7d977fe0c7dfc38"
+  },
+  "title": "05 WooCommerce Controls & Handoff",
+  "width": "2560",
+  "downloadedDate": "2026-10-31",
+  "screenshotMetadata": {
+    "mimeType": "png"
+  },
+  "implementationTasks": [
+    3,
+    7,
+    11
+  ],
+  "authority": "Visual reference; implementation plan and handoff overrides take precedence."
+}

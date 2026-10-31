@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-31",
+  "selected_workspaces": 5,
+  "html_files": 5,
+  "verified_screenshots": 5,
+  "source_metadata_files": 5,
+  "asset_hashes_verified": 15,
+  "plan_task_connections": 11,
+  "active_markdown_links_checked": 78,
+  "active_links_or_anchors_missing": 0,
+  "old_unpacked_drafts_removed": true,
+  "archive_entries": 129,
+  "history_archive_integrity": "passed",
+  "plugin_runtime_files_created": 0,
+  "ui_status": "Known prototype defects remain; apply handoff H01-H10 during implementation",
+  "historical_browser_report": "Contains earlier targeted checks and failures; not rerun or represented as a passing plugin suite"
+}

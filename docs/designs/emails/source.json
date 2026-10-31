@@ -1,0 +1,25 @@
+{
+  "deviceType": "DESKTOP",
+  "height": "2120",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/e00073d7d7474b029112cd2c3431d169:download",
+    "mimeType": "text/html",
+    "name": "projects/8776734224410825316/files/e00073d7d7474b029112cd2c3431d169"
+  },
+  "name": "projects/8776734224410825316/screens/9494249fe3c542dfaac486b90e728cec",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/5cbfcb6e0ff24ce488ab78f500585a3a:download",
+    "mimeType": "png",
+    "name": "projects/8776734224410825316/files/5cbfcb6e0ff24ce488ab78f500585a3a"
+  },
+  "title": "04 WooCommerce Return Notifications",
+  "width": "2560",
+  "downloadedDate": "2026-10-31",
+  "screenshotMetadata": {
+    "mimeType": "png"
+  },
+  "implementationTasks": [
+    9
+  ],
+  "authority": "Visual reference; implementation plan and handoff overrides take precedence."
+}

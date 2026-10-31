@@ -1,0 +1,174 @@
+{
+  "projectId": "8776734224410825316",
+  "projectUrl": "https://stitch.withgoogle.com/projects/8776734224410825316",
+  "downloadedDate": "2026-10-31",
+  "status": "Implementation references with documented unresolved prototype defects",
+  "plan": "../2026-10-30-free-version-implementation-plan.md",
+  "handoff": "../2026-10-31-design-implementation-handoff.md",
+  "canonicalTokens": "DESIGN.md",
+  "screens": [
+    {
+      "key": "staff-workspace",
+      "title": "01 Staff Returns Workspace",
+      "screenId": "9d73b9c0028a4fb2995c38ac7e5553db",
+      "html": "staff-workspace/code.html",
+      "screenshot": "staff-workspace/screen.jpg",
+      "source": "staff-workspace/source.json",
+      "implementationTasks": [
+        4,
+        7,
+        8
+      ],
+      "referenceStatus": "Selected latest export; apply mandatory corrections from handoff before implementation.",
+      "image": {
+        "width": 1280,
+        "height": 1056,
+        "format": "JPEG"
+      },
+      "files": {
+        "html": {
+          "bytes": 94872,
+          "sha256": "c0ec22a77ce4e6237a7e36dd793f143edaa8304bba426e5237b0352f4629b8fd"
+        },
+        "screenshot": {
+          "bytes": 129917,
+          "sha256": "27b4242b7639248d4e957a6a8dd185e071e5faf293f298c552988495c60c9fae"
+        },
+        "source": {
+          "bytes": 954,
+          "sha256": "6cfacb5325c41bc90167c632fb8ef1dcd3a299bf52ea11b41c6f78b202a5c72a"
+        }
+      }
+    },
+    {
+      "key": "customer-portal",
+      "title": "02 Customer Returns Portal",
+      "screenId": "a0b13462550d40ef9fde50e53d6116bb",
+      "html": "customer-portal/code.html",
+      "screenshot": "customer-portal/screen.png",
+      "source": "customer-portal/source.json",
+      "implementationTasks": [
+        3,
+        5,
+        6
+      ],
+      "referenceStatus": "Selected latest export; apply mandatory corrections from handoff before implementation.",
+      "image": {
+        "width": 2560,
+        "height": 2192,
+        "format": "PNG"
+      },
+      "files": {
+        "html": {
+          "bytes": 100744,
+          "sha256": "c03f255e5986c7bd378d10423e9ad79d2d98c05e86d52e5911b674fe73a3e7df"
+        },
+        "screenshot": {
+          "bytes": 386768,
+          "sha256": "b7ede34bb15d0c5b9fa26bd61b9d880931c43f9d62039bcbcf73658338a269fb"
+        },
+        "source": {
+          "bytes": 951,
+          "sha256": "bf24f033321b5d2ad3b361004c30a114b7e36c84da2dee23185a7340a61b7e6d"
+        }
+      }
+    },
+    {
+      "key": "settings",
+      "title": "03 Returns Settings Policy & Privacy",
+      "screenId": "bc0640560807476e8ac8b03ee9d9e71b",
+      "html": "settings/code.html",
+      "screenshot": "settings/screen.png",
+      "source": "settings/source.json",
+      "implementationTasks": [
+        3,
+        9,
+        10
+      ],
+      "referenceStatus": "Selected latest export; apply mandatory corrections from handoff before implementation.",
+      "image": {
+        "width": 2560,
+        "height": 2266,
+        "format": "PNG"
+      },
+      "files": {
+        "html": {
+          "bytes": 92562,
+          "sha256": "64233f4c3e90655b6ee170ff922270bc2de1f64af305572e24fdb07b9dc879f2"
+        },
+        "screenshot": {
+          "bytes": 454608,
+          "sha256": "0496527ad4495736d90012d1a3a30b37d11e355ab599f422da5e315c6adce178"
+        },
+        "source": {
+          "bytes": 962,
+          "sha256": "4ccae80f9759207a7c469795302796dc16d1313886331eb3879f95d247c1c6ed"
+        }
+      }
+    },
+    {
+      "key": "emails",
+      "title": "04 WooCommerce Return Notifications",
+      "screenId": "9494249fe3c542dfaac486b90e728cec",
+      "html": "emails/code.html",
+      "screenshot": "emails/screen.png",
+      "source": "emails/source.json",
+      "implementationTasks": [
+        9
+      ],
+      "referenceStatus": "Selected latest export; apply mandatory corrections from handoff before implementation.",
+      "image": {
+        "width": 2560,
+        "height": 2120,
+        "format": "PNG"
+      },
+      "files": {
+        "html": {
+          "bytes": 60435,
+          "sha256": "e3e7aa591d14ff6112cdc81bd63b767ef06e3f2c4cbdd18b485b45e653ab3da3"
+        },
+        "screenshot": {
+          "bytes": 576770,
+          "sha256": "8bd49fefcbbca4a523acb98f8a4739addfe52c47d5abae47a56c1522b545ef20"
+        },
+        "source": {
+          "bytes": 946,
+          "sha256": "16bfbc9578cc4cc06d3ca45f78cbcc02c268bf2d942d7ad3a9fe337d5a07a4f2"
+        }
+      }
+    },
+    {
+      "key": "integration-handoff",
+      "title": "05 WooCommerce Controls & Handoff",
+      "screenId": "d1bbb85099eb4cc490dac470a2e3e14c",
+      "html": "integration-handoff/code.html",
+      "screenshot": "integration-handoff/screen.png",
+      "source": "integration-handoff/source.json",
+      "implementationTasks": [
+        3,
+        7,
+        11
+      ],
+      "referenceStatus": "Selected latest export; apply mandatory corrections from handoff before implementation.",
+      "image": {
+        "width": 2560,
+        "height": 2048,
+        "format": "PNG"
+      },
+      "files": {
+        "html": {
+          "bytes": 61389,
+          "sha256": "e3fb979d76c88fb5893b14ac076999a60b8f9ab58d41906e9b444a20b6d15ae2"
+        },
+        "screenshot": {
+          "bytes": 390509,
+          "sha256": "408f1a6add539f0a044022b2d8e917b4d8030abb05dd3c70615482c154178220"
+        },
+        "source": {
+          "bytes": 959,
+          "sha256": "7f59ff91d922b07c9a63f6a8bf7182ca5291b8d8d53e45829ad54650cfcea7b0"
+        }
+      }
+    }
+  ]
+}

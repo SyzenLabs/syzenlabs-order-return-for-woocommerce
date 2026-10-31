@@ -1,0 +1,27 @@
+{
+  "deviceType": "DESKTOP",
+  "height": "2192",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/90ebbf620f2c43dd87d79a0c5851ef72:download",
+    "mimeType": "text/html",
+    "name": "projects/8776734224410825316/files/90ebbf620f2c43dd87d79a0c5851ef72"
+  },
+  "name": "projects/8776734224410825316/screens/a0b13462550d40ef9fde50e53d6116bb",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/6bf63ca309cb45fab7ea9354c183a32f:download",
+    "mimeType": "png",
+    "name": "projects/8776734224410825316/files/6bf63ca309cb45fab7ea9354c183a32f"
+  },
+  "title": "02 Customer Returns Portal",
+  "width": "2560",
+  "downloadedDate": "2026-10-31",
+  "screenshotMetadata": {
+    "mimeType": "png"
+  },
+  "implementationTasks": [
+    3,
+    5,
+    6
+  ],
+  "authority": "Visual reference; implementation plan and handoff overrides take precedence."
+}

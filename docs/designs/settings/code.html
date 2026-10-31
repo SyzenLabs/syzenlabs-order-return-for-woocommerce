@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Returns &amp; Refunds Settings — Policy &amp; Privacy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#2563EB',
+              hover: '#1D4ED8',
+              container: '#2563EB',
+              'on-container': '#FFFFFF',
+            },
+            canvas: '#F4F4F5',
+            surface: {
+              DEFAULT: '#FFFFFF',
+              low: '#FAFAFA',
+              container: '#F4F4F5',
+              high: '#E4E4E7',
+              highest: '#D4D4D8'
+            },
+            text: {
+              DEFAULT: '#18181B',
+              muted: '#52525B',
+            },
+            outline: {
+              DEFAULT: '#71717A',
+              variant: '#D4D4D8'
+            },
+            error: {
+              DEFAULT: '#B91C1C',
+              surface: '#FEF2F2',
+              border: '#FECACA'
+            },
+            success: {
+              DEFAULT: '#15803D',
+              surface: '#F0FDF4',
+              border: '#BBF7D0'
+            },
+            warning: {
+              DEFAULT: '#B45309',
+              surface: '#FFFBEB',
+              border: '#FDE68A'
+            },
+            wp: {
+              bar: '#1D2327',
+              sidebar: '#1D2327',
+              active: '#2271B1',
+              text: '#F0F0F1',
+              subtext: '#A7AAAD'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          fontSize: {
+            admin: ['13px', '19px'],
+            'admin-sm': ['12px', '16px'],
+            'admin-xs': ['11px', '14px'],
+            'customer-body': ['15px', '23px'],
+          },
+          borderRadius: {
+            DEFAULT: '0.5rem',
+            lg: '0.5rem',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      color: #18181B;
+      background-color: #F4F4F5;
+      margin: 0;
+      padding: 0;
+    }
+    .material-symbols-outlined {
+      font-size: 18px;
+      line-height: 1;
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+    .tab-active {
+      border-bottom: 2px solid #2563EB;
+      color: #2563EB;
+      font-weight: 600;
+    }
+    .wp-menu-active {
+      background-color: #2271B1;
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 1px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-text min-h-screen flex flex-col">
+<!-- TOP PROTOTYPE TESTBENCH -->
+<header class="bg-neutral-900 text-white text-xs px-4 py-2 border-b border-neutral-700 flex flex-wrap items-center justify-between gap-2 z-50">
+<div class="flex items-center gap-3">
+<span class="bg-blue-600 text-white font-bold px-2 py-0.5 rounded text-[11px] uppercase tracking-wider">Testbench</span>
+<span class="font-semibold text-neutral-200">Return Policy &amp; Privacy Settings</span>
+</div>
+<div class="flex items-center gap-3 flex-wrap">
+<!-- State switcher for testing -->
+<div class="flex items-center gap-1.5 bg-neutral-800 px-2 py-1 rounded border border-neutral-700">
+<span class="text-neutral-400 text-[11px]">Save Status:</span>
+<button class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[11px] font-medium transition-colors" id="btn-state-normal" onclick="setScreenState('normal')">Saved / Clean</button>
+<button class="px-1.5 py-0.5 rounded hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors" id="btn-state-unsaved" onclick="setScreenState('unsaved')">Unsaved</button>
+<button class="px-1.5 py-0.5 rounded hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors" id="btn-state-error" onclick="setScreenState('error')">Validation Error</button>
+</div>
+<!-- Policy Draft State Simulator -->
+<div class="flex items-center gap-1.5 bg-neutral-800 px-2 py-1 rounded border border-neutral-700">
+<span class="text-neutral-400 text-[11px]">Policy Page State:</span>
+<button class="px-1.5 py-0.5 rounded hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors" id="btn-draft-none" onclick="setPolicyPageState('none')">No Page</button>
+<button class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[11px] font-medium transition-colors" id="btn-draft-existing" onclick="setPolicyPageState('draft')">Existing Draft</button>
+<button class="px-1.5 py-0.5 rounded hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors" id="btn-draft-published" onclick="setPolicyPageState('published')">Published</button>
+</div>
+<!-- Storage error toggle -->
+<button class="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-amber-300 border border-neutral-700 text-[11px] transition-colors flex items-center gap-1" id="btn-state-storage-unavail" onclick="toggleStorageState()">
+<span class="material-symbols-outlined text-[13px]">lock</span>
+        Toggle Storage Available/Error
+      </button>
+<button class="px-2 py-1 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-200 border border-neutral-700 flex items-center gap-1 text-[11px]" id="viewport-toggle-btn" onclick="toggleMobileViewport()">
+<span class="material-symbols-outlined text-[14px]">smartphone</span>
+        Mobile 390px
+      </button>
+</div>
+</header>
+<!-- WORDPRESS HOST TOOLBAR -->
+<div class="h-8 bg-wp-bar text-wp-text text-[12px] flex items-center justify-between px-3 shrink-0 select-none z-40 border-b border-neutral-800" id="wpadminbar">
+<div class="flex items-center space-x-4">
+<div class="flex items-center space-x-1.5 hover:text-white cursor-pointer py-1">
+<svg class="w-4 h-4 fill-current text-neutral-300" viewbox="0 0 20 20">
+<path d="M10 0C4.477 0 0 4.477 0 10c0 5.523 4.477 10 10 10 5.523 0 10-4.477 10-10 0-5.523-4.477-10-10-10zm0 18.25c-4.556 0-8.25-3.694-8.25-8.25S5.444 1.75 10 1.75 18.25 5.444 18.25 10s-3.694 8.25-8.25 8.25zM2.42 10c0 1.696.538 3.267 1.455 4.56L9.61 3.52C5.556 3.86 2.42 6.57 2.42 10zm11.724 4.56c.917-1.293 1.456-2.864 1.456-4.56 0-3.43-3.136-6.14-7.19-6.48l5.734 11.04zM10 17.58c-1.396 0-2.68-.42-3.75-1.144L10 9.287l3.75 7.15c-1.07.723-2.354 1.143-3.75 1.143z"></path>
+</svg>
+<span class="font-medium text-neutral-200">Store Admin</span>
+</div>
+<div class="flex items-center space-x-1 hover:text-white cursor-pointer py-1 text-wp-subtext">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+<span>Updates</span>
+<span class="bg-blue-600 text-white rounded-full text-[10px] px-1.5 py-0.2">1</span>
+</div>
+</div>
+<div class="flex items-center space-x-3 text-wp-subtext">
+<span class="text-neutral-300">Howdy, <strong class="text-white font-semibold">Store Manager</strong></span>
+<div class="w-5 h-5 rounded-full bg-neutral-700 flex items-center justify-center text-white text-[10px] font-bold">M</div>
+</div>
+</div>
+<!-- WORKSPACE WRAPPER -->
+<div class="flex flex-1 w-full bg-canvas transition-all duration-300" id="workspace-container">
+<!-- WORDPRESS SIDEBAR -->
+<nav aria-label="WordPress Administration Menu" class="w-[160px] bg-wp-sidebar shrink-0 text-wp-text text-[12px] flex flex-col justify-between py-2 border-r border-neutral-800 min-h-screen hidden sm:flex" id="wp-sidebar">
+<div class="space-y-0.5">
+<div class="px-3 py-2 text-wp-subtext hover:text-white flex items-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">dashboard</span>
+<span>Dashboard</span>
+</div>
+<div class="px-3 py-2 text-wp-subtext hover:text-white flex items-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">article</span>
+<span>Pages</span>
+</div>
+<div class="pt-2 pb-1 px-3 text-[10px] uppercase font-bold tracking-wider text-neutral-500">WooCommerce</div>
+<div class="px-3 py-2 text-wp-subtext hover:text-white flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+<span>Orders</span>
+</div>
+</div>
+<!-- RETURNS SECTION -->
+<div class="bg-neutral-800/80 rounded-sm mx-1 p-1">
+<div class="px-2 py-1.5 text-neutral-200 font-semibold text-[11px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-blue-400">assignment_return</span>
+<span>Returns</span>
+</div>
+<div class="space-y-0.5 pl-3 mt-1 text-[11px]">
+<a class="block px-2 py-1 text-wp-subtext hover:text-white rounded" href="javascript:void(0)" onclick="notifyNotice('Switched to Returns Requests Queue')">Requests Queue</a>
+<a class="block px-2 py-1 wp-menu-active rounded" href="javascript:void(0)">Settings &amp; Policy</a>
+</div>
+</div>
+<div class="px-3 py-2 text-wp-subtext hover:text-white flex items-center gap-2 cursor-pointer mt-1">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+<span>Products</span>
+</div>
+<div class="px-3 py-2 text-wp-subtext hover:text-white flex items-center gap-2 cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Settings</span>
+</div>
+</div>
+<div class="p-2 border-t border-neutral-800 text-[11px] text-neutral-400 space-y-1">
+<a class="hover:text-neutral-200 block truncate" href="#tab-privacy" onclick="switchTab('privacy')">→ Export Personal Data</a>
+<a class="hover:text-neutral-200 block truncate" href="#tab-privacy" onclick="switchTab('privacy')">→ Erase Personal Data</a>
+</div>
+</nav>
+<!-- CONTENT WRAPPER -->
+<main class="flex-1 p-4 md:p-6 lg:p-8 max-w-6xl overflow-y-auto" id="main-content">
+<!-- BREADCRUMB & HEADER -->
+<div class="mb-4">
+<div class="flex items-center gap-2 text-admin-sm text-text-muted mb-1">
+<span>WooCommerce</span>
+<span>›</span>
+<span>Returns</span>
+<span>›</span>
+<span class="text-text font-medium">Settings &amp; Return Policy</span>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-outline-variant">
+<div>
+<h1 class="text-xl md:text-2xl font-bold tracking-tight text-text">Return Policy &amp; Privacy Settings</h1>
+<p class="text-admin text-text-muted mt-0.5">Manage eligibility windows, reasons list, customer return address, email notices, return policy page, and photo retention.</p>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 text-admin font-medium bg-surface text-text border border-outline-variant rounded hover:bg-surface-low shadow-sm transition" onclick="openPolicyPreviewModal()" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">visibility</span>
+              Storefront Preview
+            </button>
+<button class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-admin font-semibold bg-primary hover:bg-primary-hover text-white rounded shadow-sm transition" id="header-save-btn" onclick="saveAllSettings()" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+              Save Changes
+            </button>
+</div>
+</div>
+</div>
+<!-- NOTICES AREA -->
+<div aria-live="polite" class="space-y-2 mb-5" id="notice-container">
+<div class="hidden flex items-start gap-2.5 p-3 rounded-md bg-success-surface border border-success-border text-success text-admin" id="saved-notice">
+<span class="material-symbols-outlined text-success shrink-0 mt-0.5">check_circle</span>
+<div class="flex-1">
+<strong class="font-semibold">Settings saved.</strong> Your returns options, reasons, policy draft, and data retention rules are up to date.
+          </div>
+<button class="text-success hover:text-success/80 text-admin-sm font-medium" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
+</div>
+<div class="hidden flex items-start gap-2.5 p-3 rounded-md bg-warning-surface border border-warning-border text-warning text-admin" id="unsaved-notice">
+<span class="material-symbols-outlined text-warning shrink-0 mt-0.5">warning</span>
+<div class="flex-1">
+<strong class="font-semibold">You have unsaved changes.</strong> Your modifications have not been saved yet.
+          </div>
+<button class="underline font-semibold hover:text-warning/80 text-admin-sm" onclick="saveAllSettings()">Save now</button>
+</div>
+<div class="hidden flex items-start gap-2.5 p-3 rounded-md bg-error-surface border border-error-border text-error text-admin" id="error-summary-notice">
+<span class="material-symbols-outlined text-error shrink-0 mt-0.5">error</span>
+<div class="flex-1">
+<strong class="font-semibold">Unable to save settings.</strong> Please resolve the following errors:
+            <ul class="list-disc list-inside mt-1 text-admin-sm space-y-0.5 text-error">
+<li><a class="underline hover:text-error/80" href="#window_days" onclick="switchTab('general'); document.getElementById('window_days').focus();">Return window must be between 1 and 365 calendar days.</a></li>
+<li><a class="underline hover:text-error/80" href="#merchant_address" onclick="switchTab('instructions'); document.getElementById('merchant_address').focus();">Return shipping address cannot be blank.</a></li>
+</ul>
+</div>
+<button class="text-error hover:text-error/80 text-admin-sm font-medium" onclick="this.parentElement.classList.add('hidden')">Dismiss</button>
+</div>
+<!-- Protected Storage Error Banner -->
+<div class="hidden flex items-start gap-2.5 p-3 rounded-md bg-amber-50 border border-amber-300 text-amber-900 text-admin" id="storage-error-notice">
+<span class="material-symbols-outlined text-amber-600 shrink-0 mt-0.5">lock_clock</span>
+<div class="flex-1">
+<strong class="font-semibold text-amber-900">Protected upload storage is currently unavailable.</strong>
+            Directory <code class="bg-amber-100 px-1 py-0.5 rounded text-[12px] font-mono">/srv/store-private/syzerma-photos/</code> is not writable. Photo uploads are temporarily disabled on customer return requests to protect against public file storage.
+          </div>
+<button class="underline font-semibold text-amber-800 hover:text-amber-900 text-admin-sm" onclick="switchTab('photos')">Review Photos Settings</button>
+</div>
+</div>
+<!-- MAIN TABS NAVIGATION -->
+<nav aria-label="Settings sections" class="border-b border-outline-variant mb-6 flex overflow-x-auto no-scrollbar space-x-1 sm:space-x-4 bg-surface rounded-t-lg px-2 pt-1 border-t border-l border-r">
+<button aria-controls="panel-general" aria-selected="true" class="tab-active py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-general" onclick="switchTab('general')" role="tab">
+<span class="material-symbols-outlined text-[17px]">tune</span>
+          General
+        </button>
+<button aria-controls="panel-reasons" aria-selected="false" class="text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-reasons" onclick="switchTab('reasons')" role="tab">
+<span class="material-symbols-outlined text-[17px]">checklist</span>
+          Reasons
+          <span class="bg-neutral-200 text-neutral-700 text-[10px] font-semibold px-1.5 py-0.2 rounded-full" id="reasons-count-badge">6</span>
+</button>
+<button aria-controls="panel-instructions" aria-selected="false" class="text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-instructions" onclick="switchTab('instructions')" role="tab">
+<span class="material-symbols-outlined text-[17px]">format_align_left</span>
+          Instructions
+        </button>
+<button aria-controls="panel-photos" aria-selected="false" class="text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-photos" onclick="switchTab('photos')" role="tab">
+<span class="material-symbols-outlined text-[17px]">photo_camera</span>
+          Photos
+          <span class="bg-emerald-100 text-emerald-800 text-[10px] font-medium px-1.5 py-0.2 rounded-full" id="tab-photos-badge">Active</span>
+</button>
+<button aria-controls="panel-notifications" aria-selected="false" class="text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-notifications" onclick="switchTab('notifications')" role="tab">
+<span class="material-symbols-outlined text-[17px]">mail</span>
+          Notifications
+          <span class="bg-blue-100 text-blue-800 text-[10px] font-semibold px-1.5 py-0.2 rounded-full">7</span>
+</button>
+<button aria-controls="panel-policy" aria-selected="false" class="text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-policy" onclick="switchTab('policy')" role="tab">
+<span class="material-symbols-outlined text-[17px]">description</span>
+          Return Policy
+          <span class="bg-amber-100 text-amber-800 text-[10px] font-medium px-1.5 py-0.2 rounded-full" id="tab-policy-badge">Draft #402</span>
+</button>
+<button aria-controls="panel-privacy" aria-selected="false" class="text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5" id="tab-btn-privacy" onclick="switchTab('privacy')" role="tab">
+<span class="material-symbols-outlined text-[17px]">security</span>
+          Privacy &amp; Data
+        </button>
+</nav>
+<!-- FORMS WRAPPER -->
+<form class="space-y-6" id="settings-form" onsubmit="event.preventDefault(); saveAllSettings();">
+<!-- ========================================== -->
+<!-- TAB 1: GENERAL (Return Window & Timestamp) -->
+<!-- ========================================== -->
+<section aria-labelledby="tab-btn-general" class="space-y-6" id="panel-general" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-6">
+<div>
+<h2 class="text-base font-bold text-text">Return Eligibility Window &amp; Calculation Basis</h2>
+<p class="text-admin text-text-muted mt-1">Determine how the eligibility window is calculated and which order statuses allow customers to submit returns.</p>
+</div>
+<!-- Timestamp Basis Fieldset -->
+<fieldset class="border-t border-outline-variant pt-4">
+<legend class="text-admin font-semibold text-text mb-2">Eligibility Window Start Basis</legend>
+<div class="space-y-3">
+<label class="flex items-start gap-3 p-3 rounded border border-outline-variant hover:bg-surface-low cursor-pointer transition">
+<input checked="" class="mt-1 text-primary focus:ring-primary w-4 h-4" name="window_basis" onchange="markUnsaved(); updateWindowExample();" type="radio" value="order_created"/>
+<div class="space-y-1">
+<span class="font-semibold text-text block">Order Created Date &amp; Time (Default)</span>
+<span class="text-admin-sm text-text-muted block">Calculates the return window from the exact timestamp when the order was placed. Closes at the matching 24-hour hour and minute mark.</span>
+<div class="p-2.5 bg-blue-50/70 border border-blue-200 rounded text-admin-sm text-blue-900 mt-1 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+<span id="order-timestamp-example"><strong>Exact Timestamp Calculation:</strong> An order placed on <strong>March 24 at 10:14 AM</strong> remains eligible until exactly <strong>April 23 at 10:14 AM</strong> (strict 24-hour timestamp).</span>
+</div>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded border border-outline-variant hover:bg-surface-low cursor-pointer transition">
+<input class="mt-1 text-primary focus:ring-primary w-4 h-4" name="window_basis" onchange="markUnsaved(); updateWindowExample();" type="radio" value="merchant_delivery"/>
+<div class="space-y-1.5 flex-1">
+<span class="font-semibold text-text block">Merchant-Recorded Delivery Date</span>
+<span class="text-admin-sm text-text-muted block">Calculates the return window from a dedicated delivery date entered by store staff on the WooCommerce order page.</span>
+<div class="p-2.5 rounded bg-surface-low border border-outline-variant text-admin-sm text-text-muted flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-neutral-600 shrink-0 mt-0.5">info</span>
+<div>
+<strong>Notice:</strong> This uses a dedicated merchant delivery date field on the order. Dates are <strong>not</strong> inferred from general order notes or carrier tracking. Orders without a recorded delivery date are not eligible for self-service return.
+                      </div>
+</div>
+</div>
+</label>
+</div>
+</fieldset>
+<!-- Return Window Duration -->
+<div class="border-t border-outline-variant pt-4 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+<div>
+<label class="block font-semibold text-text mb-1" for="window_days">Return Window Duration <span class="text-error">*</span></label>
+<div class="flex items-center gap-2">
+<input class="w-28 px-3 py-1.5 bg-surface border border-outline-variant rounded text-text font-medium focus:border-primary" id="window_days" max="365" min="1" name="window_days" oninput="markUnsaved(); validateWindowDays(this)" required="" type="number" value="30"/>
+<span class="text-admin text-text-muted">calendar days (1 to 365 days)</span>
+</div>
+<p class="hidden text-admin-sm text-error mt-1 font-medium flex items-center gap-1" id="window_days_error">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                  Please specify a window between 1 and 365 calendar days.
+                </p>
+<p class="text-admin-sm text-text-muted mt-1.5" id="window_days_hint">Customers can request a return up to 30 calendar days from the start timestamp.</p>
+</div>
+<!-- Eligible WooCommerce Order Statuses -->
+<div>
+<label class="block font-semibold text-text mb-1">Eligible Order Statuses</label>
+<div class="space-y-2 bg-surface-low p-3 rounded border border-outline-variant text-admin">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" name="eligible_statuses[]" onchange="markUnsaved()" type="checkbox" value="completed"/>
+<span class="font-medium text-text">Completed</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" name="eligible_statuses[]" onchange="markUnsaved()" type="checkbox" value="processing"/>
+<span class="font-medium text-text">Processing</span>
+</label>
+<p class="text-[11px] text-text-muted border-t border-outline-variant/60 pt-1.5 mt-1">
+                    Customers can only initiate returns for orders currently marked as Completed or Processing.
+                  </p>
+</div>
+</div>
+</div>
+<!-- Store Timezone Context -->
+<div class="border-t border-outline-variant pt-4 flex items-center justify-between text-admin text-text-muted bg-surface-low p-3 rounded">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-muted text-[18px]">schedule</span>
+<span>Store Timezone: <strong class="text-text font-semibold">UTC+06:00</strong> (from WordPress General Settings)</span>
+</div>
+<a class="text-primary hover:underline text-admin-sm font-medium" href="javascript:void(0)" onclick="notifyNotice('Timezone is managed under WordPress Settings › General')">Change timezone</a>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- TAB 2: REASONS (Exact 6 default reasons)   -->
+<!-- ========================================== -->
+<section aria-labelledby="tab-btn-reasons" class="space-y-6 hidden" id="panel-reasons" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-5">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="text-base font-bold text-text">Return Reasons</h2>
+<p class="text-admin text-text-muted mt-0.5">Reasons shown to customers in the return request portal. Reorder with the arrow buttons, edit text, or add new reasons. Customer explanation notes are always optional.</p>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 text-admin font-medium bg-surface text-text border border-outline-variant rounded hover:bg-surface-low transition shadow-sm" onclick="addNewReasonPrompt()" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                Add Reason
+              </button>
+</div>
+<div class="border border-outline-variant rounded-md overflow-hidden bg-surface">
+<table class="w-full text-left text-admin border-collapse" id="reasons-table">
+<thead>
+<tr class="bg-surface-low border-b border-outline-variant text-text-muted font-semibold text-admin-sm">
+<th class="py-2.5 px-3 w-16 text-center" scope="col">Order</th>
+<th class="py-2.5 px-3" scope="col">Reason Label</th>
+<th class="py-2.5 px-3 w-44" scope="col">Unique ID</th>
+<th class="py-2.5 px-3 w-32 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="reasons-list">
+<!-- Generated from JS array to guarantee exact order:
+                       1. Wrong size
+                       2. Damaged/defective
+                       3. Not as described
+                       4. Changed my mind
+                       5. Received wrong item
+                       6. Other -->
+</tbody>
+</table>
+</div>
+<div class="p-3 bg-surface-low rounded border border-outline-variant text-admin-sm text-text-muted flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-neutral-600 shrink-0 mt-0.5">info</span>
+<div>
+<strong>Customer Notes:</strong> Customer explanation notes are strictly optional for all reasons. Customers select one reason per returned item from this list.
+              </div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- TAB 3: INSTRUCTIONS & ADDRESS              -->
+<!-- ========================================== -->
+<section aria-labelledby="tab-btn-instructions" class="space-y-6 hidden" id="panel-instructions" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-6">
+<div>
+<h2 class="text-base font-bold text-text">Customer Return Instructions &amp; Shipping Address</h2>
+<p class="text-admin text-text-muted mt-0.5">Provide return instructions and delivery address shown to customers once their return request is approved.</p>
+</div>
+<!-- Merchant Configurable Return Address -->
+<div>
+<label class="block font-semibold text-text mb-1" for="merchant_address">
+                Return Delivery Address <span class="text-error">*</span>
+</label>
+<textarea class="w-full max-w-xl p-3 bg-surface border border-outline-variant rounded text-text font-sans text-admin focus:border-primary" id="merchant_address" name="merchant_address" oninput="markUnsaved(); validateAddress(this)" required="" rows="4">Return Center
+742 Evergreen Terrace
+Springfield, OR 97477
+United States</textarea>
+<p class="hidden text-admin-sm text-error mt-1 font-medium flex items-center gap-1" id="merchant_address_error">
+<span class="material-symbols-outlined text-[14px]">error</span>
+                Return delivery address cannot be blank.
+              </p>
+<p class="text-admin-sm text-text-muted mt-1 max-w-xl">
+                This address will appear in the customer return approval email and status screen.
+              </p>
+</div>
+<!-- Bounded Rich Text Instruction Editor -->
+<div class="border-t border-outline-variant pt-4">
+<label class="block font-semibold text-text mb-1.5">Approved Return Packaging &amp; Dispatch Instructions</label>
+<!-- Toolbar -->
+<div class="flex items-center gap-1 p-1.5 bg-surface-low border border-outline-variant rounded-t border-b-0">
+<button class="p-1.5 hover:bg-neutral-200 rounded text-text font-bold text-xs" onclick="formatEditor('bold')" title="Bold (Ctrl+B)" type="button">B</button>
+<button class="p-1.5 hover:bg-neutral-200 rounded text-text italic text-xs" onclick="formatEditor('italic')" title="Italic (Ctrl+I)" type="button">I</button>
+<div class="h-4 w-px bg-outline-variant mx-1"></div>
+<button class="p-1.5 hover:bg-neutral-200 rounded text-text text-xs flex items-center" onclick="formatEditor('insertUnorderedList')" title="Bullet List" type="button">
+<span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
+</button>
+<button class="p-1.5 hover:bg-neutral-200 rounded text-text text-xs flex items-center" onclick="formatEditor('createLink')" title="Insert Link" type="button">
+<span class="material-symbols-outlined text-[16px]">link</span>
+</button>
+<span class="text-neutral-400 text-[11px] ml-auto pr-2">Basic Formatting</span>
+</div>
+<!-- ContentEditable Area -->
+<div class="p-3 bg-surface border border-outline-variant rounded-b min-h-[130px] text-admin focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" contenteditable="true" id="bounded-instructions-editor" oninput="markUnsaved()">
+<p>Please safely pack all returned items in secure packaging with tags intact.</p>
+<ul>
+<li>Write your return number clearly on the exterior packaging.</li>
+<li>Include your packing slip or order number inside the box.</li>
+<li>Ship using the carrier of your choice to the return address above.</li>
+</ul>
+<p><em>Please keep your carrier drop-off receipt until your return has been inspected.</em></p>
+</div>
+<p class="text-admin-sm text-text-muted mt-1.5">Approved customers receive these instructions on the return status page and approval email.</p>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- TAB 4: PHOTOS & PROTECTED LOCAL STORAGE   -->
+<!-- ========================================== -->
+<section aria-labelledby="tab-btn-photos" class="space-y-6 hidden" id="panel-photos" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-6">
+<div>
+<h2 class="text-base font-bold text-text">Customer Photo Evidence &amp; Upload Storage</h2>
+<p class="text-admin text-text-muted mt-0.5">Configure optional customer photos during return submission and verify that files are stored securely outside public web folders.</p>
+</div>
+<!-- Uploads Toggle -->
+<div class="flex items-start justify-between p-4 rounded bg-surface-low border border-outline-variant">
+<div>
+<label class="font-semibold text-text block cursor-pointer" for="enable_photo_uploads">Allow Customer Photo Uploads</label>
+<span class="text-admin-sm text-text-muted block mt-0.5">Customers can optionally upload photo evidence when requesting a return (e.g. showing damage or defects).</span>
+</div>
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary mt-1" id="enable_photo_uploads" name="enable_photo_uploads" onchange="markUnsaved()" type="checkbox"/>
+</div>
+<!-- Upload Limits -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-outline-variant pt-4">
+<div class="p-3 rounded border border-outline-variant bg-surface">
+<div class="text-admin-sm text-text-muted font-medium">Maximum Files</div>
+<div class="text-xl font-bold text-text mt-1">Up to 3 Photos</div>
+<div class="text-[11px] text-text-muted mt-0.5">Per return request submission.</div>
+</div>
+<div class="p-3 rounded border border-outline-variant bg-surface">
+<div class="text-admin-sm text-text-muted font-medium">Supported Formats</div>
+<div class="text-xl font-bold text-text mt-1">JPEG, PNG, WebP</div>
+<div class="text-[11px] text-text-muted mt-0.5">Executable files and scripts are rejected.</div>
+</div>
+<div class="p-3 rounded border border-outline-variant bg-surface">
+<div class="text-admin-sm text-text-muted font-medium">Maximum Size &amp; Resolution</div>
+<div class="text-xl font-bold text-text mt-1">2 MiB / 20 MP</div>
+<div class="text-[11px] text-text-muted mt-0.5">Capped at the lower of 2 MiB and host limits, plus 20 Megapixels.</div>
+</div>
+</div>
+<!-- Protected Storage Architecture Card -->
+<div class="border-t border-outline-variant pt-4 space-y-3">
+<h3 class="text-admin font-semibold text-text">Protected Local Storage Security</h3>
+<!-- Storage Status Card -->
+<div class="p-4 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-950 space-y-2" id="storage-status-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-600 text-[20px]" id="storage-status-icon">verified_user</span>
+<strong class="font-bold text-emerald-900" id="storage-status-heading">Protected Local Storage Configured</strong>
+</div>
+<span class="bg-emerald-200 text-emerald-900 text-[11px] font-semibold px-2 py-0.5 rounded" id="storage-status-pill">Secure</span>
+</div>
+<p class="text-admin-sm text-emerald-900" id="storage-status-desc">
+                  Files are saved locally outside the public web root at <code class="bg-emerald-100 px-1 py-0.5 rounded font-mono text-[12px]">/srv/store-private/syzerma-photos/</code>. Photos can only be accessed by the customer who placed the order or authorized store managers.
+                </p>
+<div class="text-[11px] text-emerald-800 bg-emerald-100/70 p-2.5 rounded font-mono space-y-1">
+<div>Storage Location: <strong>/srv/store-private/syzerma-photos/</strong></div>
+<div>Direct Web Browsing: <strong class="text-emerald-900">Blocked (Outside public web root)</strong></div>
+<div>Access Permission: Order Owner or Authorized Store Staff Only</div>
+</div>
+</div>
+<!-- Storage Setup Explanation -->
+<div class="p-3 bg-surface-low rounded border border-outline-variant text-admin-sm text-text-muted space-y-1.5">
+<strong class="text-text block font-medium">Why are photos stored outside the public web folder?</strong>
+<p>Public uploads directories can allow customer photos to be accessed or indexed by search engines. By storing photos outside the public web root, access is strictly limited to authorized users.</p>
+<div class="flex items-center gap-3 pt-1 text-primary">
+<button class="text-admin-sm font-semibold hover:underline flex items-center gap-1" onclick="testStoragePermission()" type="button">
+<span class="material-symbols-outlined text-[15px]">sync</span>
+                    Test Directory Write Access
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========================================== -->
+<!-- TAB 5: NOTIFICATIONS & TIMELINE            -->
+<!-- ========================================== -->
+<section aria-labelledby="tab-btn-notifications" class="space-y-6 hidden" id="panel-notifications" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div>
+<h2 class="text-base font-bold text-text">Automated Email Notifications</h2>
+<p class="text-admin text-text-muted mt-0.5">Automated emails sent to customers and store staff during each step of the return workflow.</p>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 text-admin font-medium bg-surface text-text border border-outline-variant rounded hover:bg-surface-low transition shadow-sm" onclick="testNotificationBatch()" type="button">
+<span class="material-symbols-outlined text-[16px]">send</span>
+                Send Test Email
+              </button>
+</div>
+<!-- Table of 7 Notifications -->
+<div class="border border-outline-variant rounded-md overflow-hidden bg-surface">
+<table class="w-full text-left text-admin border-collapse">
+<thead>
+<tr class="bg-surface-low border-b border-outline-variant text-text-muted font-semibold text-admin-sm">
+<th class="py-2.5 px-3" scope="col">Notification &amp; Trigger</th>
+<th class="py-2.5 px-3 w-32" scope="col">Recipient</th>
+<th class="py-2.5 px-3 w-28 text-center" scope="col">Status</th>
+<th class="py-2.5 px-3 w-36 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant" id="notifications-table-body">
+<!-- 1. Merchant New Request -->
+<tr class="hover:bg-surface-low transition h-14">
+<td class="px-3">
+<div class="font-semibold text-text">1. New Return Request Submitted</div>
+<div class="text-[11px] text-text-muted">Notifies store staff when a customer requests a return</div>
+</td>
+<td class="px-3"><span class="bg-neutral-100 text-neutral-800 px-1.5 py-0.5 rounded text-[11px]">Store Staff</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(1)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+<!-- 2. Customer Submitted -->
+<tr class="hover:bg-surface-low transition h-14">
+<td class="px-3">
+<div class="font-semibold text-text">2. Return Request Received</div>
+<div class="text-[11px] text-text-muted">Confirms receipt of request with the return reference ID</div>
+</td>
+<td class="px-3"><span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[11px]">Customer</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(2)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+<!-- 3. Customer Approved -->
+<tr class="hover:bg-surface-low transition h-14">
+<td class="px-3">
+<div class="font-semibold text-text">3. Return Request Approved</div>
+<div class="text-[11px] text-text-muted">Sends packaging instructions and return delivery address</div>
+</td>
+<td class="px-3"><span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[11px]">Customer</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(3)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+<!-- 4. Customer Rejected -->
+<tr class="hover:bg-surface-low transition h-14 bg-amber-50/30">
+<td class="px-3">
+<div class="font-semibold text-text flex items-center gap-1.5">
+<span>4. Return Request Rejected</span>
+<span class="bg-amber-100 text-amber-800 text-[10px] font-semibold px-1.5 py-0.2 rounded">Public Reason Required</span>
+</div>
+<div class="text-[11px] text-text-muted">Requires a customer-facing explanation. Private staff notes are strictly kept internal and never sent to customers.</div>
+</td>
+<td class="px-3"><span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[11px]">Customer</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(4)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+<!-- 5. Customer Received -->
+<tr class="hover:bg-surface-low transition h-14">
+<td class="px-3">
+<div class="font-semibold text-text">5. Return Package Received</div>
+<div class="text-[11px] text-text-muted">Notifies customer when package arrives at the facility for inspection</div>
+</td>
+<td class="px-3"><span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[11px]">Customer</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(5)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+<!-- 6. Customer Refunded -->
+<tr class="hover:bg-surface-low transition h-14">
+<td class="px-3">
+<div class="font-semibold text-text">6. Refund Issued</div>
+<div class="text-[11px] text-text-muted">Sent when a refund is recorded for the returned items</div>
+</td>
+<td class="px-3"><span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[11px]">Customer</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(6)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+<!-- 7. Customer Completed -->
+<tr class="hover:bg-surface-low transition h-14">
+<td class="px-3">
+<div class="font-semibold text-text">7. Return Case Closed</div>
+<div class="text-[11px] text-text-muted">Final confirmation when the return workflow has concluded</div>
+</td>
+<td class="px-3"><span class="bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded text-[11px]">Customer</span></td>
+<td class="px-3 text-center"><span class="bg-emerald-100 text-emerald-800 text-[11px] font-medium px-2 py-0.5 rounded-full">Enabled</span></td>
+<td class="px-3 text-right">
+<a class="text-primary hover:underline text-admin-sm font-medium mr-2" href="javascript:void(0)" onclick="resendEmailDemo(7)">Send Test</a>
+<a class="text-text-muted hover:text-text text-admin-sm" href="javascript:void(0)" onclick="notifyNotice('Opened WooCommerce email settings for this template')">Configure</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- CHRONOLOGICAL TIMELINE SAMPLE (Strict Order: Submission First) -->
+<div class="border-t border-outline-variant pt-5 space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-semibold text-text text-admin">Sample Return Timeline Order</h3>
+<p class="text-admin-sm text-text-muted">Timeline events are strictly sequential. Customer submission always begins the timeline; approvals and refunds never precede submission.</p>
+</div>
+<span class="text-[11px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded font-medium">Sequential Chronology</span>
+</div>
+<div class="p-4 rounded-md border border-outline-variant bg-surface-low">
+<ol class="relative border-l border-neutral-300 ml-3 space-y-4">
+<!-- Step 1: Submission -->
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-blue-600 rounded-full ring-4 ring-white text-white">
+<span class="material-symbols-outlined text-[12px]">send</span>
+</span>
+<div class="flex items-baseline justify-between">
+<h4 class="font-semibold text-text text-admin">1. Return Request Submitted</h4>
+<time class="text-[11px] text-text-muted font-medium">March 28, 14:22</time>
+</div>
+<p class="text-admin-sm text-text-muted">Customer submitted request for 1 item with reason "Wrong size". Customer note: none (optional).</p>
+</li>
+<!-- Step 2: Approval -->
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-emerald-600 rounded-full ring-4 ring-white text-white">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<div class="flex items-baseline justify-between">
+<h4 class="font-semibold text-text text-admin">2. Return Approved by Staff</h4>
+<time class="text-[11px] text-text-muted font-medium">March 29, 09:15</time>
+</div>
+<p class="text-admin-sm text-text-muted">Return packaging instructions and return address sent to customer email.</p>
+</li>
+<!-- Step 3: Package Received -->
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-indigo-600 rounded-full ring-4 ring-white text-white">
+<span class="material-symbols-outlined text-[12px]">package_2</span>
+</span>
+<div class="flex items-baseline justify-between">
+<h4 class="font-semibold text-text text-admin">3. Package Received at Facility</h4>
+<time class="text-[11px] text-text-muted font-medium">April 2, 11:40</time>
+</div>
+<p class="text-admin-sm text-text-muted">Staff verified physical package contents and inspection completed.</p>
+</li>
+<!-- Step 4: Refund Processed -->
+<li class="ml-6">
+<span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-emerald-700 rounded-full ring-4 ring-white text-white">
+<span class="material-symbols-outlined text-[12px]">credit_card</span>
+</span>
+<div class="flex items-baseline justify-between">
+<h4 class="font-semibold text-text text-admin">4. Refund Processed &amp; Case Closed</h4>
+<time class="text-[11px] text-text-muted font-medium">April 2, 12:10</time>
+</div>
+<p class="text-admin-sm text-text-muted">Refund recorded on order for returned item value. Return completed.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================================================== -->
+<!-- TAB 6: RETURN POLICY (Draft Page & Storefront Preview)-->
+<!-- ==================================================== -->
+<section aria-labelledby="tab-btn-policy" class="space-y-6 hidden" id="panel-policy" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-6">
+<div>
+<h2 class="text-base font-bold text-text">Return Policy Page</h2>
+<p class="text-admin text-text-muted mt-0.5">Manage a customer-facing return policy page. Creating a draft generates a page you can review and edit in WordPress before publishing.</p>
+</div>
+<!-- Page Status Card -->
+<div class="p-4 rounded-md border border-outline-variant bg-surface-low space-y-3" id="policy-page-status-card">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[24px]">article</span>
+<div>
+<span class="font-bold text-text block" id="policy-card-title">Return Policy Page: "Returns &amp; Refunds Policy"</span>
+<span class="text-admin-sm text-text-muted" id="policy-card-subtitle">Page ID: <strong class="font-mono text-text">#402</strong> • Status: <strong class="text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded font-medium">Draft</strong></span>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-wrap">
+<button class="px-3 py-1.5 bg-surface hover:bg-neutral-100 text-text border border-outline-variant rounded text-admin font-medium flex items-center gap-1" id="btn-create-policy-draft" onclick="handleCreatePolicyDraft()" type="button">
+<span class="material-symbols-outlined text-[15px]">add_box</span>
+<span>Create Draft</span>
+</button>
+<button class="px-3 py-1.5 bg-surface hover:bg-neutral-100 text-text border border-outline-variant rounded text-admin font-medium flex items-center gap-1" id="btn-edit-policy-draft" onclick="openWpDraftEditorModal()" type="button">
+<span class="material-symbols-outlined text-[15px]">edit</span>
+<span>Edit Draft</span>
+</button>
+<button class="px-3 py-1.5 bg-primary hover:bg-primary-hover text-white rounded text-admin font-medium flex items-center gap-1 shadow-sm" onclick="openPolicyPreviewModal()" type="button">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+                    Storefront Preview
+                  </button>
+</div>
+</div>
+<!-- Page Preservation Guarantee -->
+<div class="p-3 bg-white rounded border border-outline-variant/80 text-admin-sm text-text-muted flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-neutral-600 shrink-0 mt-0.5">shield</span>
+<div>
+<strong>Preservation Guarantee:</strong> Creating a draft creates exactly one page. Selecting "Create Draft" again will simply link back to your existing page without modifying or overwriting any edits you have made.
+                </div>
+</div>
+</div>
+<!-- Generic Policy Preview Section -->
+<div class="border border-outline-variant rounded-md p-4 bg-surface space-y-4">
+<div class="flex items-center justify-between">
+<h3 class="font-semibold text-text text-admin">Live Policy Text Preview</h3>
+<span class="text-[11px] text-text-muted">Dynamically reflects your store settings</span>
+</div>
+<div class="bg-neutral-50 p-4 rounded border border-neutral-200 text-admin space-y-3 font-sans leading-relaxed text-text">
+<div class="border-b border-neutral-200 pb-2">
+<h4 class="font-bold text-base text-neutral-900" id="preview-policy-header">Standard Return &amp; Refund Policy</h4>
+<p class="text-neutral-500 text-admin-sm">Self-service returns available for eligible orders.</p>
+</div>
+<div class="space-y-2.5 text-admin">
+<p><strong>1. Return Eligibility:</strong> Items in original condition may be returned within <strong class="text-primary" id="policy-preview-days">30 calendar days</strong> of the <strong id="policy-preview-basis">order creation timestamp</strong>. Returns can be initiated from the customer account area for orders marked as Completed or Processing.</p>
+<p><strong>2. Return Delivery Address:</strong> Once your return request is approved, package items securely and ship to our return facility:</p>
+<div class="bg-white p-2.5 rounded border border-neutral-300 font-sans text-admin-sm whitespace-pre-line text-neutral-800" id="policy-preview-address">Return Center
+742 Evergreen Terrace
+Springfield, OR 97477
+United States</div>
+<p><strong>3. Refunds:</strong> Returned items are inspected upon arrival. Approved refunds are issued to the original payment method for the price paid for returned items, excluding original delivery fees.</p>
+<p><strong>4. Package Identification:</strong> Please ensure your return request is approved before sending packages to ensure timely processing.</p>
+</div>
+</div>
+<div class="text-[11px] text-text-muted">
+                Note: This sample policy text provides a standard template based on your current settings. Merchants are encouraged to customize terms to reflect their store policies.
+              </div>
+</div>
+</div>
+</section>
+<!-- ==================================================== -->
+<!-- TAB 7: PRIVACY & DATA (Retention & Storage Cleanup) -->
+<!-- ==================================================== -->
+<section aria-labelledby="tab-btn-privacy" class="space-y-6 hidden" id="panel-privacy" role="tabpanel">
+<div class="bg-surface p-5 sm:p-6 rounded-lg border border-outline-variant shadow-sm space-y-6">
+<div>
+<h2 class="text-base font-bold text-text">Privacy &amp; Data Retention</h2>
+<p class="text-admin text-text-muted mt-0.5">Manage retention timelines for completed return evidence, configure automated cleanup, and control plugin uninstallation behavior.</p>
+</div>
+<!-- General Privacy Notice -->
+<div class="p-3 bg-neutral-100 border border-neutral-300 rounded text-admin-sm text-text-muted flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-neutral-700 shrink-0 mt-0.5">privacy_tip</span>
+<div>
+<strong>Data Controller Notice:</strong> These settings help you manage data retention schedules on your store. Merchants are responsible for ensuring compliance with applicable regional privacy regulations.
+              </div>
+</div>
+<!-- Configurable Retention: 180 Days / Off -->
+<div class="border-t border-outline-variant pt-4 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-semibold text-text text-admin">Closed Return Evidence &amp; Notes Retention</h3>
+<p class="text-admin-sm text-text-muted">Automatically prune customer uploaded photos, customer/staff notes, and activity log records after a return case is closed (Completed or Rejected).</p>
+</div>
+<div class="flex items-center gap-2">
+<input checked="" class="rounded text-primary focus:ring-primary w-4 h-4" id="retention_enabled" onchange="toggleRetentionInputs()" type="checkbox"/>
+<label class="text-admin font-medium text-text cursor-pointer" for="retention_enabled">Enable Automatic Pruning</label>
+</div>
+</div>
+<div class="p-4 rounded border border-outline-variant bg-surface-low space-y-3" id="retention-controls">
+<div class="flex items-center gap-3">
+<label class="text-admin font-medium text-text" for="terminal_retention_days">Prune closed return files and notes after:</label>
+<input class="w-24 px-2 py-1 bg-surface border border-outline-variant rounded font-semibold text-text" id="terminal_retention_days" max="730" min="30" oninput="markUnsaved()" type="number" value="180"/>
+<span class="text-admin text-text-muted">calendar days (Default: 180 days)</span>
+</div>
+<div class="text-[12px] text-text-muted space-y-1.5 border-t border-outline-variant/60 pt-2">
+<div class="flex items-center gap-1.5 text-text font-medium">
+<span class="material-symbols-outlined text-[16px] text-blue-600">lock</span>
+                    Strict Data Protection Rules:
+                  </div>
+<ul class="list-disc list-inside pl-1 text-[11px] space-y-1">
+<li><strong>Active returns are never pruned:</strong> Open or unresolved returns (Pending, Approved, Received) are strictly preserved until store staff resolve them.</li>
+<li><strong>Financial order links preserved:</strong> Essential order links, item quantities, and refund totals remain intact in WooCommerce for accounting and auditing.</li>
+<li><strong>No permanent note storage:</strong> Personal notes and customer photos are pruned after the selected retention period to maintain store privacy hygiene.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Plugin Deactivation / Uninstall Data Policy -->
+<div class="border-t border-outline-variant pt-4 space-y-3">
+<h3 class="font-semibold text-text text-admin">Plugin Uninstallation Policy</h3>
+<p class="text-admin-sm text-text-muted">Choose what happens if this plugin is removed from your WordPress installation.</p>
+<div class="space-y-3">
+<label class="flex items-start gap-3 p-3 rounded border border-outline-variant hover:bg-surface-low cursor-pointer transition">
+<input checked="" class="mt-1 text-primary focus:ring-primary w-4 h-4" name="uninstall_policy" onchange="markUnsaved()" type="radio" value="preserve"/>
+<div>
+<span class="font-semibold text-text block">Preserve Plugin Settings &amp; Records (Recommended)</span>
+<span class="text-admin-sm text-text-muted block mt-0.5">Keeps return configurations, policy draft pages, and return logs so nothing is lost during accidental deactivation or plugin updates.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 rounded border border-outline-variant hover:bg-surface-low cursor-pointer transition">
+<input class="mt-1 text-error focus:ring-error w-4 h-4" name="uninstall_policy" onchange="markUnsaved(); openUninstallWarningModal()" type="radio" value="delete"/>
+<div>
+<span class="font-semibold text-error block">Delete Plugin Settings &amp; Records on Uninstall</span>
+<span class="text-admin-sm text-text-muted block mt-0.5">Deletes plugin-specific options and temporary return upload records when the plugin is uninstalled.</span>
+<div class="mt-1 text-[11px] text-text-muted bg-neutral-100 p-2 rounded">
+<strong>Core Orders Protected:</strong> WooCommerce core orders, items, customer accounts, and financial refunds are <strong>never deleted</strong> under any circumstances.
+                    </div>
+</div>
+</label>
+</div>
+</div>
+<!-- Core WordPress Privacy Integration Links -->
+<div class="border-t border-outline-variant pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-low p-4 rounded border">
+<div>
+<strong class="font-semibold text-text block">WordPress Personal Data Tools</strong>
+<span class="text-admin-sm text-text-muted">Includes return requests in standard WordPress customer data export and erase tools.</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<a class="px-3 py-1.5 bg-surface text-text border border-outline-variant rounded hover:bg-neutral-100 text-admin font-medium" href="javascript:void(0)" onclick="notifyNotice('Navigating to WordPress Export Personal Data tool')">Export Personal Data</a>
+<a class="px-3 py-1.5 bg-surface text-text border border-outline-variant rounded hover:bg-neutral-100 text-admin font-medium" href="javascript:void(0)" onclick="notifyNotice('Navigating to WordPress Erase Personal Data tool')">Erase Personal Data</a>
+</div>
+</div>
+</div>
+</section>
+<!-- STICKY FOOTER ACTIONS BAR -->
+<div class="sticky bottom-0 bg-surface border border-outline-variant p-4 rounded-lg shadow-md flex items-center justify-between z-30">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500" id="footer-status-indicator"></span>
+<span class="text-admin text-text-muted font-medium" id="footer-status-text">All settings synchronized.</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 text-admin font-medium text-text-muted hover:text-text" onclick="resetFormToDefaults()" type="button">Reset Defaults</button>
+<button class="px-5 py-2 text-admin font-semibold bg-primary hover:bg-primary-hover text-white rounded shadow transition flex items-center gap-1.5" id="main-save-btn" type="submit">
+<span class="material-symbols-outlined text-[16px]">save</span>
+              Save Settings
+            </button>
+</div>
+</div>
+</form>
+</main>
+</div>
+<!-- ========================================================================= -->
+<!-- MODAL 1: STOREFRONT POLICY PREVIEW (Generic Store Variables)             -->
+<!-- ========================================================================= -->
+<div class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" id="modal-policy-preview">
+<div class="bg-white rounded-lg shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-neutral-300">
+<div class="bg-neutral-900 text-white p-3.5 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-blue-400">storefront</span>
+<span class="font-bold text-sm">Storefront Preview: Returns &amp; Refunds Policy</span>
+</div>
+<button class="text-neutral-400 hover:text-white p-1" onclick="closePolicyPreviewModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-6 md:p-8 overflow-y-auto space-y-6 text-neutral-900 font-sans">
+<!-- Store Navigation Header Simulation -->
+<div class="flex items-center justify-between border-b pb-4">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 bg-primary text-white font-bold rounded flex items-center justify-center text-sm">S</div>
+<span class="text-lg font-bold text-neutral-900">Your Online Store</span>
+</div>
+<div class="text-neutral-500 text-xs flex gap-4">
+<span>Shop</span>
+<span>Catalog</span>
+<span class="font-bold text-primary">Returns Policy</span>
+<span>Help</span>
+</div>
+</div>
+<!-- Rendered Customer Return Policy -->
+<article class="prose max-w-none text-customer-body space-y-4">
+<h1 class="text-2xl font-bold tracking-tight text-neutral-900">Return &amp; Refund Policy</h1>
+<p class="text-neutral-600 text-admin">We want you to be completely satisfied with your purchase. If you need to make a return, please review our policy details below.</p>
+<div class="p-3.5 rounded-lg bg-blue-50 border border-blue-200 text-admin text-blue-900">
+<strong>Self-Service Return Requests:</strong> You can submit a return request for eligible items directly by logging into your store account and viewing your orders.
+          </div>
+<h3 class="text-base font-semibold text-neutral-900 pt-2">1. Return Eligibility Window</h3>
+<p class="text-neutral-700 text-admin" id="modal-policy-window-desc">
+            Items may be returned within 30 calendar days from the order creation timestamp. To be eligible, items must be in original condition with tags and packaging intact.
+          </p>
+<h3 class="text-base font-semibold text-neutral-900 pt-2">2. Return Shipping Address</h3>
+<p class="text-neutral-700 text-admin">
+            Once your return request is approved, carefully package your items and send them to:
+          </p>
+<div class="bg-neutral-100 p-3 rounded font-sans text-admin text-neutral-800 border border-neutral-300 whitespace-pre-line" id="modal-policy-address-desc">Return Center
+742 Evergreen Terrace
+Springfield, OR 97477
+United States</div>
+<h3 class="text-base font-semibold text-neutral-900 pt-2">3. Inspection &amp; Refunds</h3>
+<p class="text-neutral-700 text-admin">
+            Returned packages are inspected upon arrival. Once inspected, an approved refund will be processed back to your original payment method for the purchase price of the items. Outbound shipping fees are non-refundable.
+          </p>
+</article>
+<div class="pt-6 border-t text-xs text-neutral-400 flex justify-between">
+<span>© Your Online Store. All rights reserved.</span>
+<span>Return Policy</span>
+</div>
+</div>
+<div class="bg-neutral-100 p-3 px-4 border-t flex justify-end gap-2 shrink-0">
+<button class="px-4 py-1.5 bg-neutral-200 hover:bg-neutral-300 text-neutral-800 rounded font-medium text-admin" onclick="closePolicyPreviewModal()">Close Preview</button>
+<button class="px-4 py-1.5 bg-primary hover:bg-primary-hover text-white rounded font-medium text-admin" onclick="openWpDraftEditorModal()">Open in Editor</button>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- MODAL 2: WORDPRESS DRAFT EDITOR MODAL (Draft #402)                       -->
+<!-- ========================================================================= -->
+<div class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" id="modal-gutenberg-editor">
+<div class="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-neutral-300">
+<div class="bg-white border-b border-neutral-200 px-4 py-2.5 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 bg-neutral-800 text-white rounded flex items-center justify-center font-bold text-xs">W</div>
+<span class="text-admin font-medium text-neutral-800">Edit Page: <strong>Returns &amp; Refunds Policy</strong></span>
+<span class="bg-amber-100 text-amber-800 text-[11px] px-2 py-0.5 rounded font-medium" id="editor-page-badge">Page ID #402 (Draft)</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded text-admin-sm font-medium" onclick="notifyNotice('Draft saved to WordPress.')">Save draft</button>
+<button class="px-3 py-1 bg-primary hover:bg-primary-hover text-white rounded text-admin-sm font-semibold" onclick="publishDraftDemo()">Publish Page</button>
+<button class="text-neutral-400 hover:text-neutral-700 p-1 ml-2" onclick="closeWpDraftEditorModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Editor Canvas -->
+<div class="flex-1 p-6 md:p-8 overflow-y-auto bg-neutral-50 flex justify-center">
+<div class="bg-white max-w-2xl w-full p-8 shadow-sm border border-neutral-200 rounded min-h-[460px] space-y-4">
+<input class="w-full text-2xl font-bold border-none focus:outline-none text-neutral-900 pb-2 border-b border-transparent focus:border-neutral-200" type="text" value="Returns &amp; Refunds Policy"/>
+<div class="p-3 bg-blue-50 border-l-4 border-blue-500 text-blue-900 text-xs">
+<strong>Page Content:</strong> You can edit this page at any time. Re-clicking "Create Draft" in settings will preserve this page and will not overwrite your custom changes.
+          </div>
+<div class="text-neutral-800 text-sm space-y-3 font-sans" contenteditable="true" id="gutenberg-page-content">
+<p>We want you to be completely satisfied with your purchase. If you need to make a return, items in original condition may be returned within 30 calendar days of the order date.</p>
+<p>To request a return, sign in to your store account and view your order history.</p>
+<p>Ship approved returns to:</p>
+<blockquote class="border-l-2 border-neutral-300 pl-3 italic text-neutral-600 font-sans text-xs">
+              Return Center<br/>
+              742 Evergreen Terrace<br/>
+              Springfield, OR 97477<br/>
+              United States
+            </blockquote>
+<p>Once inspected, approved refunds will be credited back to your original payment method.</p>
+</div>
+</div>
+</div>
+<div class="bg-neutral-100 p-2.5 px-4 border-t text-xs text-neutral-500 flex justify-between items-center shrink-0">
+<span>Status: Draft • Slug: /returns-and-refunds-policy</span>
+<button class="text-primary hover:underline font-medium" onclick="closeWpDraftEditorModal()">Back to Settings</button>
+</div>
+</div>
+</div>
+<!-- ========================================================================= -->
+<!-- MODAL 3: EXPLICIT UNINSTALL CONFIRMATION MODAL                            -->
+<!-- ========================================================================= -->
+<div class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" id="modal-uninstall-warning">
+<div class="bg-white rounded-lg shadow-2xl max-w-lg w-full p-5 border border-red-200 space-y-4">
+<div class="flex items-start gap-3">
+<div class="w-9 h-9 rounded-full bg-red-100 text-red-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-red-900">Confirm Deletion of Plugin Data on Uninstall</h3>
+<p class="text-admin text-neutral-600 mt-1">
+            You are selecting to delete plugin options and records when this plugin is uninstalled.
+          </p>
+</div>
+</div>
+<div class="bg-neutral-100 p-3 rounded text-admin-sm text-neutral-700 space-y-1.5 border border-neutral-200">
+<div><strong>What will be deleted:</strong> Plugin options, reason lists, and temporary return upload files.</div>
+<div class="text-emerald-800 font-medium"><strong>What is never deleted:</strong> WooCommerce core orders, line items, customer accounts, and financial refunds are completely preserved.</div>
+</div>
+<div class="flex items-center justify-end gap-2 pt-2">
+<button class="px-3.5 py-1.5 bg-neutral-200 hover:bg-neutral-300 text-neutral-800 rounded font-medium text-admin" onclick="cancelUninstallDelete()" type="button">Preserve Data (Recommended)</button>
+<button class="px-3.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded font-medium text-admin" onclick="confirmUninstallDelete()" type="button">Confirm Delete Setting</button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION -->
+<div class="hidden fixed bottom-6 right-6 z-50 bg-neutral-900 text-white px-4 py-2.5 rounded-lg shadow-xl text-admin flex items-center gap-2 transition-all transform translate-y-2" id="toast">
+<span class="material-symbols-outlined text-blue-400 text-[18px]">info</span>
+<span id="toast-message">Notification message</span>
+</div>
+<!-- ========================================================================= -->
+<!-- JAVASCRIPT STATE CONTROLLER & INTERACTION LOGIC                           -->
+<!-- ========================================================================= -->
+<script>
+    // Exact default reasons order:
+    // 1. Wrong size
+    // 2. Damaged/defective
+    // 3. Not as described
+    // 4. Changed my mind
+    // 5. Received wrong item
+    // 6. Other
+    let returnReasons = [
+      { id: 'wrong_size', label: 'Wrong size' },
+      { id: 'damaged_defective', label: 'Damaged/defective' },
+      { id: 'not_as_described', label: 'Not as described' },
+      { id: 'changed_my_mind', label: 'Changed my mind' },
+      { id: 'received_wrong_item', label: 'Received wrong item' },
+      { id: 'other', label: 'Other' }
+    ];
+
+    let isUnsaved = false;
+    let isStorageAvailable = true;
+    let currentTab = 'general';
+    let isMobileView = false;
+    let policyPageState = 'draft'; // 'none' | 'draft' | 'published'
+
+    function renderReasonsTable() {
+      const tbody = document.getElementById('reasons-list');
+      tbody.innerHTML = '';
+
+      returnReasons.forEach((reason, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-surface-low transition h-14';
+        tr.innerHTML = `
+          <td class="px-3 text-center">
+            <div class="flex items-center justify-center gap-1">
+              <button type="button" onclick="moveReason(${index}, -1)" aria-label="Move ${reason.label} up" class="p-1 hover:text-primary rounded ${index === 0 ? 'opacity-30 cursor-not-allowed' : ''}" ${index === 0 ? 'disabled' : ''}>
+                <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+              </button>
+              <button type="button" onclick="moveReason(${index}, 1)" aria-label="Move ${reason.label} down" class="p-1 hover:text-primary rounded ${index === returnReasons.length - 1 ? 'opacity-30 cursor-not-allowed' : ''}" ${index === returnReasons.length - 1 ? 'disabled' : ''}>
+                <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+              </button>
+            </div>
+          </td>
+          <td class="px-3 font-semibold text-text">
+            <span>${reason.label}</span>
+            ${index === 0 ? '<span class="text-[11px] font-normal text-text-muted ml-2">(Default)</span>' : ''}
+          </td>
+          <td class="px-3 font-mono text-admin-sm text-text-muted">${reason.id}</td>
+          <td class="px-3 text-right">
+            <button type="button" onclick="editReason(${index})" class="text-primary hover:underline font-medium text-admin-sm mr-2">Edit</button>
+            <button type="button" onclick="deleteReason(${index})" class="text-text-muted hover:text-error text-admin-sm">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('reasons-count-badge').textContent = returnReasons.length;
+    }
+
+    function moveReason(index, delta) {
+      const targetIndex = index + delta;
+      if (targetIndex < 0 || targetIndex >= returnReasons.length) return;
+      const temp = returnReasons[index];
+      returnReasons[index] = returnReasons[targetIndex];
+      returnReasons[targetIndex] = temp;
+      renderReasonsTable();
+      markUnsaved();
+      showToast(`Reordered "${temp.label}" to position #${targetIndex + 1}.`);
+    }
+
+    function deleteReason(index) {
+      if (returnReasons.length <= 1) {
+        alert('At least one return reason is required.');
+        return;
+      }
+      const removed = returnReasons.splice(index, 1);
+      renderReasonsTable();
+      markUnsaved();
+      showToast(`Removed "${removed[0].label}".`);
+    }
+
+    function editReason(index) {
+      const current = returnReasons[index].label;
+      const newLabel = prompt('Edit reason label:', current);
+      if (newLabel && newLabel.trim()) {
+        returnReasons[index].label = newLabel.trim();
+        renderReasonsTable();
+        markUnsaved();
+        showToast('Updated reason label.');
+      }
+    }
+
+    function addNewReasonPrompt() {
+      const label = prompt('Enter new reason label:');
+      if (!label || !label.trim()) return;
+      const cleanLabel = label.trim();
+      let uniqueId = cleanLabel.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      if (!uniqueId) uniqueId = 'reason_' + Date.now();
+
+      // Ensure uniqueness
+      let counter = 1;
+      let checkId = uniqueId;
+      while (returnReasons.some(r => r.id === checkId)) {
+        checkId = `${uniqueId}_${counter++}`;
+      }
+
+      returnReasons.push({ id: checkId, label: cleanLabel });
+      renderReasonsTable();
+      markUnsaved();
+      showToast(`Added reason "${cleanLabel}".`);
+    }
+
+    // Tab switching
+    function switchTab(tabId) {
+      currentTab = tabId;
+      const tabs = ['general', 'reasons', 'instructions', 'photos', 'notifications', 'policy', 'privacy'];
+      
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (!btn || !panel) return;
+
+        if (t === tabId) {
+          btn.className = "tab-active py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5";
+          btn.setAttribute('aria-selected', 'true');
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = "text-text-muted hover:text-text py-2.5 px-3 text-admin font-medium whitespace-nowrap transition-colors flex items-center gap-1.5";
+          btn.setAttribute('aria-selected', 'false');
+          panel.classList.add('hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Set screen state from top prototype testbench bar
+    function setScreenState(state) {
+      document.getElementById('saved-notice').classList.add('hidden');
+      document.getElementById('unsaved-notice').classList.add('hidden');
+      document.getElementById('error-summary-notice').classList.add('hidden');
+      
+      const btnNormal = document.getElementById('btn-state-normal');
+      const btnUnsaved = document.getElementById('btn-state-unsaved');
+      const btnError = document.getElementById('btn-state-error');
+
+      [btnNormal, btnUnsaved, btnError].forEach(b => {
+        b.className = "px-1.5 py-0.5 rounded hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors";
+      });
+
+      if (state === 'normal') {
+        btnNormal.className = "px-1.5 py-0.5 rounded bg-blue-600 text-white text-[11px] font-medium transition-colors";
+        document.getElementById('saved-notice').classList.remove('hidden');
+        isUnsaved = false;
+        updateFooterStatus(true);
+      } else if (state === 'unsaved') {
+        btnUnsaved.className = "px-1.5 py-0.5 rounded bg-amber-600 text-white text-[11px] font-medium transition-colors";
+        document.getElementById('unsaved-notice').classList.remove('hidden');
+        isUnsaved = true;
+        updateFooterStatus(false);
+      } else if (state === 'error') {
+        btnError.className = "px-1.5 py-0.5 rounded bg-red-600 text-white text-[11px] font-medium transition-colors";
+        document.getElementById('error-summary-notice').classList.remove('hidden');
+        document.getElementById('window_days_error').classList.remove('hidden');
+        document.getElementById('window_days').classList.add('border-error');
+        document.getElementById('merchant_address_error').classList.remove('hidden');
+        document.getElementById('merchant_address').classList.add('border-error');
+        isUnsaved = true;
+        updateFooterStatus(false, 'Validation errors found.');
+      }
+    }
+
+    // Policy Page Draft State Simulator
+    function setPolicyPageState(state) {
+      policyPageState = state;
+      const btnNone = document.getElementById('btn-draft-none');
+      const btnDraft = document.getElementById('btn-draft-existing');
+      const btnPub = document.getElementById('btn-draft-published');
+      const cardTitle = document.getElementById('policy-card-title');
+      const cardSubtitle = document.getElementById('policy-card-subtitle');
+      const tabBadge = document.getElementById('tab-policy-badge');
+      const btnEdit = document.getElementById('btn-edit-policy-draft');
+      const btnCreate = document.getElementById('btn-create-policy-draft');
+
+      [btnNone, btnDraft, btnPub].forEach(b => {
+        b.className = "px-1.5 py-0.5 rounded hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors";
+      });
+
+      if (state === 'none') {
+        btnNone.className = "px-1.5 py-0.5 rounded bg-neutral-600 text-white text-[11px] font-medium transition-colors";
+        cardTitle.textContent = 'Return Policy Page: Not Created';
+        cardSubtitle.innerHTML = 'Status: <strong class="text-neutral-600 bg-neutral-200 px-1.5 py-0.2 rounded font-medium">No Page Exists</strong>';
+        tabBadge.className = "bg-neutral-200 text-neutral-700 text-[10px] font-medium px-1.5 py-0.2 rounded-full";
+        tabBadge.textContent = "No Page";
+        btnEdit.classList.add('hidden');
+        btnCreate.querySelector('span:last-child').textContent = 'Create Draft';
+        showToast('State set: No return policy page created yet.');
+      } else if (state === 'draft') {
+        btnDraft.className = "px-1.5 py-0.5 rounded bg-amber-600 text-white text-[11px] font-medium transition-colors";
+        cardTitle.textContent = 'Return Policy Page: "Returns & Refunds Policy"';
+        cardSubtitle.innerHTML = 'Page ID: <strong class="font-mono text-text">#402</strong> • Status: <strong class="text-amber-800 bg-amber-100 px-1.5 py-0.2 rounded font-medium">Draft</strong>';
+        tabBadge.className = "bg-amber-100 text-amber-800 text-[10px] font-medium px-1.5 py-0.2 rounded-full";
+        tabBadge.textContent = "Draft #402";
+        btnEdit.classList.remove('hidden');
+        btnCreate.querySelector('span:last-child').textContent = 'Create Draft (Reuses #402)';
+        showToast('State set: Existing Draft page #402.');
+      } else if (state === 'published') {
+        btnPub.className = "px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-medium transition-colors";
+        cardTitle.textContent = 'Return Policy Page: "Returns & Refunds Policy"';
+        cardSubtitle.innerHTML = 'Page ID: <strong class="font-mono text-text">#402</strong> • Status: <strong class="text-emerald-800 bg-emerald-100 px-1.5 py-0.2 rounded font-medium">Published</strong>';
+        tabBadge.className = "bg-emerald-100 text-emerald-800 text-[10px] font-medium px-1.5 py-0.2 rounded-full";
+        tabBadge.textContent = "Published #402";
+        btnEdit.classList.remove('hidden');
+        btnCreate.querySelector('span:last-child').textContent = 'Create Draft (Reuses #402)';
+        showToast('State set: Existing Published page #402.');
+      }
+    }
+
+    function handleCreatePolicyDraft() {
+      if (policyPageState === 'none') {
+        policyPageState = 'draft';
+        setPolicyPageState('draft');
+        showToast('Created return policy page draft (Page ID #402).');
+      } else {
+        showToast('Existing page found (#402). Reusing existing page without overwriting.');
+      }
+    }
+
+    function updateWindowExample() {
+      const days = parseInt(document.getElementById('window_days').value, 10) || 30;
+      const basis = document.querySelector('input[name="window_basis"]:checked').value;
+      const hint = document.getElementById('order-timestamp-example');
+      
+      if (basis === 'order_created') {
+        hint.innerHTML = `<strong>Exact Timestamp Calculation:</strong> An order placed on <strong>March 24 at 10:14 AM</strong> remains eligible until exactly <strong>April 23 at 10:14 AM</strong> (strict 24-hour timestamp).`;
+      } else {
+        hint.innerHTML = `<strong>Merchant Delivery Date:</strong> Measured from the exact delivery timestamp recorded by staff on the order edit screen.`;
+      }
+      updateDerivedPreview();
+    }
+
+    function validateWindowDays(input) {
+      const days = parseInt(input.value, 10);
+      if (isNaN(days) || days < 1 || days > 365) {
+        document.getElementById('window_days_error').classList.remove('hidden');
+        input.classList.add('border-error');
+      } else {
+        document.getElementById('window_days_error').classList.add('hidden');
+        input.classList.remove('border-error');
+      }
+      updateWindowExample();
+    }
+
+    function validateAddress(input) {
+      if (!input.value.trim()) {
+        document.getElementById('merchant_address_error').classList.remove('hidden');
+        input.classList.add('border-error');
+      } else {
+        document.getElementById('merchant_address_error').classList.add('hidden');
+        input.classList.remove('border-error');
+      }
+      updateDerivedPreview();
+    }
+
+    function updateDerivedPreview() {
+      const daysVal = document.getElementById('window_days').value || '30';
+      const basis = document.querySelector('input[name="window_basis"]:checked').value;
+      const addrVal = document.getElementById('merchant_address').value;
+
+      document.getElementById('policy-preview-days').textContent = `${daysVal} calendar days`;
+      document.getElementById('policy-preview-basis').textContent = basis === 'order_created' ? 'order creation timestamp' : 'merchant-recorded delivery timestamp';
+      document.getElementById('policy-preview-address').textContent = addrVal;
+
+      document.getElementById('modal-policy-window-desc').textContent = `Items may be returned within ${daysVal} calendar days from the ${basis === 'order_created' ? 'order creation timestamp' : 'merchant-recorded delivery timestamp'}. To be eligible, items must be in original condition with tags and packaging intact.`;
+      document.getElementById('modal-policy-address-desc').textContent = addrVal;
+    }
+
+    function markUnsaved() {
+      if (!isUnsaved) {
+        isUnsaved = true;
+        document.getElementById('unsaved-notice').classList.remove('hidden');
+        document.getElementById('saved-notice').classList.add('hidden');
+        updateFooterStatus(false);
+      }
+    }
+
+    function updateFooterStatus(saved, customMsg) {
+      const indicator = document.getElementById('footer-status-indicator');
+      const text = document.getElementById('footer-status-text');
+      if (saved) {
+        indicator.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        text.textContent = 'All settings synchronized.';
+      } else {
+        indicator.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        text.textContent = customMsg || 'Unsaved changes in return options.';
+      }
+    }
+
+    function saveAllSettings() {
+      const windowDaysInput = document.getElementById('window_days');
+      const addressInput = document.getElementById('merchant_address');
+      let hasError = false;
+
+      const days = parseInt(windowDaysInput.value, 10);
+      if (isNaN(days) || days < 1 || days > 365) {
+        document.getElementById('window_days_error').classList.remove('hidden');
+        windowDaysInput.classList.add('border-error');
+        hasError = true;
+      }
+
+      if (!addressInput.value.trim()) {
+        document.getElementById('merchant_address_error').classList.remove('hidden');
+        addressInput.classList.add('border-error');
+        hasError = true;
+      }
+
+      if (hasError) {
+        document.getElementById('error-summary-notice').classList.remove('hidden');
+        document.getElementById('unsaved-notice').classList.add('hidden');
+        document.getElementById('saved-notice').classList.add('hidden');
+        updateFooterStatus(false, 'Validation errors found.');
+        return;
+      }
+
+      document.getElementById('error-summary-notice').classList.add('hidden');
+      document.getElementById('unsaved-notice').classList.add('hidden');
+      document.getElementById('saved-notice').classList.remove('hidden');
+      isUnsaved = false;
+      updateFooterStatus(true);
+      updateDerivedPreview();
+      showToast('Settings saved successfully.');
+    }
+
+    // Toggle Protected Local Storage State
+    function toggleStorageState() {
+      isStorageAvailable = !isStorageAvailable;
+      const card = document.getElementById('storage-status-card');
+      const icon = document.getElementById('storage-status-icon');
+      const heading = document.getElementById('storage-status-heading');
+      const pill = document.getElementById('storage-status-pill');
+      const desc = document.getElementById('storage-status-desc');
+      const notice = document.getElementById('storage-error-notice');
+      const tabBadge = document.getElementById('tab-photos-badge');
+
+      if (isStorageAvailable) {
+        card.className = "p-4 rounded-md border border-emerald-300 bg-emerald-50 text-emerald-950 space-y-2";
+        icon.className = "material-symbols-outlined text-emerald-600 text-[20px]";
+        icon.textContent = "verified_user";
+        heading.className = "font-bold text-emerald-900";
+        heading.textContent = "Protected Local Storage Configured";
+        pill.className = "bg-emerald-200 text-emerald-900 text-[11px] font-semibold px-2 py-0.5 rounded";
+        pill.textContent = "Secure";
+        desc.innerHTML = `Files are saved locally outside the public web root at <code class="bg-emerald-100 px-1 py-0.5 rounded font-mono text-[12px]">/srv/store-private/syzerma-photos/</code>. Photos can only be accessed by the customer who placed the order or authorized store managers.`;
+        notice.classList.add('hidden');
+        tabBadge.className = "bg-emerald-100 text-emerald-800 text-[10px] font-medium px-1.5 py-0.2 rounded-full";
+        tabBadge.textContent = "Active";
+        showToast('Storage status: Available (Uploads active).');
+      } else {
+        card.className = "p-4 rounded-md border border-red-300 bg-red-50 text-red-950 space-y-2";
+        icon.className = "material-symbols-outlined text-red-600 text-[20px]";
+        icon.textContent = "error";
+        heading.className = "font-bold text-red-900";
+        heading.textContent = "Protected Storage Unavailable";
+        pill.className = "bg-red-200 text-red-900 text-[11px] font-semibold px-2 py-0.5 rounded";
+        pill.textContent = "Uploads Disabled";
+        desc.innerHTML = `Directory <code class="bg-red-100 px-1 py-0.5 rounded font-mono text-[12px]">/srv/store-private/syzerma-photos/</code> is not writable. Photo uploads are temporarily disabled to prevent unencrypted public leaks.`;
+        notice.classList.remove('hidden');
+        tabBadge.className = "bg-red-100 text-red-800 text-[10px] font-medium px-1.5 py-0.2 rounded-full";
+        tabBadge.textContent = "Error";
+        showToast('Storage status: Unavailable (Uploads disabled).');
+      }
+    }
+
+    function testStoragePermission() {
+      showToast('Testing directory write access on /srv/store-private/syzerma-photos/...');
+      setTimeout(() => {
+        if (isStorageAvailable) {
+          showToast('Write test passed. Directory is secure outside public web root.');
+        } else {
+          showToast('Write test failed: Permission denied.');
+        }
+      }, 500);
+    }
+
+    // Rich text editor formatting
+    function formatEditor(command) {
+      if (command === 'createLink') {
+        const url = prompt('Enter URL (e.g., https://example.com):');
+        if (url) document.execCommand(command, false, url);
+      } else {
+        document.execCommand(command, false, null);
+      }
+      markUnsaved();
+    }
+
+    // Policy & Preview Modals
+    function openPolicyPreviewModal() {
+      updateDerivedPreview();
+      document.getElementById('modal-policy-preview').classList.remove('hidden');
+    }
+    function closePolicyPreviewModal() {
+      document.getElementById('modal-policy-preview').classList.add('hidden');
+    }
+    function openWpDraftEditorModal() {
+      closePolicyPreviewModal();
+      document.getElementById('modal-gutenberg-editor').classList.remove('hidden');
+    }
+    function closeWpDraftEditorModal() {
+      document.getElementById('modal-gutenberg-editor').classList.add('hidden');
+    }
+    function publishDraftDemo() {
+      setPolicyPageState('published');
+      closeWpDraftEditorModal();
+      showToast('Page published to store navigation.');
+    }
+
+    // Privacy & Retention
+    function toggleRetentionInputs() {
+      const enabled = document.getElementById('retention_enabled').checked;
+      document.getElementById('terminal_retention_days').disabled = !enabled;
+      markUnsaved();
+    }
+    function openUninstallWarningModal() {
+      document.getElementById('modal-uninstall-warning').classList.remove('hidden');
+    }
+    function cancelUninstallDelete() {
+      document.getElementById('modal-uninstall-warning').classList.add('hidden');
+      document.querySelector('input[name="uninstall_policy"][value="preserve"]').checked = true;
+    }
+    function confirmUninstallDelete() {
+      document.getElementById('modal-uninstall-warning').classList.add('hidden');
+      markUnsaved();
+      showToast('Set to delete plugin options on uninstall. WooCommerce orders remain protected.');
+    }
+
+    // Notifications demo handlers
+    function resendEmailDemo(id) {
+      showToast(`Sent test email for notification #${id}.`);
+    }
+    function testNotificationBatch() {
+      showToast('Sent test notification emails.');
+    }
+
+    // Mobile Viewport Toggle (~390px emulation)
+    function toggleMobileViewport() {
+      const container = document.getElementById('workspace-container');
+      const sidebar = document.getElementById('wp-sidebar');
+      const main = document.getElementById('main-content');
+      const toggleBtn = document.getElementById('viewport-toggle-btn');
+
+      isMobileView = !isMobileView;
+      if (isMobileView) {
+        container.className = "flex justify-center bg-neutral-800 py-6 min-h-screen";
+        main.className = "w-[390px] bg-canvas p-3 border border-neutral-700 shadow-2xl rounded-2xl overflow-y-auto max-h-[850px]";
+        sidebar.classList.add('hidden');
+        toggleBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]">desktop_windows</span> Desktop';
+        showToast('Viewing in simulated 390px mobile view.');
+      } else {
+        container.className = "flex flex-1 w-full bg-canvas";
+        main.className = "flex-1 p-4 md:p-6 lg:p-8 max-w-6xl overflow-y-auto";
+        sidebar.classList.remove('hidden');
+        toggleBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]">smartphone</span> Mobile 390px';
+        showToast('Returned to desktop view.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.remove('translate-y-2');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    function notifyNotice(msg) {
+      showToast(msg);
+    }
+
+    function resetFormToDefaults() {
+      if (confirm('Reset return settings to default values?')) {
+        document.getElementById('window_days').value = 30;
+        document.querySelector('input[name="window_basis"][value="order_created"]').checked = true;
+        document.getElementById('retention_enabled').checked = true;
+        document.getElementById('terminal_retention_days').value = 180;
+        document.querySelector('input[name="uninstall_policy"][value="preserve"]').checked = true;
+        returnReasons = [
+          { id: 'wrong_size', label: 'Wrong size' },
+          { id: 'damaged_defective', label: 'Damaged/defective' },
+          { id: 'not_as_described', label: 'Not as described' },
+          { id: 'changed_my_mind', label: 'Changed my mind' },
+          { id: 'received_wrong_item', label: 'Received wrong item' },
+          { id: 'other', label: 'Other' }
+        ];
+        renderReasonsTable();
+        updateWindowExample();
+        markUnsaved();
+        showToast('Reset to defaults.');
+      }
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderReasonsTable();
+      updateWindowExample();
+      setPolicyPageState('draft');
+    });
+  </script>
+</body></html>

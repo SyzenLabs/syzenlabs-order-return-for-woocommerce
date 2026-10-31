@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Returns Portal — Syzenlabs Order Return for WooCommerce</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            primary: '#2563EB',
+            'primary-hover': '#1D4ED8',
+            surface: '#FFFFFF',
+            'surface-dim': '#F4F4F5',
+            'surface-low': '#FAFAFA',
+            'surface-container': '#F4F4F5',
+            'surface-high': '#E4E4E7',
+            'surface-highest': '#D4D4D8',
+            'on-surface': '#18181B',
+            'on-surface-variant': '#52525B',
+            outline: '#71717A',
+            'outline-variant': '#D4D4D8',
+            error: '#B91C1C',
+            'error-bg': '#FEF2F2',
+            success: '#15803D',
+            'success-bg': '#F0FDF4',
+            warning: '#B45309',
+            'warning-bg': '#FFFBEB',
+            info: '#1D4ED8',
+            'info-bg': '#EFF6FF',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+      display: inline-block;
+      line-height: 1;
+    }
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 2px;
+    }
+    body {
+      overflow-x: hidden;
+      background-color: #F4F4F5;
+      color: #18181B;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+    .badge-pending { background-color: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-approved { background-color: #DBEAFE; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .badge-rejected { background-color: #FEE2E2; color: #991B1B; border: 1px solid #FECACA; }
+    .badge-received { background-color: #F3E8FF; color: #6B21A8; border: 1px solid #E9D5FF; }
+    .badge-refunded { background-color: #DCFCE7; color: #166534; border: 1px solid #BBF7D0; }
+    .badge-completed { background-color: #F4F4F5; color: #3F3F46; border: 1px solid #D4D4D8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface-dim text-on-surface antialiased">
+<!-- ======================================================== -->
+<!-- DEDICATED REVIEW HARNESS TOOLBAR (OUTSIDE PRODUCT UI)    -->
+<!-- ======================================================== -->
+<header aria-label="Review Harness Controls" class="bg-zinc-950 text-white text-xs px-4 py-2.5 border-b border-zinc-800 sticky top-0 z-50 shadow-md">
+<div class="max-w-6xl mx-auto flex flex-col gap-2">
+<!-- Top Row: Branding and Route Switchers -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center bg-blue-600 text-white font-bold rounded px-1.5 py-0.5 text-[10px] tracking-wide">TESTBENCH</span>
+<span class="font-semibold text-zinc-100">Syzenlabs Order Return for WooCommerce • Customer Portal</span>
+</div>
+<div aria-label="Route Switchers" class="flex flex-wrap items-center gap-1.5" role="group">
+<span class="text-zinc-400 mr-1 text-[11px] font-medium">View:</span>
+<button class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition touch-target" id="nav-btn-orders" onclick="navigate('orders')" type="button">Orders List</button>
+<button class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition touch-target" id="nav-btn-request" onclick="navigate('request')" type="button">Request Form</button>
+<button class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition touch-target" id="nav-btn-submitted" onclick="navigate('submitted')" type="button">Confirmation</button>
+<button class="px-2.5 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-medium transition touch-target" id="nav-btn-history" onclick="navigate('history')" type="button">Returns History</button>
+<div class="h-4 w-px bg-zinc-800 mx-1"></div>
+<button class="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white text-[11px]" id="nav-btn-loggedout" onclick="navigate('logged-out')" type="button">Logged Out</button>
+<button class="px-2 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-white text-[11px]" id="nav-btn-error" onclick="navigate('error-state')" type="button">Load Error</button>
+</div>
+</div>
+<!-- Second Row: Business Statuses, Completed Sub-outcome, and Upload Feature Toggle -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-zinc-800/80">
+<div aria-label="Detail Status Toggles" class="flex flex-wrap items-center gap-1.5" role="group">
+<span class="text-zinc-400 mr-1 text-[11px] font-medium">Business Status:</span>
+<button class="px-2 py-1 rounded bg-amber-950 text-amber-300 border border-amber-700 hover:bg-amber-900 text-[11px] font-medium touch-target" id="status-btn-pending" onclick="setStatusAndNavigate('Pending')" type="button">1. Pending</button>
+<button class="px-2 py-1 rounded bg-blue-950 text-blue-300 border border-blue-700 hover:bg-blue-900 text-[11px] font-medium touch-target" id="status-btn-approved" onclick="setStatusAndNavigate('Approved')" type="button">2. Approved</button>
+<button class="px-2 py-1 rounded bg-purple-950 text-purple-300 border border-purple-700 hover:bg-purple-900 text-[11px] font-medium touch-target" id="status-btn-received" onclick="setStatusAndNavigate('Received')" type="button">3. Received</button>
+<button class="px-2 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-700 hover:bg-emerald-900 text-[11px] font-medium touch-target" id="status-btn-refunded" onclick="setStatusAndNavigate('Refunded')" type="button">4. Refunded</button>
+<button class="px-2 py-1 rounded bg-rose-950 text-rose-300 border border-rose-700 hover:bg-rose-900 text-[11px] font-medium touch-target" id="status-btn-rejected" onclick="setStatusAndNavigate('Rejected')" type="button">5. Rejected</button>
+<button class="px-2 py-1 rounded bg-zinc-800 text-zinc-300 border border-zinc-600 hover:bg-zinc-700 text-[11px] font-medium touch-target" id="status-btn-completed" onclick="setStatusAndNavigate('Completed')" type="button">6. Completed</button>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<!-- Sub-resolution toggle when Completed is selected -->
+<div class="flex items-center gap-1 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-700 text-[11px]" id="harness-completed-options">
+<span class="text-zinc-400">Completed Resolution:</span>
+<button class="px-1.5 py-0.5 rounded bg-blue-600 text-white font-medium" id="harness-res-paid" onclick="setCompletedResolution('Refunded')" type="button">Settled (Paid)</button>
+<button class="px-1.5 py-0.5 rounded text-zinc-300 hover:text-white" id="harness-res-unpaid" onclick="setCompletedResolution('ClosedNoRefund')" type="button">No Refund</button>
+</div>
+<!-- Feature simulation toggle -->
+<label class="flex items-center gap-1.5 bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800 text-[11px] cursor-pointer text-zinc-300 hover:text-white select-none">
+<input class="rounded text-blue-600 focus:ring-0 w-3.5 h-3.5" id="toggle-upload-unavailable" onchange="toggleUploadAvailability(this.checked)" type="checkbox"/>
+<span>Disable Photo Uploads</span>
+</label>
+</div>
+</div>
+</div>
+</header>
+<!-- STOREFRONT THEME HEADER -->
+<header class="bg-surface border-b border-outline-variant py-3 px-4 sm:px-6">
+<div class="max-w-4xl mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<a class="text-xl font-bold tracking-tight text-on-surface flex items-center gap-2" href="javascript:void(0)" onclick="navigate('orders')">
+<span class="inline-block w-8 h-8 rounded-lg bg-primary text-white text-center leading-8 font-bold text-sm">A</span>
+<span>ACME Store</span>
+</a>
+<span class="text-xs px-2 py-0.5 rounded bg-surface-high text-on-surface-variant hidden sm:inline-block border border-outline-variant font-medium">
+          Customer Portal
+        </span>
+</div>
+<div class="flex items-center gap-4 text-sm text-on-surface-variant">
+<span class="hidden md:inline">Account: <strong class="text-on-surface font-semibold">Alex Morgan</strong></span>
+<button class="hover:text-primary font-medium" onclick="navigate('orders')" type="button">My Account</button>
+<button class="hover:text-primary" onclick="navigate('logged-out')" type="button">Sign Out</button>
+</div>
+</div>
+</header>
+<!-- BREADCRUMB & MY ACCOUNT NAVIGATION BAR -->
+<nav aria-label="Breadcrumb and Account Tabs" class="bg-surface border-b border-outline-variant py-2.5 px-4 sm:px-6">
+<div class="max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+<ol class="flex items-center space-x-2 text-on-surface-variant text-xs sm:text-sm" id="breadcrumbs-container">
+<li><a class="hover:text-primary" href="javascript:void(0)" onclick="navigate('orders')">My Account</a></li>
+<li class="flex items-center"><span class="material-symbols-outlined text-xs mx-1">chevron_right</span></li>
+<li class="text-on-surface font-semibold" id="breadcrumb-current">Orders</li>
+</ol>
+<div class="flex items-center gap-3">
+<button class="px-3 py-1.5 rounded font-medium text-xs sm:text-sm text-primary bg-primary/10 transition touch-target" id="tab-orders" onclick="navigate('orders')" type="button">
+          Orders (1)
+        </button>
+<button class="px-3 py-1.5 rounded font-medium text-xs sm:text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-high transition touch-target" id="tab-returns" onclick="navigate('history')" type="button">
+          Returns <span class="ml-1 px-1.5 py-0.2 rounded-full bg-surface-high text-[11px] font-semibold text-on-surface" id="header-returns-count">3</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- MAIN WRAPPER -->
+<main class="flex-grow max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8" id="portal-content" tabindex="-1">
+<!-- ARIA LIVE ANNOUNCER -->
+<div aria-live="polite" class="sr-only" id="a11y-status-announcer"></div>
+<!-- ======================================================== -->
+<!-- VIEW 1: MY ACCOUNT ORDERS LIST                           -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-orders" class="space-y-6" id="view-orders">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-outline-variant">
+<div>
+<h1 class="text-2xl font-bold text-on-surface" id="heading-orders">Orders</h1>
+<p class="text-sm text-on-surface-variant mt-1">Order history and return eligibility for alex.morgan@example.com</p>
+</div>
+<div class="text-xs text-on-surface-variant bg-surface px-3 py-1.5 rounded border border-outline-variant font-mono">
+          UTC+06:00 (Site Time)
+        </div>
+</div>
+<!-- Order Card #10482 -->
+<article aria-labelledby="order-10482-title" class="bg-surface rounded-lg border border-outline-variant shadow-sm overflow-hidden">
+<div class="bg-surface-low px-4 sm:px-6 py-4 border-b border-outline-variant flex flex-wrap items-center justify-between gap-3 text-sm">
+<div class="space-y-1">
+<h2 class="font-bold text-base text-on-surface flex items-center gap-2" id="order-10482-title">
+<span>Order #10482</span>
+<span class="status-badge bg-emerald-100 text-emerald-800 border border-emerald-200">Completed</span>
+</h2>
+<p class="text-xs text-on-surface-variant">Placed on March 24, 2026 at 10:14 (24-hour site time)</p>
+</div>
+<div class="text-right">
+<p class="text-xs text-on-surface-variant">Total Paid</p>
+<p class="text-lg font-bold text-on-surface">$148.00</p>
+</div>
+</div>
+<div class="p-4 sm:p-6 space-y-4">
+<!-- Return window banner -->
+<div class="bg-blue-50 border border-blue-200 rounded p-3 text-xs sm:text-sm text-blue-900 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-blue-600 mt-0.5 text-base">calendar_month</span>
+<div>
+<span class="font-semibold">Return Window Active:</span> Standard 30-day window created March 24, 2026 runs through April 23, 2026.
+              Self-service return requests are available for eligible items.
+            </div>
+</div>
+<!-- Items list in order -->
+<div class="divide-y divide-outline-variant border rounded-lg border-outline-variant overflow-hidden">
+<!-- Line 1: Shirts (Requested) -->
+<div class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded bg-surface-high border border-outline-variant flex items-center justify-center shrink-0 text-on-surface-variant font-semibold text-xs">
+                  2x
+                </div>
+<div>
+<h3 class="font-semibold text-sm text-on-surface">Relaxed Tailored Linen Shirt</h3>
+<p class="text-xs text-on-surface-variant">Coastal Blue / M • SKU: <span class="font-mono">LIN-BLU-M</span></p>
+<p class="text-xs text-on-surface-variant mt-0.5">2 × $30.00 = $60.00 + $6.00 recorded tax</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-3 text-sm">
+<span class="status-badge badge-pending" id="order-line-rma-badge">RMA-2026-1042 Pending</span>
+<span class="font-semibold text-on-surface">$66.00</span>
+</div>
+</div>
+<!-- Line 2: Jeans (Unreturned) -->
+<div class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface">
+<div class="flex items-start gap-3">
+<div class="w-12 h-12 rounded bg-surface-high border border-outline-variant flex items-center justify-center shrink-0 text-on-surface-variant font-semibold text-xs">
+                  1x
+                </div>
+<div>
+<h3 class="font-semibold text-sm text-on-surface">Straight-Leg Selvedge Jeans</h3>
+<p class="text-xs text-on-surface-variant">Dark Indigo / 32x32 • SKU: <span class="font-mono">JEA-IND-32</span></p>
+<p class="text-xs text-on-surface-variant mt-0.5">1 × $70.00 = $70.00 + $7.00 recorded tax</p>
+</div>
+</div>
+<div class="flex items-center justify-between sm:justify-end gap-3 text-sm">
+<span class="text-xs text-on-surface-variant italic">Not selected (1 unit remaining)</span>
+<span class="font-semibold text-on-surface">$77.00</span>
+</div>
+</div>
+</div>
+<!-- Order Summary Breakdown -->
+<div class="bg-surface-low rounded p-3 text-xs text-on-surface-variant space-y-1">
+<div class="flex justify-between"><span>Items Subtotal</span><span class="text-on-surface font-medium">$130.00</span></div>
+<div class="flex justify-between"><span>Recorded Sales Tax</span><span class="text-on-surface font-medium">$13.00</span></div>
+<div class="flex justify-between"><span>Original Outbound Shipping</span><span class="text-on-surface font-medium">$5.00</span></div>
+<div class="flex justify-between font-bold text-on-surface pt-1 border-t border-outline-variant"><span>Order Total</span><span>$148.00</span></div>
+</div>
+<!-- Actions -->
+<div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant">
+<div class="text-xs text-on-surface-variant">
+              Active Request: <button class="text-primary font-medium hover:underline" onclick="navigate('detail')" type="button">View RMA-2026-1042 Status</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold shadow-sm transition touch-target" onclick="navigate('request')" type="button">
+<span class="material-symbols-outlined text-sm">assignment_return</span>
+<span>Request Return on Order #10482</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 2: ONE-STEP RETURN REQUEST FORM                     -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-request" class="space-y-6 hidden" id="view-request">
+<div class="pb-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<button class="text-primary text-xs hover:underline flex items-center gap-1 touch-target" onclick="navigate('orders')" type="button">
+<span class="material-symbols-outlined text-xs">arrow_back</span> Back to Order #10482
+            </button>
+</div>
+<h1 class="text-2xl font-bold text-on-surface" id="heading-request">Request a Return</h1>
+<p class="text-sm text-on-surface-variant">Self-service return request for Order #10482 • Alex Morgan</p>
+</div>
+<div class="text-xs text-on-surface-variant bg-surface px-3 py-1.5 rounded border border-outline-variant">
+          Window Closes: <strong>April 23, 2026</strong>
+</div>
+</div>
+<!-- Scope Notice Banner -->
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-3.5 text-xs sm:text-sm text-blue-900 space-y-1">
+<div class="flex items-center gap-2 font-semibold text-blue-950">
+<span class="material-symbols-outlined text-blue-700 text-base">info</span>
+<span>Return Request Notice</span>
+</div>
+<p>
+          Returns are reviewed by the merchant prior to authorization. Approved requests receive authorized merchant return address instructions. Shipping fees ($5.00) are non-refundable.
+        </p>
+</div>
+<!-- Form Error Summary Box -->
+<div aria-labelledby="error-summary-title" class="hidden bg-error-bg border border-error rounded-lg p-4 text-sm text-error space-y-2" id="form-error-summary" role="alert" tabindex="-1">
+<div class="flex items-center gap-2 font-bold" id="error-summary-title">
+<span class="material-symbols-outlined text-lg">error</span>
+<span>Please correct the errors before submitting:</span>
+</div>
+<ul class="list-disc list-inside space-y-1 text-xs" id="error-summary-list"></ul>
+</div>
+<!-- REQUEST FORM -->
+<form class="space-y-6" id="return-request-form" novalidate="" onsubmit="handleReturnSubmit(event)">
+<!-- STEP 1: SELECT ITEMS -->
+<fieldset class="bg-surface rounded-lg border border-outline-variant p-4 sm:p-6 space-y-4">
+<legend class="text-base font-bold text-on-surface px-1">1. Select Items to Return</legend>
+<p class="text-xs text-on-surface-variant">
+            Checkboxes select all returnable units for each line item.
+          </p>
+<div class="divide-y divide-outline-variant border border-outline-variant rounded-lg overflow-hidden">
+<!-- Item 1: Linen Shirts (Default Checked) -->
+<label class="p-4 flex items-start gap-3 bg-surface hover:bg-surface-low cursor-pointer transition select-none" for="item-checkbox-shirts">
+<input checked="" class="mt-1 h-5 w-5 rounded border-outline text-primary focus:ring-primary touch-target" id="item-checkbox-shirts" name="return_items" onchange="updateRefundEstimate()" type="checkbox" value="LIN-BLU-M"/>
+<div class="flex-grow flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<div class="font-bold text-sm text-on-surface flex items-center gap-2">
+<span>Relaxed Tailored Linen Shirt</span>
+<span class="text-xs font-semibold px-2 py-0.5 bg-blue-100 text-blue-800 rounded">Quantity: 2</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Coastal Blue / M • SKU: <span class="font-mono">LIN-BLU-M</span></p>
+<p class="text-xs text-on-surface-variant">Unit Price: $30.00 each + $3.00 recorded tax</p>
+</div>
+<div class="text-right sm:shrink-0">
+<div class="font-bold text-sm text-on-surface">$60.00 + $6.00 tax</div>
+<div class="text-xs text-primary font-medium">Refund value: $66.00</div>
+</div>
+</div>
+</label>
+<!-- Item 2: Jeans (Default Unchecked) -->
+<label class="p-4 flex items-start gap-3 bg-surface hover:bg-surface-low cursor-pointer transition select-none" for="item-checkbox-jeans">
+<input class="mt-1 h-5 w-5 rounded border-outline text-primary focus:ring-primary touch-target" id="item-checkbox-jeans" name="return_items" onchange="updateRefundEstimate()" type="checkbox" value="JEA-IND-32"/>
+<div class="flex-grow flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<div class="font-bold text-sm text-on-surface flex items-center gap-2">
+<span>Straight-Leg Selvedge Jeans</span>
+<span class="text-xs font-semibold px-2 py-0.5 bg-surface-high text-on-surface-variant rounded">Quantity: 1</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Dark Indigo / 32x32 • SKU: <span class="font-mono">JEA-IND-32</span></p>
+<p class="text-xs text-on-surface-variant">Unit Price: $70.00 + $7.00 recorded tax</p>
+</div>
+<div class="text-right sm:shrink-0">
+<div class="font-bold text-sm text-on-surface">$70.00 + $7.00 tax</div>
+<div class="text-xs text-on-surface-variant font-medium">Refund value: $77.00</div>
+</div>
+</div>
+</label>
+</div>
+<div class="hidden text-xs text-error font-medium" id="item-selection-error" role="alert">Please select at least one item to return.</div>
+</fieldset>
+<!-- STEP 2: REASON & NOTES -->
+<fieldset class="bg-surface rounded-lg border border-outline-variant p-4 sm:p-6 space-y-4">
+<legend class="text-base font-bold text-on-surface px-1">2. Reason &amp; Additional Notes</legend>
+<div class="space-y-1.5">
+<label class="block text-sm font-semibold text-on-surface" for="return-reason-select">
+              Return Reason <span aria-hidden="true" class="text-error">*</span>
+</label>
+<select class="w-full h-11 px-3 py-2 bg-surface border border-outline-variant rounded-lg text-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary touch-target" id="return-reason-select" name="return_reason" required="">
+<option selected="" value="Wrong size">Wrong size</option>
+<option value="Damaged/defective">Damaged/defective</option>
+<option value="Not as described">Not as described</option>
+<option value="Changed my mind">Changed my mind</option>
+<option value="Received wrong item">Received wrong item</option>
+<option value="Other">Other</option>
+</select>
+<p class="text-xs text-on-surface-variant">Select the primary reason for this return.</p>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between items-center">
+<label class="block text-sm font-semibold text-on-surface" for="return-notes-input">
+                Customer Notes <span class="text-xs font-normal text-on-surface-variant">(Optional)</span>
+</label>
+<span aria-live="polite" class="text-xs text-on-surface-variant font-mono" id="notes-char-counter">0 / 5000</span>
+</div>
+<textarea class="w-full p-3 bg-surface border border-outline-variant rounded-lg text-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" id="return-notes-input" maxlength="5000" name="return_notes" oninput="updateCharCounter(this)" placeholder="Provide any details regarding item condition or sizing..." rows="3"></textarea>
+</div>
+</fieldset>
+<!-- STEP 3: PHOTO ATTACHMENTS -->
+<fieldset class="bg-surface rounded-lg border border-outline-variant p-4 sm:p-6 space-y-4">
+<legend class="text-base font-bold text-on-surface px-1">3. Upload Photos (Optional)</legend>
+<div class="space-y-1 text-xs text-on-surface-variant">
+<p class="font-medium text-on-surface">Photo upload requirements:</p>
+<ul class="list-disc list-inside space-y-0.5">
+<li>Allowed formats: <strong>JPEG, PNG, WebP</strong></li>
+<li>Maximum file size: <strong>2 MiB</strong> per image</li>
+<li>Maximum image resolution: <strong>20 megapixels</strong></li>
+<li>Up to <strong>3 photos</strong> total</li>
+</ul>
+</div>
+<!-- Unavailable state banner -->
+<div class="hidden bg-zinc-100 border border-zinc-300 rounded p-3 text-xs text-zinc-800 flex items-center gap-2" id="storage-status-banner">
+<span class="material-symbols-outlined text-zinc-600 text-sm">cloud_off</span>
+<span>Photo upload is temporarily unavailable. You can proceed to submit your return request without photos.</span>
+</div>
+<!-- File Upload Control -->
+<div class="space-y-3" id="photo-upload-controls">
+<label class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-low border border-dashed border-outline hover:border-primary rounded-lg cursor-pointer text-sm font-medium text-on-surface transition touch-target" for="photo-file-input" id="photo-upload-label">
+<span class="material-symbols-outlined text-primary">add_photo_alternate</span>
+<span id="photo-upload-label-text">Select Photos (0 / 3 chosen)</span>
+<input accept="image/jpeg,image/png,image/webp" class="sr-only" id="photo-file-input" multiple="" onchange="handleFileSelection(event)" type="file"/>
+</label>
+<!-- File error specific notice box -->
+<div class="hidden bg-error-bg border border-error/50 rounded-lg p-3 text-xs text-error space-y-1" id="file-error-notice" role="alert"></div>
+<!-- Uploaded Previews -->
+<div aria-live="polite" class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="photo-previews-list"></div>
+</div>
+</fieldset>
+<!-- STEP 4: REVIEW SUMMARY & ESTIMATE -->
+<section aria-labelledby="summary-heading" class="bg-surface-low rounded-lg border border-outline-variant p-4 sm:p-6 space-y-3">
+<h2 class="text-base font-bold text-on-surface" id="summary-heading">Return Summary &amp; Refund Estimate</h2>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between text-on-surface-variant">
+<span>Selected items for return:</span>
+<span class="font-semibold text-on-surface" id="summary-items-count">2x Relaxed Tailored Linen Shirt</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Item subtotal:</span>
+<span class="font-medium text-on-surface" id="summary-subtotal">$60.00</span>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<span>Recorded tax refund estimate:</span>
+<span class="font-medium text-on-surface" id="summary-tax">$6.00</span>
+</div>
+<div class="flex justify-between text-xs text-zinc-500 italic">
+<span>Outbound shipping fee ($5.00):</span>
+<span>Non-refundable</span>
+</div>
+<div class="pt-2 border-t border-outline-variant flex justify-between items-baseline">
+<span class="font-bold text-base text-on-surface">Maximum Refund Estimate:</span>
+<span class="text-xl font-bold text-primary" id="summary-total-estimate">$66.00</span>
+</div>
+</div>
+<div class="bg-surface rounded border border-outline-variant p-3 text-xs text-on-surface-variant space-y-1">
+<p class="font-semibold text-on-surface">Instructions:</p>
+<p>
+              Return address and shipping instructions will be provided upon review and approval. Do not ship items before authorization.
+            </p>
+</div>
+</section>
+<!-- SUBMISSION ACTIONS -->
+<div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-high font-medium text-sm transition touch-target" onclick="navigate('orders')" type="button">
+            Cancel
+          </button>
+<button class="w-full sm:w-auto px-8 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2 touch-target" id="btn-submit-request" type="submit">
+<span id="btn-submit-text">Submit Return Request</span>
+<span class="hidden material-symbols-outlined animate-spin text-base" id="btn-submit-spinner">sync</span>
+</button>
+</div>
+</form>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 3: CONFIRMATION / RETURN SUBMITTED                  -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-submitted" class="space-y-6 hidden" id="view-submitted">
+<div class="bg-surface rounded-lg border border-outline-variant p-6 text-center space-y-3 shadow-sm">
+<div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">check_circle</span>
+</div>
+<h1 class="text-2xl font-bold text-on-surface" id="heading-submitted">Return Request Submitted</h1>
+<p class="text-sm text-on-surface-variant max-w-lg mx-auto">
+          Your request for <strong>Order #10482</strong> has been submitted.
+        </p>
+<div class="pt-1">
+<span class="status-badge badge-pending text-sm px-3 py-1">Status: Pending</span>
+</div>
+</div>
+<!-- Core Details Card -->
+<article class="bg-surface rounded-lg border border-outline-variant p-5 sm:p-6 space-y-4">
+<h2 class="text-base font-bold text-on-surface pb-2 border-b border-outline-variant flex justify-between items-center">
+<span>Request Summary</span>
+<span class="font-mono text-xs text-on-surface-variant font-normal">Reference: RMA-2026-1042</span>
+</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+<div>
+<span class="text-on-surface-variant block">Customer:</span>
+<strong class="text-on-surface">Alex Morgan</strong> (alex.morgan@example.com)
+          </div>
+<div>
+<span class="text-on-surface-variant block">Submission Timestamp:</span>
+<strong class="text-on-surface">March 28, 2026 at 14:22</strong> (UTC+06:00 site time)
+          </div>
+<div>
+<span class="text-on-surface-variant block">Selected Claim Items:</span>
+<strong class="text-on-surface" id="confirm-selected-items">2x Relaxed Tailored Linen Shirt</strong>
+</div>
+<div>
+<span class="text-on-surface-variant block">Primary Reason:</span>
+<strong class="text-on-surface" id="confirm-reason">Wrong size</strong>
+</div>
+<div>
+<span class="text-on-surface-variant block">Refund Estimate:</span>
+<strong class="text-primary text-base font-bold" id="confirm-refund-est">$66.00</strong>
+</div>
+<div>
+<span class="text-on-surface-variant block">Shipping Charges:</span>
+<span class="text-on-surface-variant">$5.00 original shipping non-refundable</span>
+</div>
+</div>
+<!-- Next Steps Notice -->
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-xs sm:text-sm text-blue-900 space-y-2 mt-4">
+<div class="flex items-center gap-2 font-bold text-blue-950">
+<span class="material-symbols-outlined text-blue-700">hourglass_top</span>
+<span>Next Steps</span>
+</div>
+<p>
+            Your request is currently awaiting merchant review.
+          </p>
+<ul class="list-disc list-inside space-y-1 text-xs">
+<li>Return instructions and warehouse shipping destination will become visible once your request is approved.</li>
+<li>Do not ship items until you receive merchant approval.</li>
+</ul>
+</div>
+<div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+<button class="text-sm font-semibold text-primary hover:underline flex items-center gap-1 touch-target" onclick="navigate('history')" type="button">
+<span class="material-symbols-outlined text-sm">history</span>
+<span>View Returns History</span>
+</button>
+<button class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition touch-target" onclick="navigate('detail')" type="button">
+            View Return Status (RMA-2026-1042)
+          </button>
+</div>
+</article>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 4: RETURN HISTORY LIST WITH SEARCH/FILTER/PAGINATE  -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-history" class="space-y-6 hidden" id="view-history">
+<div class="pb-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+<div>
+<h1 class="text-2xl font-bold text-on-surface" id="heading-history">Returns History</h1>
+<p class="text-sm text-on-surface-variant">Review status and merchant instructions across all submitted returns</p>
+</div>
+<div>
+<button class="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 touch-target" onclick="navigate('request')" type="button">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>New Return Request</span>
+</button>
+</div>
+</div>
+<!-- Search, Filter & Controls Bar -->
+<div class="bg-surface p-4 rounded-lg border border-outline-variant shadow-sm space-y-3">
+<div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+<div class="relative flex-grow max-w-sm">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-zinc-400 text-lg">search</span>
+<input class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-outline-variant bg-surface focus:border-primary focus:ring-1 focus:ring-primary touch-target" id="history-search-input" oninput="applyHistoryFilter()" placeholder="Search by RMA, Order, item, or status..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-2">
+<label class="text-xs text-on-surface-variant font-medium" for="history-status-filter">Filter:</label>
+<select class="text-xs sm:text-sm rounded-lg border border-outline-variant bg-surface py-2 px-3 touch-target" id="history-status-filter" onchange="applyHistoryFilter()">
+<option value="all">All Statuses</option>
+<option value="Pending">Pending</option>
+<option value="Approved">Approved</option>
+<option value="Received">Received</option>
+<option value="Refunded">Refunded</option>
+<option value="Rejected">Rejected</option>
+<option value="Completed">Completed</option>
+</select>
+<button class="text-xs text-on-surface-variant hover:text-primary px-2 py-1 rounded touch-target" onclick="resetHistoryFilters()" type="button">
+              Reset
+            </button>
+</div>
+</div>
+</div>
+<!-- History Records Container -->
+<div class="space-y-4" id="history-cards-list">
+<!-- Rendered dynamically by renderHistoryList() -->
+</div>
+<!-- Empty / Not Found States -->
+<div class="hidden bg-surface rounded-lg border border-outline-variant p-8 text-center space-y-3" id="history-empty-state">
+<div class="w-12 h-12 rounded-full bg-zinc-100 text-zinc-500 flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-2xl">search_off</span>
+</div>
+<h3 class="font-bold text-base text-on-surface">No Returns Found</h3>
+<p class="text-xs sm:text-sm text-on-surface-variant max-w-sm mx-auto" id="history-empty-desc">
+          No return records match your query or filter criteria.
+        </p>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-high hover:bg-zinc-300 text-xs font-semibold text-on-surface" onclick="resetHistoryFilters()" type="button">
+          Clear Filters
+        </button>
+</div>
+<!-- Pagination -->
+<nav aria-label="Returns Pagination" class="flex items-center justify-between text-xs text-on-surface-variant pt-2" id="history-pagination">
+<span id="history-pagination-info">Showing 1 to 3 of 3 returns</span>
+<div class="flex gap-1">
+<button class="px-3 py-1.5 rounded border border-outline-variant opacity-50 cursor-not-allowed touch-target" disabled="" id="btn-hist-prev" onclick="prevHistoryPage()" type="button">Previous</button>
+<span class="px-3 py-1.5 rounded bg-primary text-white font-medium flex items-center justify-center" id="history-page-number">1</span>
+<button class="px-3 py-1.5 rounded border border-outline-variant opacity-50 cursor-not-allowed touch-target" disabled="" id="btn-hist-next" onclick="nextHistoryPage()" type="button">Next</button>
+</div>
+</nav>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 5: CUSTOMER RETURN DETAIL — SIX BUSINESS STATUSES   -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-detail" class="space-y-6 hidden" id="view-detail">
+<!-- Top Bar & Navigation -->
+<div class="pb-4 border-b border-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2 text-xs mb-1">
+<button class="text-primary hover:underline flex items-center gap-1 touch-target" onclick="navigate('history')" type="button">
+<span class="material-symbols-outlined text-xs">arrow_back</span> Returns History
+            </button>
+<span class="text-zinc-400">•</span>
+<button class="text-primary hover:underline touch-target" onclick="navigate('orders')" type="button">
+              Order #10482
+            </button>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="text-2xl font-bold text-on-surface" id="heading-detail">Return RMA-2026-1042</h1>
+<span class="status-badge badge-pending" id="detail-status-badge">Pending</span>
+</div>
+</div>
+<div class="text-xs text-on-surface-variant bg-surface px-3 py-2 rounded-lg border border-outline-variant space-y-0.5">
+<div>Customer: <strong>Alex Morgan</strong></div>
+<div>Submitted: <strong>March 28, 2026, 14:22</strong> (UTC+06:00)</div>
+</div>
+</div>
+<!-- DYNAMIC STATUS NOTICE CONTAINER -->
+<div class="space-y-6" id="status-specific-container">
+<!-- Rendered by switchBusinessStatus() -->
+</div>
+<!-- CLAIM ITEMS DETAILS -->
+<article aria-labelledby="claim-items-heading" class="bg-surface rounded-lg border border-outline-variant p-5 sm:p-6 space-y-4">
+<h2 class="text-base font-bold text-on-surface pb-2 border-b border-outline-variant" id="claim-items-heading">
+          Claim Items in this Return
+        </h2>
+<div class="border border-outline-variant rounded-lg overflow-hidden divide-y divide-outline-variant" id="detail-claim-items-container">
+<!-- Populated dynamically based on persisted item selection -->
+</div>
+<div class="text-xs text-zinc-500 italic" id="detail-unreturned-items-note">
+          Straight-Leg Selvedge Jeans ($70.00 + $7.00 tax) and original shipping ($5.00) were retained and not included in this return.
+        </div>
+</article>
+<!-- CUSTOMER NOTES & VERIFICATION PHOTOS -->
+<article aria-labelledby="attachments-heading" class="bg-surface rounded-lg border border-outline-variant p-5 sm:p-6 space-y-4">
+<h2 class="text-base font-bold text-on-surface pb-2 border-b border-outline-variant flex justify-between items-center" id="attachments-heading">
+<span>Customer Submission Notes &amp; Photos</span>
+<span class="text-xs font-normal text-on-surface-variant">Authorized owner view</span>
+</h2>
+<div class="space-y-2">
+<h3 class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Submitted Note:</h3>
+<p class="text-sm bg-surface-low p-3 rounded border border-outline-variant text-on-surface" id="detail-customer-note">
+            "Both medium linen shirts fit significantly looser through the shoulders than expected. Fabric is unworn with original tags attached."
+          </p>
+</div>
+<div class="space-y-2 pt-2">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+              Attached Verification Photos (<span id="detail-photos-count">2</span>):
+            </h3>
+<span class="text-xs text-zinc-500">Private verified upload</span>
+</div>
+<!-- Photo Thumbnails Grid -->
+<div aria-label="Customer photo attachments" class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="detail-photos-grid" role="list">
+<!-- Rendered dynamically -->
+</div>
+</div>
+</article>
+<!-- PUBLIC TIMELINE -->
+<article aria-labelledby="timeline-heading" class="bg-surface rounded-lg border border-outline-variant p-5 sm:p-6 space-y-4">
+<h2 class="text-base font-bold text-on-surface pb-2 border-b border-outline-variant" id="timeline-heading">
+          Return Activity Log
+        </h2>
+<ol class="relative border-l border-outline-variant ml-3 space-y-6 text-xs sm:text-sm" id="detail-public-timeline">
+<!-- Populated dynamically -->
+</ol>
+</article>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 6: LOGGED OUT / AUTH REQUIRED STATE                 -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-loggedout" class="space-y-6 hidden" id="view-logged-out">
+<div class="bg-surface rounded-lg border border-outline-variant p-8 max-w-lg mx-auto text-center space-y-4 shadow-sm">
+<div class="w-14 h-14 rounded-full bg-zinc-100 text-zinc-600 flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">lock</span>
+</div>
+<h1 class="text-xl font-bold text-on-surface" id="heading-loggedout">Account Sign In Required</h1>
+<p class="text-sm text-on-surface-variant">
+          Return requests and status details are accessible exclusively to authenticated order owners.
+        </p>
+<div class="pt-2">
+<button class="w-full py-2.5 px-4 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition touch-target" onclick="navigate('orders')" type="button">
+            Log In as Alex Morgan
+          </button>
+</div>
+</div>
+</section>
+<!-- ======================================================== -->
+<!-- VIEW 7: LOAD ERROR STATE                                 -->
+<!-- ======================================================== -->
+<section aria-labelledby="heading-error" class="space-y-6 hidden" id="view-error-state">
+<div class="bg-surface rounded-lg border border-error/30 p-8 max-w-lg mx-auto text-center space-y-4 shadow-sm">
+<div class="w-14 h-14 rounded-full bg-error-bg text-error flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">error_outline</span>
+</div>
+<h1 class="text-xl font-bold text-on-surface" id="heading-error">Unable to Retrieve Return Record</h1>
+<p class="text-sm text-on-surface-variant">
+          An error occurred while connecting to the returns service. Your order and return records remain safe.
+        </p>
+<div class="bg-surface-low p-3 rounded border border-outline-variant text-xs font-mono text-zinc-600 text-left">
+          Status: 503 Service Unavailable • Host endpoint latency timeout
+        </div>
+<div class="pt-2 flex gap-3 justify-center">
+<button class="py-2 px-4 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold transition touch-target" onclick="navigate('detail')" type="button">
+            Retry Connection
+          </button>
+<button class="py-2 px-4 rounded-lg border border-outline-variant text-on-surface text-sm font-semibold transition touch-target" onclick="navigate('orders')" type="button">
+            Back to Orders
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- ======================================================== -->
+<!-- MODAL: ACCESSIBLE PHOTO VIEWER DIALOG                    -->
+<!-- ======================================================== -->
+<div aria-labelledby="photo-viewer-title" aria-modal="true" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden" id="photo-viewer-modal" onkeydown="handleViewerKeydown(event)" role="dialog" tabindex="-1">
+<div class="bg-surface rounded-lg max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]" role="document">
+<!-- Header -->
+<div class="p-4 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="font-bold text-sm text-on-surface" id="photo-viewer-title">Photo Attachment Viewer</h2>
+<p class="text-xs text-on-surface-variant" id="photo-viewer-counter">Photo 1 of 2</p>
+</div>
+<button aria-label="Close photo viewer" class="p-2 text-on-surface-variant hover:text-on-surface rounded-lg hover:bg-surface-high transition touch-target" id="photo-viewer-close-btn" onclick="closePhotoViewer()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Image Display Area with real <img>, loading & error states -->
+<div class="relative bg-zinc-950 flex items-center justify-center p-4 min-h-[340px] flex-grow overflow-hidden select-none">
+<!-- Spinner -->
+<div class="hidden absolute inset-0 bg-zinc-950 flex items-center justify-center z-10" id="photo-viewer-loading">
+<span class="material-symbols-outlined text-4xl text-blue-400 animate-spin">sync</span>
+</div>
+<!-- Error fallback -->
+<div class="hidden absolute inset-0 bg-zinc-950 flex flex-col items-center justify-center text-center p-4 z-10 text-zinc-300 space-y-2" id="photo-viewer-error">
+<span class="material-symbols-outlined text-4xl text-rose-500">broken_image</span>
+<p class="text-xs font-semibold">Image failed to load</p>
+</div>
+<!-- Real <img> element -->
+<img alt="" class="max-h-[60vh] max-w-full object-contain rounded shadow transition-opacity duration-200" id="photo-viewer-main-img" onerror="handleImageError()" onload="handleImageLoaded()" src=""/>
+<!-- Navigation Buttons -->
+<button aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition touch-target" id="btn-photo-prev" onclick="prevPhoto()" type="button">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/60 hover:bg-black/90 text-white transition touch-target" id="btn-photo-next" onclick="nextPhoto()" type="button">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Footer Info -->
+<div class="p-3 bg-surface-low border-t border-outline-variant flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface-variant">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface" id="photo-viewer-filename"></span>
+<span id="photo-viewer-meta"></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] text-zinc-500 hidden sm:inline">Use ← / → keys to navigate • Esc to close</span>
+<button class="px-3 py-1.5 rounded border border-outline-variant hover:bg-surface-high font-medium text-on-surface touch-target" onclick="closePhotoViewer()" type="button">
+            Close
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- STORE FOOTER -->
+<footer class="bg-surface border-t border-outline-variant mt-12 py-6 px-4 text-xs text-on-surface-variant text-center">
+<div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+<p>© 2026 ACME Store. Powered by WooCommerce.</p>
+<p class="text-zinc-500 font-medium">Syzenlabs Order Return for WooCommerce</p>
+</div>
+</footer>
+<!-- ======================================================== -->
+<!-- JAVASCRIPT STATE ENGINE & INTERACTION LOGIC              -->
+<!-- ======================================================== -->
+<script>
+    // Clean, distinct inline SVG images for fixtures
+    const SVG_PHOTO_1 = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%231e293b"/><circle cx="400" cy="240" r="130" fill="%233b82f6" fill-opacity="0.15"/><path d="M260 200 L350 160 L450 160 L540 200 L500 480 L300 480 Z" fill="%232563eb" stroke="%2360a5fa" stroke-width="6"/><rect x="420" y="280" width="100" height="150" rx="8" fill="%23ffffff" stroke="%23cbd5e1" stroke-width="3"/><line x1="435" y1="310" x2="505" y2="310" stroke="%23334155" stroke-width="4"/><line x1="435" y1="330" x2="485" y2="330" stroke="%23334155" stroke-width="3"/><text x="440" y="375" font-family="sans-serif" font-size="14" font-weight="bold" fill="%230f172a">SIZE M</text><rect x="435" y="390" width="70" height="25" fill="%23e2e8f0"/><line x1="440" y1="402" x2="500" y2="402" stroke="%23000" stroke-width="2" stroke-dasharray="2,2"/><text x="400" y="540" text-anchor="middle" font-family="sans-serif" font-size="20" fill="%2394a3b8" font-weight="600">Fixture 1: Garment Swing Tags Attached (LIN-BLU-M)</text></svg>`;
+
+    const SVG_PHOTO_2 = `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%230f172a"/><rect x="150" y="120" width="500" height="380" rx="12" fill="%231e293b" stroke="%23334155" stroke-width="4"/><line x1="200" y1="180" x2="600" y2="180" stroke="%23fbbf24" stroke-width="12" stroke-linecap="round"/><g stroke="%2378350f" stroke-width="2"><line x1="220" y1="174" x2="220" y2="186"/><line x1="260" y1="174" x2="260" y2="186"/><line x1="300" y1="174" x2="300" y2="186"/><line x1="340" y1="174" x2="340" y2="186"/><line x1="380" y1="174" x2="380" y2="186"/><line x1="420" y1="174" x2="420" y2="186"/><line x1="460" y1="174" x2="460" y2="186"/><line x1="500" y1="174" x2="500" y2="186"/><line x1="540" y1="174" x2="540" y2="186"/><line x1="580" y1="174" x2="580" y2="186"/></g><text x="400" y="240" text-anchor="middle" font-family="sans-serif" font-size="24" fill="%23fde047" font-weight="bold">Collar Width: 18.5 in</text><text x="400" y="320" text-anchor="middle" font-family="sans-serif" font-size="16" fill="%2394a3b8">Relaxed Tailored Linen Shirt Variance</text><text x="400" y="540" text-anchor="middle" font-family="sans-serif" font-size="20" fill="%2394a3b8" font-weight="600">Fixture 2: Measurement Tape Calibration Flat-Lay</text></svg>`;
+
+    // Central state store
+    const state = {
+      currentView: 'orders',
+      businessStatus: 'Pending', // Pending, Approved, Rejected, Received, Refunded, Completed
+      completedResolution: 'Refunded', // 'Refunded' or 'ClosedNoRefund'
+      uploadDisabled: false,
+      
+      // Form persisted values
+      selectedItems: ['LIN-BLU-M'], // LIN-BLU-M (Linen shirt), JEA-IND-32 (Jeans)
+      returnReason: 'Wrong size',
+      customerNote: 'Both medium linen shirts fit significantly looser through the shoulders than expected. Fabric is unworn with original tags attached.',
+      
+      // Photos list used across upload and detail views
+      photos: [
+        {
+          filename: 'tag_condition.jpg',
+          alt: 'Close-up photo of both Coastal Blue linen shirts showing manufacturer labels and barcode tags attached.',
+          meta: '1.4 MiB \u2022 12 MP',
+          src: SVG_PHOTO_1,
+          isObjectUrl: false
+        },
+        {
+          filename: 'shoulder_width.jpg',
+          alt: 'Flat-lay photo of linen shirt with measuring tape across collar demonstrating width.',
+          meta: '1.8 MiB \u2022 14 MP',
+          src: SVG_PHOTO_2,
+          isObjectUrl: false
+        }
+      ],
+      
+      // Modal state
+      activePhotoIndex: 0,
+      lastFocusedElement: null,
+
+      // History Search & Pagination
+      historySearchQuery: '',
+      historyStatusFilter: 'all',
+      historyCurrentPage: 1,
+      historyPageSize: 2
+    };
+
+    // Fixture definition
+    const fixture = {
+      orderId: '10482',
+      rmaId: 'RMA-2026-1042',
+      orderDate: 'March 24, 2026 at 10:14',
+      requestDate: 'March 28, 2026 at 14:22',
+      customerName: 'Alex Morgan',
+      customerEmail: 'alex.morgan@example.com',
+      merchantAddress: {
+        company: 'Acme Returns',
+        street: '123 Market Street',
+        city: 'Austin',
+        state: 'TX',
+        postal: '78701'
+      },
+      allHistoryRecords: [
+        {
+          rma: 'RMA-2026-1042',
+          order: 'Order #10482',
+          orderId: '10482',
+          date: 'March 28, 2026 at 14:22',
+          items: '2x Relaxed Tailored Linen Shirt',
+          estimate: '$66.00',
+          reason: 'Wrong size',
+          status: 'Pending',
+          isCurrentRma: true
+        },
+        {
+          rma: 'RMA-2026-1015',
+          order: 'Order #10340',
+          orderId: '10340',
+          date: 'March 02, 2026 at 09:15',
+          items: '1x Crewneck Sweatshirt',
+          estimate: '$45.00',
+          reason: 'Changed my mind',
+          status: 'Refunded',
+          settlement: '$45.00 Settled (Stripe gateway)',
+          isCurrentRma: false
+        },
+        {
+          rma: 'RMA-2026-0988',
+          order: 'Order #10212',
+          orderId: '10212',
+          date: 'February 14, 2026 at 16:40',
+          items: '1x Canvas Backpack',
+          estimate: '$0.00',
+          reason: 'Damaged/defective',
+          status: 'Completed',
+          settlement: '$0.00 (Closed without refund)',
+          isCurrentRma: false
+        }
+      ]
+    };
+
+    // ROUTING & NAVIGATION
+    function navigate(viewName) {
+      state.currentView = viewName;
+      
+      const views = ['orders', 'request', 'submitted', 'history', 'detail', 'logged-out', 'error-state'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+      });
+
+      // Update prototype button indicators
+      ['orders', 'request', 'submitted', 'history', 'loggedout', 'error'].forEach(b => {
+        const btn = document.getElementById('nav-btn-' + b);
+        if (btn) btn.classList.remove('ring-2', 'ring-blue-400', 'bg-zinc-700');
+      });
+      const activeBtnMap = {
+        'orders': 'nav-btn-orders',
+        'request': 'nav-btn-request',
+        'submitted': 'nav-btn-submitted',
+        'history': 'nav-btn-history',
+        'logged-out': 'nav-btn-loggedout',
+        'error-state': 'nav-btn-error'
+      };
+      if (activeBtnMap[viewName]) {
+        const activeBtn = document.getElementById(activeBtnMap[viewName]);
+        if (activeBtn) activeBtn.classList.add('ring-2', 'ring-blue-400', 'bg-zinc-700');
+      }
+
+      // Update tabs and breadcrumb
+      const tabOrders = document.getElementById('tab-orders');
+      const tabReturns = document.getElementById('tab-returns');
+      const breadcrumbCurrent = document.getElementById('breadcrumb-current');
+
+      if (viewName === 'orders') {
+        tabOrders.className = 'px-3 py-1.5 rounded font-medium text-xs sm:text-sm text-primary bg-primary/10 transition touch-target';
+        tabReturns.className = 'px-3 py-1.5 rounded font-medium text-xs sm:text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-high transition touch-target';
+        breadcrumbCurrent.textContent = 'Orders';
+      } else {
+        tabOrders.className = 'px-3 py-1.5 rounded font-medium text-xs sm:text-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-high transition touch-target';
+        tabReturns.className = 'px-3 py-1.5 rounded font-medium text-xs sm:text-sm text-primary bg-primary/10 transition touch-target';
+        
+        if (viewName === 'request') breadcrumbCurrent.textContent = 'Request Return';
+        else if (viewName === 'submitted') breadcrumbCurrent.textContent = 'Return Submitted';
+        else if (viewName === 'history') breadcrumbCurrent.textContent = 'Returns History';
+        else if (viewName === 'detail') breadcrumbCurrent.textContent = 'Return ' + fixture.rmaId;
+        else if (viewName === 'logged-out') breadcrumbCurrent.textContent = 'Sign In';
+        else breadcrumbCurrent.textContent = 'Error';
+      }
+
+      if (viewName === 'history') {
+        renderHistoryList();
+      }
+
+      announceA11y('Navigated to ' + breadcrumbCurrent.textContent);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // BUSINESS STATUS TOGGLING
+    function setStatusAndNavigate(statusName) {
+      state.businessStatus = statusName;
+      // Sync in history table for RMA-2026-1042
+      const targetRma = fixture.allHistoryRecords.find(r => r.isCurrentRma);
+      if (targetRma) {
+        targetRma.status = statusName;
+      }
+      updateStatusBadgeIndicators();
+      renderStatusSpecificContent();
+      syncPersistedDetailView();
+      navigate('detail');
+    }
+
+    function updateStatusBadgeIndicators() {
+      ['pending', 'approved', 'received', 'refunded', 'rejected', 'completed'].forEach(s => {
+        const btn = document.getElementById('status-btn-' + s);
+        if (btn) btn.classList.remove('ring-2', 'ring-white', 'font-bold');
+      });
+      const activeBtn = document.getElementById('status-btn-' + state.businessStatus.toLowerCase());
+      if (activeBtn) activeBtn.classList.add('ring-2', 'ring-white', 'font-bold');
+
+      // Completed Sub-options visibility in review harness
+      const harnessOptions = document.getElementById('harness-completed-options');
+      if (harnessOptions) {
+        if (state.businessStatus === 'Completed') {
+          harnessOptions.classList.remove('hidden');
+        } else {
+          harnessOptions.classList.add('hidden');
+        }
+      }
+
+      const badgeClasses = {
+        'Pending': 'status-badge badge-pending',
+        'Approved': 'status-badge badge-approved',
+        'Rejected': 'status-badge badge-rejected',
+        'Received': 'status-badge badge-received',
+        'Refunded': 'status-badge badge-refunded',
+        'Completed': 'status-badge badge-completed'
+      };
+
+      const detailBadge = document.getElementById('detail-status-badge');
+      if (detailBadge) {
+        detailBadge.className = badgeClasses[state.businessStatus] || 'status-badge badge-pending';
+        detailBadge.textContent = state.businessStatus;
+      }
+
+      const orderLineBadge = document.getElementById('order-line-rma-badge');
+      if (orderLineBadge) {
+        orderLineBadge.className = badgeClasses[state.businessStatus] || 'status-badge badge-pending';
+        orderLineBadge.textContent = fixture.rmaId + ' ' + state.businessStatus;
+      }
+    }
+
+    // BUSINESS STATUS SPECIFIC CONTENT RENDERING
+    function renderStatusSpecificContent() {
+      const container = document.getElementById('status-specific-container');
+      const timeline = document.getElementById('detail-public-timeline');
+      if (!container) return;
+
+      let html = '';
+      let timelineItems = [
+        {
+          time: 'March 28, 2026 at 14:22',
+          title: 'Return Request Submitted',
+          desc: `Request ${fixture.rmaId} submitted online (${calculateSelectedRefundString()}). Reason: ${state.returnReason}.`,
+          active: true
+        }
+      ];
+
+      if (state.businessStatus === 'Pending') {
+        html = `
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-5 text-sm text-amber-950 space-y-3">
+            <div class="flex items-center gap-2 font-bold text-base text-amber-900">
+              <span class="material-symbols-outlined text-amber-700">hourglass_top</span>
+              <span>Status: Pending Review</span>
+            </div>
+            <p>
+              Your return request has been recorded and is currently in the operational review queue. Our staff is evaluating order eligibility and return policy rules.
+            </p>
+            <div class="bg-white/80 rounded p-3 border border-amber-200 text-xs space-y-1">
+              <p class="font-semibold text-amber-900">Next Steps & Address Notice:</p>
+              <p>&bull; <strong>No shipping address or instructions are provided yet.</strong> Do not ship items before authorization.</p>
+              <p>&bull; When approved, return packaging instructions and authorized warehouse shipping destination will appear here immediately.</p>
+            </div>
+          </div>
+        `;
+        timelineItems.push({
+          time: 'Current Phase',
+          title: 'Awaiting Merchant Review',
+          desc: 'Request queued in review queue.',
+          active: false
+        });
+      }
+      else if (state.businessStatus === 'Approved') {
+        html = `
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-5 text-sm text-blue-950 space-y-4">
+            <div class="flex items-center gap-2 font-bold text-base text-blue-900">
+              <span class="material-symbols-outlined text-blue-700">check_circle</span>
+              <span>Status: Return Approved — Instructions Ready</span>
+            </div>
+            <p>
+              Your return request has been approved. Please pack your items securely using the instructions below.
+            </p>
+
+            <div class="bg-white rounded-lg border border-blue-200 p-4 space-y-2">
+              <h3 class="font-bold text-xs uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">location_on</span>
+                <span>Authorized Return Address</span>
+              </h3>
+              <div class="text-sm font-mono bg-surface-low p-3 rounded border border-outline-variant text-on-surface">
+                <strong>${fixture.merchantAddress.company}</strong><br>
+                ${fixture.merchantAddress.street}<br>
+                ${fixture.merchantAddress.city}, ${fixture.merchantAddress.state} ${fixture.merchantAddress.postal}
+              </div>
+            </div>
+
+            <div class="bg-blue-100/60 rounded p-3 text-xs space-y-1 text-blue-900">
+              <p class="font-bold">Packaging Checklist:</p>
+              <p>1. Clearly write return reference <strong>${fixture.rmaId}</strong> on the outside of your package.</p>
+              <p>2. Keep unworn linen shirts with tags attached in original packaging.</p>
+              <p>3. Return authorization confirms acceptance of inspection.</p>
+            </div>
+          </div>
+        `;
+        timelineItems.push({
+          time: 'March 29, 2026 at 09:30',
+          title: 'Return Request Approved',
+          desc: 'Merchant authorized return. Shipping destination and packaging instructions issued.',
+          active: true
+        });
+      }
+      else if (state.businessStatus === 'Received') {
+        // RECEIVED: Simply state merchant received items and is reviewing. No 2-5 day inspection sentence.
+        html = `
+          <div class="bg-purple-50 border border-purple-200 rounded-lg p-5 text-sm text-purple-950 space-y-3">
+            <div class="flex items-center gap-2 font-bold text-base text-purple-900">
+              <span class="material-symbols-outlined text-purple-700">inventory_2</span>
+              <span>Status: Returned Goods Received</span>
+            </div>
+            <p>
+              The merchant has received your returned items and is currently reviewing the contents.
+            </p>
+            <div class="bg-white rounded p-4 border border-purple-200 text-xs space-y-1">
+              <p class="font-semibold text-purple-900 flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-sm">fact_check</span>
+                <span>Inspection Underway</span>
+              </p>
+              <p class="text-on-surface">
+                Merchant staff is reviewing garment condition, unworn state, and SKU accuracy.
+              </p>
+            </div>
+          </div>
+        `;
+        timelineItems.push({
+          time: 'March 29, 2026 at 09:30',
+          title: 'Return Approved',
+          desc: 'Merchant instructions issued to customer.',
+          active: true
+        });
+        timelineItems.push({
+          time: 'April 02, 2026 at 11:15',
+          title: 'Goods Marked Received',
+          desc: 'Merchant received returned package. Review in progress.',
+          active: true
+        });
+      }
+      else if (state.businessStatus === 'Refunded') {
+        html = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-5 text-sm text-emerald-950 space-y-4">
+            <div class="flex items-center gap-2 font-bold text-base text-emerald-900">
+              <span class="material-symbols-outlined text-emerald-700">payments</span>
+              <span>Status: Refund Processed</span>
+            </div>
+            <p>
+              Your returned items were received and your refund has been processed.
+            </p>
+
+            <div class="bg-white rounded-lg border border-emerald-200 p-4 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-baseline border-b border-emerald-100 pb-2">
+                <span class="text-on-surface-variant">Refund Amount:</span>
+                <span class="text-xl font-bold text-success">${calculateSelectedRefundString()}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">Payment Method:</span>
+                <span class="font-medium text-on-surface">Original Payment Method (Visa ending 4242)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-on-surface-variant">WooCommerce Refund Reference:</span>
+                <span class="font-mono text-zinc-700 font-semibold">#10510</span>
+              </div>
+            </div>
+          </div>
+        `;
+        timelineItems.push({
+          time: 'March 29, 2026',
+          title: 'Return Approved',
+          desc: 'Merchant instructions issued.',
+          active: true
+        });
+        timelineItems.push({
+          time: 'April 02, 2026',
+          title: 'Goods Received',
+          desc: 'Merchant received items.',
+          active: true
+        });
+        timelineItems.push({
+          time: 'April 03, 2026 at 15:40',
+          title: 'Refund Processed',
+          desc: `${calculateSelectedRefundString()} credited via linked WooCommerce refund #10510.`,
+          active: true
+        });
+      }
+      else if (state.businessStatus === 'Rejected') {
+        html = `
+          <div class="bg-rose-50 border border-rose-200 rounded-lg p-5 text-sm text-rose-950 space-y-3">
+            <div class="flex items-center gap-2 font-bold text-base text-rose-900">
+              <span class="material-symbols-outlined text-rose-700">cancel</span>
+              <span>Status: Return Request Rejected</span>
+            </div>
+            <p>
+              Following review of your request submission, this return cannot be accepted under store terms.
+            </p>
+
+            <div class="bg-white rounded p-4 border border-rose-200 text-xs sm:text-sm space-y-2">
+              <span class="font-bold text-rose-900 block">Reason:</span>
+              <p class="text-on-surface bg-surface-low p-2.5 rounded border border-outline-variant">
+                "Items indicated in request do not match original purchased garment condition guidelines or request timeframe policy."
+              </p>
+              <p class="text-zinc-500 text-xs mt-1">
+                This return request is closed. No items may be returned for this request.
+              </p>
+            </div>
+          </div>
+        `;
+        timelineItems.push({
+          time: 'March 29, 2026 at 10:04',
+          title: 'Request Rejected',
+          desc: 'Return request rejected. Policy guidelines non-match.',
+          active: true
+        });
+      }
+      else if (state.businessStatus === 'Completed') {
+        // COMPLETED STATE
+        if (state.completedResolution === 'Refunded') {
+          // Linked existing WooCommerce refund (#10510) without initiating new money or restocking wording
+          html = `
+            <div class="bg-zinc-100 border border-zinc-300 rounded-lg p-5 text-sm text-zinc-900 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-base text-zinc-900">
+                  <span class="material-symbols-outlined text-zinc-700">task_alt</span>
+                  <span>Status: Return Completed</span>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">Resolution: Settled</span>
+              </div>
+
+              <div class="bg-white rounded p-4 border border-zinc-300 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 text-emerald-800 font-bold">
+                  <span class="material-symbols-outlined text-emerald-600">verified</span>
+                  <span>Resolution: Refund Settled</span>
+                </div>
+                <p class="text-on-surface">
+                  This return case is completed. Linked to existing WooCommerce refund <strong>#10510</strong> for <strong>${calculateSelectedRefundString()}</strong>.
+                </p>
+              </div>
+            </div>
+          `;
+          timelineItems.push({
+            time: 'April 04, 2026 at 16:00',
+            title: 'Case Completed',
+            desc: `Case marked completed. Linked to existing WooCommerce refund #10510.`,
+            active: true
+          });
+        } else {
+          // Completed NO-REFUND displays EXACT text: "Returned items were received; no refund is due under the store's stated policy."
+          html = `
+            <div class="bg-zinc-100 border border-zinc-300 rounded-lg p-5 text-sm text-zinc-900 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-bold text-base text-zinc-900">
+                  <span class="material-symbols-outlined text-zinc-700">task_alt</span>
+                  <span>Status: Return Completed</span>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded bg-zinc-200 text-zinc-800 border border-zinc-300">Resolution: Closed Without Refund</span>
+              </div>
+
+              <div class="bg-white rounded p-4 border border-zinc-300 space-y-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 text-zinc-800 font-bold">
+                  <span class="material-symbols-outlined text-zinc-600">inventory</span>
+                  <span>Resolution: Closed Without Refund</span>
+                </div>
+                <p class="text-on-surface font-medium">
+                  Returned items were received; no refund is due under the store's stated policy.
+                </p>
+              </div>
+            </div>
+          `;
+          timelineItems.push({
+            time: 'April 04, 2026 at 16:00',
+            title: 'Case Completed',
+            desc: "Returned items were received; no refund is due under the store's stated policy.",
+            active: true
+          });
+        }
+      }
+
+      container.innerHTML = html;
+
+      timeline.innerHTML = timelineItems.map(item => `
+        <li class="relative pl-6">
+          <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 ${item.active ? 'bg-primary border-white' : 'bg-zinc-300 border-white'}"></span>
+          <time class="block text-xs font-normal text-on-surface-variant leading-none mb-1">${item.time}</time>
+          <h3 class="font-bold text-sm text-on-surface">${item.title}</h3>
+          <p class="text-xs text-on-surface-variant mt-0.5">${item.desc}</p>
+        </li>
+      `).join('');
+    }
+
+    function setCompletedResolution(res) {
+      state.completedResolution = res;
+      const btnPaid = document.getElementById('harness-res-paid');
+      const btnUnpaid = document.getElementById('harness-res-unpaid');
+      if (btnPaid && btnUnpaid) {
+        if (res === 'Refunded') {
+          btnPaid.className = 'px-1.5 py-0.5 rounded bg-blue-600 text-white font-medium';
+          btnUnpaid.className = 'px-1.5 py-0.5 rounded text-zinc-300 hover:text-white';
+        } else {
+          btnUnpaid.className = 'px-1.5 py-0.5 rounded bg-blue-600 text-white font-medium';
+          btnPaid.className = 'px-1.5 py-0.5 rounded text-zinc-300 hover:text-white';
+        }
+      }
+      if (state.businessStatus === 'Completed') {
+        renderStatusSpecificContent();
+      }
+    }
+
+    function calculateSelectedRefundString() {
+      let subtotal = 0;
+      let tax = 0;
+      if (state.selectedItems.includes('LIN-BLU-M')) {
+        subtotal += 60.00;
+        tax += 6.00;
+      }
+      if (state.selectedItems.includes('JEA-IND-32')) {
+        subtotal += 70.00;
+        tax += 7.00;
+      }
+      return '$' + (subtotal + tax).toFixed(2);
+    }
+
+    // SYNC PERSISTED VALUES TO DETAIL AND CONFIRMATION SCREENS
+    function syncPersistedDetailView() {
+      // Sync Notes
+      const noteEl = document.getElementById('detail-customer-note');
+      if (noteEl) {
+        noteEl.textContent = state.customerNote || '(No notes provided)';
+      }
+
+      // Sync Claim Items List in detail
+      const claimItemsContainer = document.getElementById('detail-claim-items-container');
+      const unreturnedNote = document.getElementById('detail-unreturned-items-note');
+      if (claimItemsContainer) {
+        let itemsHtml = '';
+        if (state.selectedItems.includes('LIN-BLU-M')) {
+          itemsHtml += `
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface">
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded bg-surface-high border border-outline-variant flex items-center justify-center font-bold text-xs text-on-surface-variant shrink-0">
+                  2x
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-on-surface">Relaxed Tailored Linen Shirt</h3>
+                  <p class="text-xs text-on-surface-variant">Coastal Blue / M &bull; SKU: <span class="font-mono">LIN-BLU-M</span></p>
+                  <p class="text-xs text-on-surface-variant mt-0.5">Reason: <strong>${escapeHtml(state.returnReason)}</strong></p>
+                </div>
+              </div>
+              <div class="text-right sm:shrink-0 text-sm">
+                <div class="font-bold text-on-surface">2 &times; $30.00 = $60.00</div>
+                <div class="text-xs text-on-surface-variant">+ $6.00 recorded sales tax</div>
+                <div class="text-xs text-primary font-semibold mt-0.5">Claim value: $66.00</div>
+              </div>
+            </div>
+          `;
+        }
+        if (state.selectedItems.includes('JEA-IND-32')) {
+          itemsHtml += `
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface">
+              <div class="flex items-start gap-3">
+                <div class="w-12 h-12 rounded bg-surface-high border border-outline-variant flex items-center justify-center font-bold text-xs text-on-surface-variant shrink-0">
+                  1x
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-on-surface">Straight-Leg Selvedge Jeans</h3>
+                  <p class="text-xs text-on-surface-variant">Dark Indigo / 32x32 &bull; SKU: <span class="font-mono">JEA-IND-32</span></p>
+                  <p class="text-xs text-on-surface-variant mt-0.5">Reason: <strong>${escapeHtml(state.returnReason)}</strong></p>
+                </div>
+              </div>
+              <div class="text-right sm:shrink-0 text-sm">
+                <div class="font-bold text-on-surface">1 &times; $70.00 = $70.00</div>
+                <div class="text-xs text-on-surface-variant">+ $7.00 recorded sales tax</div>
+                <div class="text-xs text-primary font-semibold mt-0.5">Claim value: $77.00</div>
+              </div>
+            </div>
+          `;
+        }
+        if (!itemsHtml) {
+          itemsHtml = '<div class="p-4 text-xs text-zinc-500">No items selected in this return.</div>';
+        }
+        claimItemsContainer.innerHTML = itemsHtml;
+      }
+
+      if (unreturnedNote) {
+        if (!state.selectedItems.includes('JEA-IND-32')) {
+          unreturnedNote.textContent = 'Straight-Leg Selvedge Jeans ($70.00 + $7.00 tax) and original shipping ($5.00) were retained and not included in this return.';
+          unreturnedNote.classList.remove('hidden');
+        } else {
+          unreturnedNote.textContent = 'Original outbound shipping ($5.00) was non-refundable.';
+        }
+      }
+
+      // Sync Photos count and thumbnails in detail
+      const photosCountEl = document.getElementById('detail-photos-count');
+      const photosGrid = document.getElementById('detail-photos-grid');
+      if (photosCountEl) photosCountEl.textContent = state.photos.length;
+
+      if (photosGrid) {
+        if (state.photos.length === 0) {
+          photosGrid.innerHTML = '<p class="col-span-full text-xs text-zinc-500 italic">No photos attached with this request.</p>';
+        } else {
+          photosGrid.innerHTML = state.photos.map((photo, idx) => `
+            <button type="button" onclick="openPhotoViewer(${idx})" class="group text-left rounded-lg border border-outline-variant overflow-hidden hover:border-primary focus:ring-2 focus:ring-primary transition p-1 bg-surface-low touch-target" aria-label="View photo ${idx + 1}: ${escapeHtml(photo.filename)}">
+              <div class="aspect-square bg-zinc-200 rounded relative overflow-hidden flex items-center justify-center">
+                <img src="${photo.src}" alt="${escapeHtml(photo.alt)}" class="w-full h-full object-cover group-hover:scale-105 transition">
+                <span class="absolute bottom-1 right-1 bg-zinc-900/80 text-white text-[10px] px-1 rounded font-mono">${idx + 1} / ${state.photos.length}</span>
+              </div>
+              <p class="text-xs text-on-surface font-medium mt-1 truncate" title="${escapeHtml(photo.filename)}">${escapeHtml(photo.filename)}</p>
+              <p class="text-[10px] text-on-surface-variant truncate">${escapeHtml(photo.meta)}</p>
+            </button>
+          `).join('');
+        }
+      }
+
+      // Sync Confirmation screen
+      const confirmItems = document.getElementById('confirm-selected-items');
+      const confirmReason = document.getElementById('confirm-reason');
+      const confirmRefund = document.getElementById('confirm-refund-est');
+      if (confirmItems) {
+        const itemNames = [];
+        if (state.selectedItems.includes('LIN-BLU-M')) itemNames.push('2x Relaxed Tailored Linen Shirt');
+        if (state.selectedItems.includes('JEA-IND-32')) itemNames.push('1x Straight-Leg Selvedge Jeans');
+        confirmItems.textContent = itemNames.length > 0 ? itemNames.join(', ') : 'None';
+      }
+      if (confirmReason) confirmReason.textContent = state.returnReason;
+      if (confirmRefund) confirmRefund.textContent = calculateSelectedRefundString();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // REFUND ESTIMATE ON REQUEST FORM
+    function updateRefundEstimate() {
+      const shirtCheck = document.getElementById('item-checkbox-shirts');
+      const jeansCheck = document.getElementById('item-checkbox-jeans');
+      const errorMsg = document.getElementById('item-selection-error');
+      
+      let subtotal = 0;
+      let tax = 0;
+      let countText = [];
+      const currentSelected = [];
+
+      if (shirtCheck && shirtCheck.checked) {
+        subtotal += 60.00;
+        tax += 6.00;
+        countText.push('2x Relaxed Tailored Linen Shirt');
+        currentSelected.push('LIN-BLU-M');
+      }
+      if (jeansCheck && jeansCheck.checked) {
+        subtotal += 70.00;
+        tax += 7.00;
+        countText.push('1x Straight-Leg Selvedge Jeans');
+        currentSelected.push('JEA-IND-32');
+      }
+
+      state.selectedItems = currentSelected;
+
+      if (subtotal === 0) {
+        if (errorMsg) errorMsg.classList.remove('hidden');
+      } else {
+        if (errorMsg) errorMsg.classList.add('hidden');
+      }
+
+      const total = subtotal + tax;
+
+      document.getElementById('summary-items-count').textContent = countText.length > 0 ? countText.join(', ') : 'None selected';
+      document.getElementById('summary-subtotal').textContent = '$' + subtotal.toFixed(2);
+      document.getElementById('summary-tax').textContent = '$' + tax.toFixed(2);
+      document.getElementById('summary-total-estimate').textContent = '$' + total.toFixed(2);
+    }
+
+    // STRICT PHOTO UPLOAD HANDLING & CLIENT VALIDATION
+    function handleFileSelection(e) {
+      const files = e.target.files;
+      const errorNotice = document.getElementById('file-error-notice');
+      errorNotice.classList.add('hidden');
+      errorNotice.innerHTML = '';
+
+      if (!files || files.length === 0) return;
+
+      const allowedMimes = ['image/jpeg', 'image/png', 'image/webp'];
+      const maxSizeBytes = 2 * 1024 * 1024; // 2 MiB
+      const maxMegaPixels = 20;
+      const maxFilesTotal = 3;
+
+      let fileErrors = [];
+      const incoming = Array.from(files);
+
+      if (state.photos.length + incoming.length > maxFilesTotal) {
+        fileErrors.push(`Maximum of ${maxFilesTotal} photos allowed. You already have ${state.photos.length} uploaded.`);
+      }
+
+      let remainingSlots = maxFilesTotal - state.photos.length;
+      if (remainingSlots <= 0) {
+        showFileErrors(fileErrors);
+        e.target.value = '';
+        return;
+      }
+
+      const processQueue = incoming.slice(0, remainingSlots);
+
+      processQueue.forEach(file => {
+        // Safe filename representation
+        const safeName = file.name;
+
+        // 1. Strict MIME check
+        if (!allowedMimes.includes(file.type)) {
+          fileErrors.push(`"${safeName}": Invalid file format. Only JPEG, PNG, and WebP are supported.`);
+          return;
+        }
+
+        // 2. File size check <= 2 MiB
+        if (file.size > maxSizeBytes) {
+          fileErrors.push(`"${safeName}": Exceeds the 2 MiB host limit (${(file.size / (1024 * 1024)).toFixed(2)} MiB).`);
+          return;
+        }
+
+        // 3. Client dimension check <= 20 MP using Image
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function() {
+          const pixels = img.naturalWidth * img.naturalHeight;
+          const megaPixels = pixels / 1000000;
+          if (megaPixels > maxMegaPixels) {
+            URL.revokeObjectURL(objectUrl);
+            fileErrors.push(`"${safeName}": Image resolution (${megaPixels.toFixed(1)} MP) exceeds the 20 MP limit.`);
+            showFileErrors(fileErrors);
+          } else {
+            // Validated successfully
+            state.photos.push({
+              filename: safeName,
+              alt: `Customer uploaded photo of ${safeName}`,
+              meta: `${(file.size / (1024 * 1024)).toFixed(1)} MiB \u2022 ${megaPixels.toFixed(1)} MP`,
+              src: objectUrl,
+              isObjectUrl: true
+            });
+            renderPhotoUploadPreviews();
+            syncPersistedDetailView();
+          }
+        };
+        img.onerror = function() {
+          URL.revokeObjectURL(objectUrl);
+          fileErrors.push(`"${safeName}": Failed to decode image.`);
+          showFileErrors(fileErrors);
+        };
+        img.src = objectUrl;
+      });
+
+      if (fileErrors.length > 0) {
+        showFileErrors(fileErrors);
+      }
+      e.target.value = '';
+    }
+
+    function showFileErrors(errors) {
+      const errorNotice = document.getElementById('file-error-notice');
+      if (!errorNotice || errors.length === 0) return;
+      errorNotice.classList.remove('hidden');
+      errorNotice.innerHTML = `
+        <div class="font-bold flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-sm">error</span>
+          <span>Upload Validation Failed</span>
+        </div>
+        <ul class="list-disc list-inside space-y-0.5 mt-1">
+          ${errors.map(err => `<li>${escapeHtml(err)}</li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function removePhoto(idx) {
+      const target = state.photos[idx];
+      if (target && target.isObjectUrl && target.src) {
+        URL.revokeObjectURL(target.src);
+      }
+      state.photos.splice(idx, 1);
+      renderPhotoUploadPreviews();
+      syncPersistedDetailView();
+    }
+
+    function renderPhotoUploadPreviews() {
+      const container = document.getElementById('photo-previews-list');
+      const labelText = document.getElementById('photo-upload-label-text');
+      if (labelText) {
+        labelText.textContent = `Select Photos (${state.photos.length} / 3 chosen)`;
+      }
+      if (!container) return;
+
+      if (state.photos.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-xs text-on-surface-variant italic">No photos chosen.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      state.photos.forEach((p, idx) => {
+        const card = document.createElement('div');
+        card.className = 'relative bg-surface p-2 rounded border border-outline-variant flex items-center justify-between text-xs gap-2';
+
+        const thumb = document.createElement('img');
+        thumb.src = p.src;
+        thumb.alt = p.alt;
+        thumb.className = 'w-10 h-10 object-cover rounded bg-zinc-100 shrink-0 border border-zinc-200';
+        card.appendChild(thumb);
+
+        const info = document.createElement('div');
+        info.className = 'truncate mr-auto';
+        
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'font-medium text-on-surface block truncate';
+        titleSpan.textContent = p.filename; // safe textContent, NEVER innerHTML
+        info.appendChild(titleSpan);
+
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'text-[10px] text-on-surface-variant';
+        metaSpan.textContent = p.meta;
+        info.appendChild(metaSpan);
+
+        card.appendChild(info);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'p-1 text-error hover:bg-error-bg rounded touch-target';
+        removeBtn.setAttribute('aria-label', `Remove photo ${p.filename}`);
+        removeBtn.onclick = () => removePhoto(idx);
+        removeBtn.innerHTML = '<span class="material-symbols-outlined text-base">delete</span>';
+        card.appendChild(removeBtn);
+
+        container.appendChild(card);
+      });
+    }
+
+    function toggleUploadAvailability(disabled) {
+      state.uploadDisabled = disabled;
+      const banner = document.getElementById('storage-status-banner');
+      const controls = document.getElementById('photo-upload-controls');
+      if (banner && controls) {
+        if (disabled) {
+          banner.classList.remove('hidden');
+          controls.classList.add('hidden');
+        } else {
+          banner.classList.add('hidden');
+          controls.classList.remove('hidden');
+        }
+      }
+    }
+
+    // FORM SUBMISSION & VALIDATION
+    function handleReturnSubmit(e) {
+      e.preventDefault();
+      
+      const errorSummary = document.getElementById('form-error-summary');
+      const errorList = document.getElementById('error-summary-list');
+      const submitBtn = document.getElementById('btn-submit-request');
+      const submitText = document.getElementById('btn-submit-text');
+      const submitSpinner = document.getElementById('btn-submit-spinner');
+      const reasonSelect = document.getElementById('return-reason-select');
+      const notesInput = document.getElementById('return-notes-input');
+      
+      errorList.innerHTML = '';
+      let errors = [];
+
+      if (state.selectedItems.length === 0) {
+        errors.push({ id: 'item-checkbox-shirts', msg: 'Select at least one item line to return.' });
+      }
+
+      if (!reasonSelect.value) {
+        errors.push({ id: 'return-reason-select', msg: 'Choose a primary return reason.' });
+      }
+
+      if (errors.length > 0) {
+        errorSummary.classList.remove('hidden');
+        errors.forEach(err => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + err.id;
+          a.textContent = err.msg;
+          a.className = 'underline hover:text-red-900';
+          a.onclick = (evt) => {
+            evt.preventDefault();
+            document.getElementById(err.id).focus();
+          };
+          li.appendChild(a);
+          errorList.appendChild(li);
+        });
+        errorSummary.focus();
+        announceA11y('Form submission failed with ' + errors.length + ' error(s).');
+        return;
+      }
+
+      // Persist values
+      state.returnReason = reasonSelect.value;
+      state.customerNote = notesInput.value || 'Both medium linen shirts fit significantly looser through the shoulders than expected. Fabric is unworn with original tags attached.';
+
+      errorSummary.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitText.textContent = 'Submitting Request...';
+      submitSpinner.classList.remove('hidden');
+
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitText.textContent = 'Submit Return Request';
+        submitSpinner.classList.add('hidden');
+        
+        state.businessStatus = 'Pending';
+        updateStatusBadgeIndicators();
+        renderStatusSpecificContent();
+        syncPersistedDetailView();
+        navigate('submitted');
+      }, 500);
+    }
+
+    function updateCharCounter(el) {
+      const counter = document.getElementById('notes-char-counter');
+      if (counter) {
+        counter.textContent = el.value.length + ' / 5000';
+      }
+    }
+
+    // ACCESSIBLE PHOTO VIEWER MODAL
+    function openPhotoViewer(idx) {
+      if (state.photos.length === 0) return;
+      state.lastFocusedElement = document.activeElement;
+      state.activePhotoIndex = Math.min(Math.max(idx, 0), state.photos.length - 1);
+      
+      const modal = document.getElementById('photo-viewer-modal');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      updateViewerDisplay();
+
+      // Initial focus on Close button
+      const closeBtn = document.getElementById('photo-viewer-close-btn');
+      if (closeBtn) closeBtn.focus();
+
+      announceA11y(`Opened photo viewer. Viewing photo ${state.activePhotoIndex + 1} of ${state.photos.length}`);
+    }
+
+    function closePhotoViewer() {
+      const modal = document.getElementById('photo-viewer-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (state.lastFocusedElement) {
+        state.lastFocusedElement.focus();
+      }
+      announceA11y('Closed photo viewer');
+    }
+
+    function updateViewerDisplay() {
+      const photo = state.photos[state.activePhotoIndex];
+      if (!photo) return;
+
+      const mainImg = document.getElementById('photo-viewer-main-img');
+      const counterEl = document.getElementById('photo-viewer-counter');
+      const filenameEl = document.getElementById('photo-viewer-filename');
+      const metaEl = document.getElementById('photo-viewer-meta');
+      const spinner = document.getElementById('photo-viewer-loading');
+      const errorBox = document.getElementById('photo-viewer-error');
+
+      if (spinner) spinner.classList.remove('hidden');
+      if (errorBox) errorBox.classList.add('hidden');
+
+      counterEl.textContent = `Photo ${state.activePhotoIndex + 1} of ${state.photos.length}`;
+      filenameEl.textContent = photo.filename; // safe textContent
+      metaEl.textContent = photo.meta;
+
+      mainImg.src = photo.src;
+      mainImg.alt = photo.alt;
+    }
+
+    function handleImageLoaded() {
+      const spinner = document.getElementById('photo-viewer-loading');
+      if (spinner) spinner.classList.add('hidden');
+    }
+
+    function handleImageError() {
+      const spinner = document.getElementById('photo-viewer-loading');
+      const errorBox = document.getElementById('photo-viewer-error');
+      if (spinner) spinner.classList.add('hidden');
+      if (errorBox) errorBox.classList.remove('hidden');
+    }
+
+    function prevPhoto() {
+      if (state.photos.length <= 1) return;
+      state.activePhotoIndex = (state.activePhotoIndex - 1 + state.photos.length) % state.photos.length;
+      updateViewerDisplay();
+    }
+
+    function nextPhoto() {
+      if (state.photos.length <= 1) return;
+      state.activePhotoIndex = (state.activePhotoIndex + 1) % state.photos.length;
+      updateViewerDisplay();
+    }
+
+    // KEYBOARD TRAP & NAVIGATION
+    function handleViewerKeydown(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePhotoViewer();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevPhoto();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextPhoto();
+        return;
+      }
+
+      // Trap Tab & Shift+Tab within modal
+      if (e.key === 'Tab') {
+        const modal = document.getElementById('photo-viewer-modal');
+        const focusable = modal.querySelectorAll('button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    }
+
+    // RETURNS HISTORY LIST, FILTER, SEARCH & PAGINATION
+    function applyHistoryFilter() {
+      const searchInput = document.getElementById('history-search-input');
+      const statusFilter = document.getElementById('history-status-filter');
+      
+      state.historySearchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      state.historyStatusFilter = statusFilter ? statusFilter.value : 'all';
+      state.historyCurrentPage = 1;
+      
+      renderHistoryList();
+    }
+
+    function resetHistoryFilters() {
+      const searchInput = document.getElementById('history-search-input');
+      const statusFilter = document.getElementById('history-status-filter');
+      if (searchInput) searchInput.value = '';
+      if (statusFilter) statusFilter.value = 'all';
+      
+      state.historySearchQuery = '';
+      state.historyStatusFilter = 'all';
+      state.historyCurrentPage = 1;
+      
+      renderHistoryList();
+    }
+
+    function renderHistoryList() {
+      const cardsList = document.getElementById('history-cards-list');
+      const emptyState = document.getElementById('history-empty-state');
+      const paginationNav = document.getElementById('history-pagination');
+      const paginationInfo = document.getElementById('history-pagination-info');
+      const pageNumEl = document.getElementById('history-page-number');
+      const prevBtn = document.getElementById('btn-hist-prev');
+      const nextBtn = document.getElementById('btn-hist-next');
+      const emptyDesc = document.getElementById('history-empty-desc');
+
+      if (!cardsList) return;
+
+      // Filter
+      let filtered = fixture.allHistoryRecords.filter(rec => {
+        // Status filter
+        if (state.historyStatusFilter !== 'all' && rec.status !== state.historyStatusFilter) {
+          return false;
+        }
+        // Search query
+        if (state.historySearchQuery) {
+          const matchTarget = `${rec.rma} ${rec.order} ${rec.items} ${rec.status} ${rec.reason}`.toLowerCase();
+          if (!matchTarget.includes(state.historySearchQuery)) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.historyPageSize));
+
+      if (state.historyCurrentPage > totalPages) {
+        state.historyCurrentPage = totalPages;
+      }
+
+      if (totalItems === 0) {
+        cardsList.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        paginationNav.classList.add('hidden');
+        if (state.historySearchQuery || state.historyStatusFilter !== 'all') {
+          emptyDesc.textContent = `No returns found matching query "${state.historySearchQuery}" or filter "${state.historyStatusFilter}".`;
+        } else {
+          emptyDesc.textContent = 'You have not submitted any return requests yet.';
+        }
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      paginationNav.classList.remove('hidden');
+
+      // Slice for current page
+      const startIndex = (state.historyCurrentPage - 1) * state.historyPageSize;
+      const endIndex = Math.min(startIndex + state.historyPageSize, totalItems);
+      const pageRecords = filtered.slice(startIndex, endIndex);
+
+      const badgeClasses = {
+        'Pending': 'status-badge badge-pending',
+        'Approved': 'status-badge badge-approved',
+        'Rejected': 'status-badge badge-rejected',
+        'Received': 'status-badge badge-received',
+        'Refunded': 'status-badge badge-refunded',
+        'Completed': 'status-badge badge-completed'
+      };
+
+      cardsList.innerHTML = pageRecords.map(rec => `
+        <article class="bg-surface rounded-lg border border-outline-variant shadow-sm p-4 sm:p-5 hover:border-primary/50 transition space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-sm text-on-surface">${rec.rma}</span>
+              <span class="${badgeClasses[rec.status] || 'status-badge badge-pending'}">${rec.status}</span>
+            </div>
+            <div class="text-xs text-on-surface-variant">
+              Submitted: <strong>${rec.date}</strong>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm pt-1">
+            <div>
+              <span class="text-on-surface-variant block">Order:</span>
+              <button type="button" onclick="navigate('orders')" class="text-primary hover:underline font-medium">${rec.order}</button>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block">Items:</span>
+              <span class="text-on-surface font-medium">${rec.items}</span>
+            </div>
+            <div>
+              <span class="text-on-surface-variant block">${rec.settlement ? 'Settlement:' : 'Estimate:'}</span>
+              <span class="text-on-surface font-bold">${rec.settlement || rec.estimate}</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
+            <span class="text-xs text-on-surface-variant">Reason: ${rec.reason}</span>
+            <button type="button" onclick="${rec.isCurrentRma ? "navigate('detail')" : `setStatusAndNavigate('${rec.status}')`}" class="px-3 py-1.5 rounded text-xs font-semibold text-primary bg-primary/10 hover:bg-primary/20 transition touch-target">
+              View Return Details &rarr;
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Update Pagination state
+      paginationInfo.textContent = `Showing ${startIndex + 1} to ${endIndex} of ${totalItems} returns`;
+      pageNumEl.textContent = state.historyCurrentPage;
+      prevBtn.disabled = state.historyCurrentPage <= 1;
+      nextBtn.disabled = state.historyCurrentPage >= totalPages;
+
+      if (prevBtn.disabled) {
+        prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      if (nextBtn.disabled) {
+        nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    function prevHistoryPage() {
+      if (state.historyCurrentPage > 1) {
+        state.historyCurrentPage--;
+        renderHistoryList();
+      }
+    }
+
+    function nextHistoryPage() {
+      const filteredCount = fixture.allHistoryRecords.filter(rec => {
+        if (state.historyStatusFilter !== 'all' && rec.status !== state.historyStatusFilter) return false;
+        if (state.historySearchQuery) {
+          const matchTarget = `${rec.rma} ${rec.order} ${rec.items} ${rec.status} ${rec.reason}`.toLowerCase();
+          if (!matchTarget.includes(state.historySearchQuery)) return false;
+        }
+        return true;
+      }).length;
+      const totalPages = Math.ceil(filteredCount / state.historyPageSize);
+      if (state.historyCurrentPage < totalPages) {
+        state.historyCurrentPage++;
+        renderHistoryList();
+      }
+    }
+
+    // ACCESSIBILITY ANNOUNCER
+    function announceA11y(msg) {
+      const el = document.getElementById('a11y-status-announcer');
+      if (el) el.textContent = msg;
+    }
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStatusBadgeIndicators();
+      renderStatusSpecificContent();
+      updateRefundEstimate();
+      renderPhotoUploadPreviews();
+      syncPersistedDetailView();
+      renderHistoryList();
+      navigate('orders');
+    });
+  </script>
+</body></html>

@@ -1,0 +1,64 @@
+{
+  "customer-portal": [
+    {
+      "name": "Request has six reasons and 5000-character note limit",
+      "setup": "navigate('request')",
+      "check": "document.querySelector('#return-reason-select').querySelectorAll('option:not([value=\"\"])').length===6 && [...document.querySelectorAll('textarea')].some(e=>e.maxLength===5000)"
+    },
+    {
+      "name": "Only shirts selected; estimate66",
+      "setup": "navigate('request')",
+      "check": "document.querySelector('#item-checkbox-shirts').checked && !document.querySelector('#item-checkbox-jeans').checked && document.querySelector('#summary-total-estimate').innerText.includes('66.00')"
+    },
+    {
+      "name": "Selecting both lines uses stored product/tax143",
+      "setup": "document.querySelector('#item-checkbox-jeans').click()",
+      "check": "document.querySelector('#summary-total-estimate').innerText.includes('143.00')"
+    },
+    {
+      "name": "No selection blocks submit with linked error",
+      "setup": "document.querySelector('#item-checkbox-shirts').click();document.querySelector('#item-checkbox-jeans').click();document.querySelector('#btn-submit-request').click()",
+      "check": "!document.querySelector('#form-error-summary').classList.contains('hidden') && !!document.querySelector('#error-summary-list a[href=\"#item-checkbox-shirts\"]')"
+    },
+    {
+      "name": "Pending hides merchant address",
+      "setup": "setStatusAndNavigate('Pending')",
+      "check": "!document.querySelector('#view-detail').innerText.includes('123 Market Street')"
+    },
+    {
+      "name": "Approved shows merchant instructions/address",
+      "setup": "setStatusAndNavigate('Approved')",
+      "check": "document.querySelector('#view-detail').innerText.includes('123 Market Street')"
+    },
+    {
+      "name": "Received has no refund confirmation",
+      "setup": "setStatusAndNavigate('Received')",
+      "check": "!document.querySelector('#status-specific-container').innerText.includes('Refund confirmed')"
+    },
+    {
+      "name": "Completed without refund gives public resolution",
+      "setup": "setStatusAndNavigate('Completed');setCompletedResolution('ClosedNoRefund')",
+      "check": "document.querySelector('#status-specific-container').innerText.toLowerCase().includes('without refund') && !document.querySelector('#status-specific-container').innerText.includes('retain merchandise')"
+    },
+    {
+      "name": "Viewer selects a real first image",
+      "setup": "setStatusAndNavigate('Approved');window.photoOpener=document.querySelector('[onclick=\"openPhotoViewer(0)\"]');photoOpener.focus();photoOpener.click();window.firstPhotoSrc=document.querySelector('#photo-viewer-modal img')?.src",
+      "check": "Boolean(window.firstPhotoSrc)"
+    },
+    {
+      "name": "Viewer next changes image source",
+      "setup": "nextPhoto()",
+      "check": "Boolean(document.querySelector('#photo-viewer-modal img')?.src) && document.querySelector('#photo-viewer-modal img').src!==window.firstPhotoSrc"
+    },
+    {
+      "name": "Viewer Escape closes and restores focus",
+      "setup": "document.querySelector('#photo-viewer-modal').dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}))",
+      "check": "document.querySelector('#photo-viewer-modal').classList.contains('hidden') && document.activeElement===window.photoOpener"
+    },
+    {
+      "name": "Exact390 viewport no overflow",
+      "setup": "navigate('request')",
+      "check": "document.documentElement.scrollWidth<=innerWidth"
+    }
+  ]
+}

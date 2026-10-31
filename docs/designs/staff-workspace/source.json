@@ -1,0 +1,29 @@
+{
+  "deviceType": "DESKTOP",
+  "height": "2112",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/4448686060075726437:download",
+    "mimeType": "text/html",
+    "name": "projects/8776734224410825316/files/4448686060075726437"
+  },
+  "name": "projects/8776734224410825316/screens/9d73b9c0028a4fb2995c38ac7e5553db",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/14708543489461411896:download",
+    "mimeType": "image/jpeg",
+    "name": "projects/8776734224410825316/files/14708543489461411896"
+  },
+  "title": "01 Staff Returns Workspace",
+  "width": "2560",
+  "downloadedDate": "2026-10-31",
+  "screenshotMetadata": {
+    "height": 1056,
+    "mimeType": "image/jpeg",
+    "width": 1280
+  },
+  "implementationTasks": [
+    4,
+    7,
+    8
+  ],
+  "authority": "Visual reference; implementation plan and handoff overrides take precedence."
+}

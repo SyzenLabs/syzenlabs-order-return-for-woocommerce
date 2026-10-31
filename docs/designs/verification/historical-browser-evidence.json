@@ -1,0 +1,1581 @@
+[
+  {
+    "title": "Customer Returns Portal \u2014 Syzenlabs Order Return for WooCommerce",
+    "viewport": 1440,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "text": "TESTBENCH\nSyzenlabs Order Return for WooCommerce \u2022 Customer Portal\nView:\nOrders List\nRequest Form\nConfirmation\nReturns History\nLogged Out\nLoad Error\nBusiness Status:\n1. Pending\n2. Approved\n3. Received\n4. Refunded\n5. Rejected\n6. Completed\nDisable Photo Uploads\nA\nACME Store\nCustomer Portal\nAccount: Alex Morgan\nMy Account\nSign Out\nMy Account\nchevron_right\nOrders\nOrders (1)\nReturns 3\nNavigated to Orders\nOrders\n\nOrder history and return eligibility for alex.morgan@example.com\n\nUTC+06:00 (Site Time)\nOrder #10482\nCompleted\n\nPlaced on March 24, 2026 at 10:14 (24-hour site time)\n\nTotal Paid\n\n$148.00\n\ncalendar_month\nReturn Window Active: Standard 30-day window created March 24, 2026 runs through April 23, 2026. Self-service return requests are available for eligible items.\n2x\nRelaxed Tailored Linen Shirt\n\nCoastal Blue / M \u2022 SKU: LIN-BLU-M\n\n2 \u00d7 $30.00 = $60.00 + $6.00 recorded tax\n\nRMA-2026-1042 Pending\n$66.00\n1x\nStraight-Leg Selvedge Jeans\n\nDark Indigo / 32x32 \u2022 SKU: JEA-IND-32\n\n1 \u00d7 $70.00 = $70.00 + $7.00 recorded tax\n\nNot selected (1 unit remaining)\n$77.00\nItems Subtotal\n$130.00\nRecorded Sales Tax\n$13.00\nOriginal Outbound Shipping\n$5.00\nOrder Total\n$148.00\nActive Request: View RMA-2026-1042 Status\nassignment_return\nRequest Return on Order #10482\n\n\u00a9 2026 ACME Store. Powered by WooCommerce.\n\nSyzenlabs Order Return for WooCommerce",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 1,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "A\nACME Store",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "My Account",
+        "href": "javascript:void(0)"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Orders List",
+        "id": "nav-btn-orders",
+        "disabled": false
+      },
+      {
+        "text": "Request Form",
+        "id": "nav-btn-request",
+        "disabled": false
+      },
+      {
+        "text": "Confirmation",
+        "id": "nav-btn-submitted",
+        "disabled": false
+      },
+      {
+        "text": "Returns History",
+        "id": "nav-btn-history",
+        "disabled": false
+      },
+      {
+        "text": "Logged Out",
+        "id": "nav-btn-loggedout",
+        "disabled": false
+      },
+      {
+        "text": "Load Error",
+        "id": "nav-btn-error",
+        "disabled": false
+      },
+      {
+        "text": "1. Pending",
+        "id": "status-btn-pending",
+        "disabled": false
+      },
+      {
+        "text": "2. Approved",
+        "id": "status-btn-approved",
+        "disabled": false
+      },
+      {
+        "text": "3. Received",
+        "id": "status-btn-received",
+        "disabled": false
+      },
+      {
+        "text": "4. Refunded",
+        "id": "status-btn-refunded",
+        "disabled": false
+      },
+      {
+        "text": "5. Rejected",
+        "id": "status-btn-rejected",
+        "disabled": false
+      },
+      {
+        "text": "6. Completed",
+        "id": "status-btn-completed",
+        "disabled": false
+      },
+      {
+        "text": "My Account",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Sign Out",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Orders (1)",
+        "id": "tab-orders",
+        "disabled": false
+      },
+      {
+        "text": "Returns 3",
+        "id": "tab-returns",
+        "disabled": false
+      },
+      {
+        "text": "View RMA-2026-1042 Status",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "assignment_return\nRequest Return on Order #10482",
+        "id": "",
+        "disabled": false
+      }
+    ],
+    "file": "clean/customer-portal/code.html",
+    "width": 1440,
+    "interactions": [
+      {
+        "name": "Request has six reasons and 5000-character note limit",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Only shirts selected; estimate66",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Selecting both lines uses stored product/tax143",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "No selection blocks submit with linked error",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Pending hides merchant address",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Approved shows merchant instructions/address",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Received has no refund confirmation",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Completed without refund gives public resolution",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Viewer selects a real first image",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Viewer next changes image source",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Viewer Escape closes and restores focus",
+        "passed": false,
+        "actual": false
+      },
+      {
+        "name": "Exact390 viewport no overflow",
+        "passed": true,
+        "actual": true
+      }
+    ]
+  },
+  {
+    "title": "Customer Returns Portal \u2014 Syzenlabs Order Return for WooCommerce",
+    "viewport": 390,
+    "scrollWidth": 375,
+    "bodyWidth": 375,
+    "text": "TESTBENCH\nSyzenlabs Order Return for WooCommerce \u2022 Customer Portal\nView:\nOrders List\nRequest Form\nConfirmation\nReturns History\nLogged Out\nLoad Error\nBusiness Status:\n1. Pending\n2. Approved\n3. Received\n4. Refunded\n5. Rejected\n6. Completed\nDisable Photo Uploads\nA\nACME Store\nMy Account\nSign Out\nMy Account\nchevron_right\nOrders\nOrders (1)\nReturns 3\nNavigated to Orders\nOrders\n\nOrder history and return eligibility for alex.morgan@example.com\n\nUTC+06:00 (Site Time)\nOrder #10482\nCompleted\n\nPlaced on March 24, 2026 at 10:14 (24-hour site time)\n\nTotal Paid\n\n$148.00\n\ncalendar_month\nReturn Window Active: Standard 30-day window created March 24, 2026 runs through April 23, 2026. Self-service return requests are available for eligible items.\n2x\nRelaxed Tailored Linen Shirt\n\nCoastal Blue / M \u2022 SKU: LIN-BLU-M\n\n2 \u00d7 $30.00 = $60.00 + $6.00 recorded tax\n\nRMA-2026-1042 Pending\n$66.00\n1x\nStraight-Leg Selvedge Jeans\n\nDark Indigo / 32x32 \u2022 SKU: JEA-IND-32\n\n1 \u00d7 $70.00 = $70.00 + $7.00 recorded tax\n\nNot selected (1 unit remaining)\n$77.00\nItems Subtotal\n$130.00\nRecorded Sales Tax\n$13.00\nOriginal Outbound Shipping\n$5.00\nOrder Total\n$148.00\nActive Request: View RMA-2026-1042 Status\nassignment_return\nRequest Return on Order #10482\n\n\u00a9 2026 ACME Store. Powered by WooCommerce.\n\nSyzenlabs Order Return for WooCommerce",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 1,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "A\nACME Store",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "My Account",
+        "href": "javascript:void(0)"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Orders List",
+        "id": "nav-btn-orders",
+        "disabled": false
+      },
+      {
+        "text": "Request Form",
+        "id": "nav-btn-request",
+        "disabled": false
+      },
+      {
+        "text": "Confirmation",
+        "id": "nav-btn-submitted",
+        "disabled": false
+      },
+      {
+        "text": "Returns History",
+        "id": "nav-btn-history",
+        "disabled": false
+      },
+      {
+        "text": "Logged Out",
+        "id": "nav-btn-loggedout",
+        "disabled": false
+      },
+      {
+        "text": "Load Error",
+        "id": "nav-btn-error",
+        "disabled": false
+      },
+      {
+        "text": "1. Pending",
+        "id": "status-btn-pending",
+        "disabled": false
+      },
+      {
+        "text": "2. Approved",
+        "id": "status-btn-approved",
+        "disabled": false
+      },
+      {
+        "text": "3. Received",
+        "id": "status-btn-received",
+        "disabled": false
+      },
+      {
+        "text": "4. Refunded",
+        "id": "status-btn-refunded",
+        "disabled": false
+      },
+      {
+        "text": "5. Rejected",
+        "id": "status-btn-rejected",
+        "disabled": false
+      },
+      {
+        "text": "6. Completed",
+        "id": "status-btn-completed",
+        "disabled": false
+      },
+      {
+        "text": "My Account",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Sign Out",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Orders (1)",
+        "id": "tab-orders",
+        "disabled": false
+      },
+      {
+        "text": "Returns 3",
+        "id": "tab-returns",
+        "disabled": false
+      },
+      {
+        "text": "View RMA-2026-1042 Status",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "assignment_return\nRequest Return on Order #10482",
+        "id": "",
+        "disabled": false
+      }
+    ],
+    "file": "clean/customer-portal/code.html",
+    "width": 390,
+    "interactions": [
+      {
+        "name": "Request has six reasons and 5000-character note limit",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Only shirts selected; estimate66",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Selecting both lines uses stored product/tax143",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "No selection blocks submit with linked error",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Pending hides merchant address",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Approved shows merchant instructions/address",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Received has no refund confirmation",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Completed without refund gives public resolution",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Viewer selects a real first image",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Viewer next changes image source",
+        "passed": true,
+        "actual": true
+      },
+      {
+        "name": "Viewer Escape closes and restores focus",
+        "passed": false,
+        "actual": false
+      },
+      {
+        "name": "Exact390 viewport no overflow",
+        "passed": true,
+        "actual": true
+      }
+    ]
+  },
+  {
+    "title": "WooCommerce Settings \u203a Emails \u203a Returns Notifications",
+    "viewport": 1440,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "text": "wordpress\nstorefront\nSyzenlabs Demo Store\n|\nrefresh\n0\nchat_bubble\n0\nadd\nNew\nHowdy, WooCommerce Admin\nWA\ndashboard\nDashboard\npush_pin\nPosts\nperm_media\nMedia\ndescription\nPages\nshopping_cart\nWooCommerce\nOrders\nCustomers\nCoupons\nReports\nSettings\nStatus\nExtensions\ninventory_2\nProducts\nanalytics\nAnalytics\npalette\nAppearance\nextension\nPlugins\nsettings\nSettings\nWP 6.7.2\nchevron_left\nWooCommerce Settings\nGeneral\nProducts\nTax\nShipping\nPayments\nAccounts & Privacy\nEmails\nIntegration\nAdvanced\nStandard Email Notifications\n|\nEmail Sender Options\n|\nEmail Design Template\n|\nReturns Notifications (7 RMA Templates)\n\nEmail templates sent via WooCommerce to notify customers and store administrators throughout the return lifecycle.\n\nReturn Notification Email Templates\n\nConfigure and enable transactional RMA emails bounded to order return events.\n\n7 of 7 emails enabled\n#\tStatus\tEmail Template\tRecipient\tTrigger / Event Condition\tConfigure\n01\t\t\nMerchant: New Return Request\nMerchant Editable\nwoocommerce_return_merchant_new_request\treturns@syzenlabs-store.com\tCustomer submits new RMA in storefront portal\tManage\n02\t\t\nCustomer: Return Request Received\nwoocommerce_return_customer_received\t{customer_email}\tRMA logged; pending staff eligibility review\tManage\n03\t\t\nCustomer: Return Approved\n123 Market St Instructions\nwoocommerce_return_customer_approved\t{customer_email}\tStaff marks approved; sends 123 Market St instructions (no pre-paid label, no payment promise)\tEditing\n04\t\t\nCustomer: Return Rejected\nwoocommerce_return_customer_rejected\t{customer_email}\tStaff rejects return with required public merchant reason\tManage\n05\t\t\nCustomer: Returned Goods Received\nwoocommerce_return_customer_goods_received\t{customer_email}\tTriggered when merchant manually marks package received in admin\tManage\n06\t\t\nCustomer: Refund Issued\nwoocommerce_return_customer_refund_issued\t{customer_email}\tConfirmed linked WC #10510 or externally paid ($66 refund, no store credit)\tManage\n07\t\t\nCustomer: Return Completed\nwoocommerce_return_customer_completed\t{customer_email}\tDistinct paid with preserved refund vs no-refund policy outcome (no restock)\tManage\nTEMPLATE CONFIGURATOR\n03. Customer: Return Approved\nEnable email:\nRecipient(s) (Customer email dynamically bound)\n\nThis email is automatically dispatched to the customer on Order #10482.\n\nSubject\n+ {return_id}\nEmail Heading\nBounded Email Body Text\nWooCommerce Template Tag Format\nSTRICT BOUNDED PLACEHOLDERS:\n{customer_name}\n{return_id}\n{order_number}\n{return_url}\n{merchant_address}\nEmail Type\nHTML (WooCommerce Default)\nPlain text\nCharacter Encoding\nUTF-8 (Default)\nISO-8859-1\nReset to Default\nsave\nSave changes\ntune\nExternal Simulation & Test Rig\nDoes not affect production emails\nDispatch State:\nDispatched / Sent (OK)\nSMTP Delivery Failure (Err)\nEmail Notification Disabled\nQueued for Resend\nLayout / Locale Preview:\nStandard (LTR, Desktop 560px)\n390px Mobile Viewport\nRTL & Long Name Stress Test\nT07 Closed Outcome:\nResolved with Preserved Refund\nResolved with No-Refund Outcome\nFixture: Alex Morgan (alex.morgan@example.com) \u00b7 Order #10482\nsend\nSend Test Email\nvisibility\nInteractive Fixture Preview\nHTML View\nHTML\nPlain Text\nChoose Template to Preview\n01: Merchant: New Return Request\n02: Customer: Return Request Received\n03: Customer: Return Approved\n04: Customer: Return Rejected\n05: Customer: Returned Goods Received\n06: Customer: Refund Issued\n07: Customer: Return Completed\nFrom:\nSyzenlabs Returns <returns@syzenlabs-store.com>\nTo:\nAlex Morgan <alex.morgan@example.com>\nSubject:\nReturn Approved: Instructions for #10482 (RMA-2026-1042)\nSYZENLABS DEMO STORE\nYour return has been authorized\n\nHi Alex Morgan,\n\nHi Alex Morgan,\n\nYour return request for Order #10482 (RMA-2026-1042) has been reviewed and approved.\n\nlocation_on\nMerchant Ship-Back Destination:\n\nAcme Returns\n123 Market Street\nAustin, TX 78701\n\nShipping Requirement: Returns must be shipped with tracking. Standard return postage is customer-paid; retain carrier tracking receipt.\n\nPlease package your items securely and ship them to our authorized receiving address:\nAcme Returns\n123 Market Street\nAustin, TX 78701\n\nImportant Notice: Standard return shipments do not include a pre-paid postage label. Please ship via your carrier of choice and retain carrier tracking receipt for verification.\n\nTrack your return status: https://example.com/my-account/returns/RMA-2026-1042\n\nRETURN DETAILS:\nItem\tQty\tPrice\nLinen Shirt LIN-BLU-M\nSKU: LIN-BLU-M \u00b7 Order #10482\n\t2\t$60.00\nTax:\t$6.00\nReturn Value:\t$66.00\nView Instructions in My Account\n\nOrder Placed: March 24, 2026 10:14 \u00b7 Return Requested: March 28, 2026 14:22\n\nTotal Order Amount: $148.00 (Order #10482)\n\nSyzenlabs Demo Store\n\n123 Market Street, Austin, TX 78701 \u00b7 Powered by WooCommerce",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 0,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "dashboard\nDashboard",
+        "href": "#dashboard"
+      },
+      {
+        "text": "push_pin\nPosts",
+        "href": "#posts"
+      },
+      {
+        "text": "perm_media\nMedia",
+        "href": "#media"
+      },
+      {
+        "text": "description\nPages",
+        "href": "#pages"
+      },
+      {
+        "text": "shopping_cart\nWooCommerce",
+        "href": "#woocommerce"
+      },
+      {
+        "text": "Orders",
+        "href": "#wc-orders"
+      },
+      {
+        "text": "Customers",
+        "href": "#wc-customers"
+      },
+      {
+        "text": "Coupons",
+        "href": "#wc-coupons"
+      },
+      {
+        "text": "Reports",
+        "href": "#wc-reports"
+      },
+      {
+        "text": "Settings",
+        "href": "#wc-settings"
+      },
+      {
+        "text": "Status",
+        "href": "#wc-status"
+      },
+      {
+        "text": "Extensions",
+        "href": "#wc-extensions"
+      },
+      {
+        "text": "inventory_2\nProducts",
+        "href": "#products"
+      },
+      {
+        "text": "analytics\nAnalytics",
+        "href": "#analytics"
+      },
+      {
+        "text": "palette\nAppearance",
+        "href": "#appearance"
+      },
+      {
+        "text": "extension\nPlugins",
+        "href": "#plugins"
+      },
+      {
+        "text": "settings\nSettings",
+        "href": "#settings"
+      },
+      {
+        "text": "General",
+        "href": "#general"
+      },
+      {
+        "text": "Products",
+        "href": "#products-tab"
+      },
+      {
+        "text": "Tax",
+        "href": "#tax-tab"
+      },
+      {
+        "text": "Shipping",
+        "href": "#shipping-tab"
+      },
+      {
+        "text": "Payments",
+        "href": "#payments-tab"
+      },
+      {
+        "text": "Accounts & Privacy",
+        "href": "#accounts-tab"
+      },
+      {
+        "text": "Emails",
+        "href": "#emails-tab"
+      },
+      {
+        "text": "Integration",
+        "href": "#integration-tab"
+      },
+      {
+        "text": "Advanced",
+        "href": "#advanced-tab"
+      },
+      {
+        "text": "Standard Email Notifications",
+        "href": "#standard-emails"
+      },
+      {
+        "text": "Email Sender Options",
+        "href": "#email-sender-options"
+      },
+      {
+        "text": "Email Design Template",
+        "href": "#email-template-design"
+      },
+      {
+        "text": "View Instructions in My Account",
+        "href": "/my-account/returns/RMA-2026-1042"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Editing",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{customer_name}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{return_id}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{order_number}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{return_url}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{merchant_address}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Reset to Default",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "save\nSave changes",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "send\nSend Test Email",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "HTML",
+        "id": "btn-toggle-html",
+        "disabled": false
+      },
+      {
+        "text": "Plain Text",
+        "id": "btn-toggle-plain",
+        "disabled": false
+      }
+    ],
+    "file": "clean/emails/code.html",
+    "width": 1440,
+    "interactions": []
+  },
+  {
+    "title": "WooCommerce Settings \u203a Emails \u203a Returns Notifications",
+    "viewport": 390,
+    "scrollWidth": 502,
+    "bodyWidth": 502,
+    "text": "wordpress\nstorefront\nSyzenlabs Demo Store\n|\nrefresh\n0\nchat_bubble\n0\nadd\nNew\nHowdy, WooCommerce Admin\nWA\ndashboard\nDashboard\npush_pin\nPosts\nperm_media\nMedia\ndescription\nPages\nshopping_cart\nWooCommerce\nOrders\nCustomers\nCoupons\nReports\nSettings\nStatus\nExtensions\ninventory_2\nProducts\nanalytics\nAnalytics\npalette\nAppearance\nextension\nPlugins\nsettings\nSettings\nWP 6.7.2\nchevron_left\nWooCommerce Settings\nGeneral\nProducts\nTax\nShipping\nPayments\nAccounts & Privacy\nEmails\nIntegration\nAdvanced\nStandard Email Notifications\n|\nEmail Sender Options\n|\nEmail Design Template\n|\nReturns Notifications (7 RMA Templates)\n\nEmail templates sent via WooCommerce to notify customers and store administrators throughout the return lifecycle.\n\nReturn Notification Email Templates\n\nConfigure and enable transactional RMA emails bounded to order return events.\n\n7 of 7 emails enabled\n#\tStatus\tEmail Template\tRecipient\tTrigger / Event Condition\tConfigure\n01\t\t\nMerchant: New Return Request\nMerchant Editable\nwoocommerce_return_merchant_new_request\treturns@syzenlabs-store.com\tCustomer submits new RMA in storefront portal\tManage\n02\t\t\nCustomer: Return Request Received\nwoocommerce_return_customer_received\t{customer_email}\tRMA logged; pending staff eligibility review\tManage\n03\t\t\nCustomer: Return Approved\n123 Market St Instructions\nwoocommerce_return_customer_approved\t{customer_email}\tStaff marks approved; sends 123 Market St instructions (no pre-paid label, no payment promise)\tEditing\n04\t\t\nCustomer: Return Rejected\nwoocommerce_return_customer_rejected\t{customer_email}\tStaff rejects return with required public merchant reason\tManage\n05\t\t\nCustomer: Returned Goods Received\nwoocommerce_return_customer_goods_received\t{customer_email}\tTriggered when merchant manually marks package received in admin\tManage\n06\t\t\nCustomer: Refund Issued\nwoocommerce_return_customer_refund_issued\t{customer_email}\tConfirmed linked WC #10510 or externally paid ($66 refund, no store credit)\tManage\n07\t\t\nCustomer: Return Completed\nwoocommerce_return_customer_completed\t{customer_email}\tDistinct paid with preserved refund vs no-refund policy outcome (no restock)\tManage\nTEMPLATE CONFIGURATOR\n03. Customer: Return Approved\nEnable email:\nRecipient(s) (Customer email dynamically bound)\n\nThis email is automatically dispatched to the customer on Order #10482.\n\nSubject\n+ {return_id}\nEmail Heading\nBounded Email Body Text\nWooCommerce Template Tag Format\nSTRICT BOUNDED PLACEHOLDERS:\n{customer_name}\n{return_id}\n{order_number}\n{return_url}\n{merchant_address}\nEmail Type\nHTML (WooCommerce Default)\nPlain text\nCharacter Encoding\nUTF-8 (Default)\nISO-8859-1\nReset to Default\nsave\nSave changes\ntune\nExternal Simulation & Test Rig\nDoes not affect production emails\nDispatch State:\nDispatched / Sent (OK)\nSMTP Delivery Failure (Err)\nEmail Notification Disabled\nQueued for Resend\nLayout / Locale Preview:\nStandard (LTR, Desktop 560px)\n390px Mobile Viewport\nRTL & Long Name Stress Test\nT07 Closed Outcome:\nResolved with Preserved Refund\nResolved with No-Refund Outcome\nFixture: Alex Morgan (alex.morgan@example.com) \u00b7 Order #10482\nsend\nSend Test Email\nvisibility\nInteractive Fixture Preview\nHTML View\nHTML\nPlain Text\nChoose Template to Preview\n01: Merchant: New Return Request\n02: Customer: Return Request Received\n03: Customer: Return Approved\n04: Customer: Return Rejected\n05: Customer: Returned Goods Received\n06: Customer: Refund Issued\n07: Customer: Return Completed\nFrom:\nSyzenlabs Returns <returns@syzenlabs-store.com>\nTo:\nAlex Morgan <alex.morgan@example.com>\nSubject:\nReturn Approved: Instructions for #10482 (RMA-2026-1042)\nSYZENLABS DEMO STORE\nYour return has been authorized\n\nHi Alex Morgan,\n\nHi Alex Morgan,\n\nYour return request for Order #10482 (RMA-2026-1042) has been reviewed and approved.\n\nlocation_on\nMerchant Ship-Back Destination:\n\nAcme Returns\n123 Market Street\nAustin, TX 78701\n\nShipping Requirement: Returns must be shipped with tracking. Standard return postage is customer-paid; retain carrier tracking receipt.\n\nPlease package your items securely and ship them to our authorized receiving address:\nAcme Returns\n123 Market Street\nAustin, TX 78701\n\nImportant Notice: Standard return shipments do not include a pre-paid postage label. Please ship via your carrier of choice and retain carrier tracking receipt for verification.\n\nTrack your return status: https://example.com/my-account/returns/RMA-2026-1042\n\nRETURN DETAILS:\nItem\tQty\tPrice\nLinen Shirt LIN-BLU-M\nSKU: LIN-BLU-M \u00b7 Order #10482\n\t2\t$60.00\nTax:\t$6.00\nReturn Value:\t$66.00\nView Instructions in My Account\n\nOrder Placed: March 24, 2026 10:14 \u00b7 Return Requested: March 28, 2026 14:22\n\nTotal Order Amount: $148.00 (Order #10482)\n\nSyzenlabs Demo Store\n\n123 Market Street, Austin, TX 78701 \u00b7 Powered by WooCommerce",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 0,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "dashboard\nDashboard",
+        "href": "#dashboard"
+      },
+      {
+        "text": "push_pin\nPosts",
+        "href": "#posts"
+      },
+      {
+        "text": "perm_media\nMedia",
+        "href": "#media"
+      },
+      {
+        "text": "description\nPages",
+        "href": "#pages"
+      },
+      {
+        "text": "shopping_cart\nWooCommerce",
+        "href": "#woocommerce"
+      },
+      {
+        "text": "Orders",
+        "href": "#wc-orders"
+      },
+      {
+        "text": "Customers",
+        "href": "#wc-customers"
+      },
+      {
+        "text": "Coupons",
+        "href": "#wc-coupons"
+      },
+      {
+        "text": "Reports",
+        "href": "#wc-reports"
+      },
+      {
+        "text": "Settings",
+        "href": "#wc-settings"
+      },
+      {
+        "text": "Status",
+        "href": "#wc-status"
+      },
+      {
+        "text": "Extensions",
+        "href": "#wc-extensions"
+      },
+      {
+        "text": "inventory_2\nProducts",
+        "href": "#products"
+      },
+      {
+        "text": "analytics\nAnalytics",
+        "href": "#analytics"
+      },
+      {
+        "text": "palette\nAppearance",
+        "href": "#appearance"
+      },
+      {
+        "text": "extension\nPlugins",
+        "href": "#plugins"
+      },
+      {
+        "text": "settings\nSettings",
+        "href": "#settings"
+      },
+      {
+        "text": "General",
+        "href": "#general"
+      },
+      {
+        "text": "Products",
+        "href": "#products-tab"
+      },
+      {
+        "text": "Tax",
+        "href": "#tax-tab"
+      },
+      {
+        "text": "Shipping",
+        "href": "#shipping-tab"
+      },
+      {
+        "text": "Payments",
+        "href": "#payments-tab"
+      },
+      {
+        "text": "Accounts & Privacy",
+        "href": "#accounts-tab"
+      },
+      {
+        "text": "Emails",
+        "href": "#emails-tab"
+      },
+      {
+        "text": "Integration",
+        "href": "#integration-tab"
+      },
+      {
+        "text": "Advanced",
+        "href": "#advanced-tab"
+      },
+      {
+        "text": "Standard Email Notifications",
+        "href": "#standard-emails"
+      },
+      {
+        "text": "Email Sender Options",
+        "href": "#email-sender-options"
+      },
+      {
+        "text": "Email Design Template",
+        "href": "#email-template-design"
+      },
+      {
+        "text": "View Instructions in My Account",
+        "href": "/my-account/returns/RMA-2026-1042"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Editing",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Manage",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{customer_name}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{return_id}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{order_number}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{return_url}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "{merchant_address}",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Reset to Default",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "save\nSave changes",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "send\nSend Test Email",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "HTML",
+        "id": "btn-toggle-html",
+        "disabled": false
+      },
+      {
+        "text": "Plain Text",
+        "id": "btn-toggle-plain",
+        "disabled": false
+      }
+    ],
+    "file": "clean/emails/code.html",
+    "width": 390,
+    "interactions": []
+  },
+  {
+    "title": "WooCommerce Controls & Integration Handoff - Syzerma Returns",
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "bodyWidth": 1440,
+    "text": "all_inclusive\nWordPress 6.5.3\nstorefront\nSyzenlabs Store\nmode_comment\n0\nadd\nNew\nHowdy,\nalex.admin\nA\nverified\nSyzerma Returns\ndashboard\nDashboard\nshopping_cart\nWooCommerce\ninventory_2\nProducts\nSYZERMA\nassignment_return\nReturns\n1\nsettings\nSettings\nWordPress + WC Handoff\nassignment_return\nReturns Management\nWooCommerce Integration Controls & Technical Handoff\nsearch\nrefresh\nWooCommerce Canonical Handoff Console\n\nStrict state machine engine, native product & order meta-boxes, customer whole-line returns, and responsive 390px mobile screens.\n\nStore Context:\nUTC+06:00 (Dhaka)\ninventory\n1. Product Meta-box\nreceipt_long\n2. Order Panel (#10482)\nsmartphone\n3. Mobile Views (390px)\nroute\n4. State Machine Engine\nwarning_amber\n5. System Resilience Notices\nNative WooCommerce Product Data Meta-box\n\nParent product return eligibility checkbox with deterministic child variation inheritance.\n\n_syzerma_returns_product_data\nNot returnable (Exclude entire parent product and all variations from returns)\n\nWhen enabled, customers cannot initiate return claims for this product or any of its variations.\n\nEligible by default\nInheritance Specification: When parent is marked Not returnable, child variation overrides are disabled and forced to excluded. When parent is eligible, individual child variations may be excluded below.\nChild Variations Policy Inheritance\nSKU: LINEN-SHIRT-TAILORED (Relaxed Tailored Linen Shirt)\nVariation\tSKU\tRegular Price\tVariation Exclusion Override\tEffective Status\nBlue / Small\tLIN-BLU-S\t$30.00\t\nExclude variation\n\tReturnable\nBlue / Medium\tLIN-BLU-M\t$30.00\t\nExclude variation\n\tReturnable\nOatmeal / Large (Clearance)\tLIN-OAT-L\t$25.00\t\nExclude variation\n\tExcluded\nSaves to post_meta key: _syzerma_not_returnable\nSave Meta-box Changes",
+    "unnamedFields": [
+      {
+        "tag": "INPUT",
+        "type": "text",
+        "id": ""
+      }
+    ],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 1,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "dashboard\nDashboard",
+        "href": "#dashboard"
+      },
+      {
+        "text": "shopping_cart\nWooCommerce",
+        "href": "#woocommerce"
+      },
+      {
+        "text": "inventory_2\nProducts",
+        "href": "#products"
+      },
+      {
+        "text": "assignment_return\nReturns\n1",
+        "href": "#returns"
+      },
+      {
+        "text": "settings\nSettings",
+        "href": "#settings"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "refresh",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "inventory\n1. Product Meta-box",
+        "id": "btn-tab-product",
+        "disabled": false
+      },
+      {
+        "text": "receipt_long\n2. Order Panel (#10482)",
+        "id": "btn-tab-order",
+        "disabled": false
+      },
+      {
+        "text": "smartphone\n3. Mobile Views (390px)",
+        "id": "btn-tab-mobile",
+        "disabled": false
+      },
+      {
+        "text": "route\n4. State Machine Engine",
+        "id": "btn-tab-journeys",
+        "disabled": false
+      },
+      {
+        "text": "warning_amber\n5. System Resilience Notices",
+        "id": "btn-tab-notices",
+        "disabled": false
+      },
+      {
+        "text": "Save Meta-box Changes",
+        "id": "",
+        "disabled": false
+      }
+    ],
+    "file": "clean/integration-handoff/code.html",
+    "width": 1440,
+    "interactions": []
+  },
+  {
+    "title": "WooCommerce Controls & Integration Handoff - Syzerma Returns",
+    "viewport": 390,
+    "scrollWidth": 430,
+    "bodyWidth": 430,
+    "text": "all_inclusive\nWordPress 6.5.3\nstorefront\nSyzenlabs Store\nmode_comment\n0\nadd\nNew\nHowdy,\nalex.admin\nA\nverified\nSyzerma Returns\ndashboard\nDashboard\nshopping_cart\nWooCommerce\ninventory_2\nProducts\nSYZERMA\nassignment_return\nReturns\n1\nsettings\nSettings\nWordPress + WC Handoff\nassignment_return\nReturns Management\nWooCommerce Integration Controls & Technical Handoff\nrefresh\nWooCommerce Canonical Handoff Console\n\nStrict state machine engine, native product & order meta-boxes, customer whole-line returns, and responsive 390px mobile screens.\n\nStore Context:\nUTC+06:00 (Dhaka)\ninventory\n1. Product Meta-box\nreceipt_long\n2. Order Panel (#10482)\nsmartphone\n3. Mobile Views (390px)\nroute\n4. State Machine Engine\nwarning_amber\n5. System Resilience Notices\nNative WooCommerce Product Data Meta-box\n\nParent product return eligibility checkbox with deterministic child variation inheritance.\n\n_syzerma_returns_product_data\nNot returnable (Exclude entire parent product and all variations from returns)\n\nWhen enabled, customers cannot initiate return claims for this product or any of its variations.\n\nEligible by default\nInheritance Specification: When parent is marked Not returnable, child variation overrides are disabled and forced to excluded. When parent is eligible, individual child variations may be excluded below.\nChild Variations Policy Inheritance\nSKU: LINEN-SHIRT-TAILORED (Relaxed Tailored Linen Shirt)\nVariation\tSKU\tRegular Price\tVariation Exclusion Override\tEffective Status\nBlue / Small\tLIN-BLU-S\t$30.00\t\nExclude variation\n\tReturnable\nBlue / Medium\tLIN-BLU-M\t$30.00\t\nExclude variation\n\tReturnable\nOatmeal / Large (Clearance)\tLIN-OAT-L\t$25.00\t\nExclude variation\n\tExcluded\nSaves to post_meta key: _syzerma_not_returnable\nSave Meta-box Changes",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 1,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "dashboard\nDashboard",
+        "href": "#dashboard"
+      },
+      {
+        "text": "shopping_cart\nWooCommerce",
+        "href": "#woocommerce"
+      },
+      {
+        "text": "inventory_2\nProducts",
+        "href": "#products"
+      },
+      {
+        "text": "assignment_return\nReturns\n1",
+        "href": "#returns"
+      },
+      {
+        "text": "settings\nSettings",
+        "href": "#settings"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "refresh",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "inventory\n1. Product Meta-box",
+        "id": "btn-tab-product",
+        "disabled": false
+      },
+      {
+        "text": "receipt_long\n2. Order Panel (#10482)",
+        "id": "btn-tab-order",
+        "disabled": false
+      },
+      {
+        "text": "smartphone\n3. Mobile Views (390px)",
+        "id": "btn-tab-mobile",
+        "disabled": false
+      },
+      {
+        "text": "route\n4. State Machine Engine",
+        "id": "btn-tab-journeys",
+        "disabled": false
+      },
+      {
+        "text": "warning_amber\n5. System Resilience Notices",
+        "id": "btn-tab-notices",
+        "disabled": false
+      },
+      {
+        "text": "Save Meta-box Changes",
+        "id": "",
+        "disabled": false
+      }
+    ],
+    "file": "clean/integration-handoff/code.html",
+    "width": 390,
+    "interactions": []
+  },
+  {
+    "title": "Returns & Refunds Settings \u2014 Policy & Privacy",
+    "viewport": 1440,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "text": "TESTBENCH\nReturn Policy & Privacy Settings\nSave Status:\nSaved / Clean\nUnsaved\nValidation Error\nPolicy Page State:\nNo Page\nExisting Draft\nPublished\nlock\nToggle Storage Available/Error\nsmartphone\nMobile 390px\nStore Admin\nrefresh\nUpdates\n1\nHowdy, Store Manager\nM\ndashboard\nDashboard\narticle\nPages\nWOOCOMMERCE\nshopping_bag\nOrders\nassignment_return\nReturns\nRequests Queue\nSettings & Policy\ninventory_2\nProducts\ntune\nSettings\n\u2192 Export Personal Data\n\u2192 Erase Personal Data\nWooCommerce\n\u203a\nReturns\n\u203a\nSettings & Return Policy\nReturn Policy & Privacy Settings\n\nManage eligibility windows, reasons list, customer return address, email notices, return policy page, and photo retention.\n\nvisibility\nStorefront Preview\nsave\nSave Changes\ntune\nGeneral\nchecklist\nReasons\n6\nformat_align_left\nInstructions\nphoto_camera\nPhotos\nActive\nmail\nNotifications\n7\ndescription\nReturn Policy\nDraft #402\nsecurity\nPrivacy & Data\nReturn Eligibility Window & Calculation Basis\n\nDetermine how the eligibility window is calculated and which order statuses allow customers to submit returns.\n\nEligibility Window Start Basis\nOrder Created Date & Time (Default)\nCalculates the return window from the exact timestamp when the order was placed. Closes at the matching 24-hour hour and minute mark.\nschedule\nExact Timestamp Calculation: An order placed on March 24 at 10:14 AM remains eligible until exactly April 23 at 10:14 AM (strict 24-hour timestamp).\nMerchant-Recorded Delivery Date\nCalculates the return window from a dedicated delivery date entered by store staff on the WooCommerce order page.\ninfo\nNotice: This uses a dedicated merchant delivery date field on the order. Dates are not inferred from general order notes or carrier tracking. Orders without a recorded delivery date are not eligible for self-service return.\nReturn Window Duration *\ncalendar days (1 to 365 days)\n\nCustomers can request a return up to 30 calendar days from the start timestamp.\n\nEligible Order Statuses\nCompleted\nProcessing\n\nCustomers can only initiate returns for orders currently marked as Completed or Processing.\n\nschedule\nStore Timezone: UTC+06:00 (from WordPress General Settings)\nChange timezone\nAll settings synchronized.\nReset Defaults\nsave\nSave Settings\ninfo\nState set: Existing Draft page #402.",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 0,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "Requests Queue",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "Settings & Policy",
+        "href": "javascript:void(0)"
+      },
+      {
+        "text": "\u2192 Export Personal Data",
+        "href": "#tab-privacy"
+      },
+      {
+        "text": "\u2192 Erase Personal Data",
+        "href": "#tab-privacy"
+      },
+      {
+        "text": "Change timezone",
+        "href": "javascript:void(0)"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Saved / Clean",
+        "id": "btn-state-normal",
+        "disabled": false
+      },
+      {
+        "text": "Unsaved",
+        "id": "btn-state-unsaved",
+        "disabled": false
+      },
+      {
+        "text": "Validation Error",
+        "id": "btn-state-error",
+        "disabled": false
+      },
+      {
+        "text": "No Page",
+        "id": "btn-draft-none",
+        "disabled": false
+      },
+      {
+        "text": "Existing Draft",
+        "id": "btn-draft-existing",
+        "disabled": false
+      },
+      {
+        "text": "Published",
+        "id": "btn-draft-published",
+        "disabled": false
+      },
+      {
+        "text": "lock\nToggle Storage Available/Error",
+        "id": "btn-state-storage-unavail",
+        "disabled": false
+      },
+      {
+        "text": "smartphone\nMobile 390px",
+        "id": "viewport-toggle-btn",
+        "disabled": false
+      },
+      {
+        "text": "visibility\nStorefront Preview",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "save\nSave Changes",
+        "id": "header-save-btn",
+        "disabled": false
+      },
+      {
+        "text": "tune\nGeneral",
+        "id": "tab-btn-general",
+        "disabled": false
+      },
+      {
+        "text": "checklist\nReasons\n6",
+        "id": "tab-btn-reasons",
+        "disabled": false
+      },
+      {
+        "text": "format_align_left\nInstructions",
+        "id": "tab-btn-instructions",
+        "disabled": false
+      },
+      {
+        "text": "photo_camera\nPhotos\nActive",
+        "id": "tab-btn-photos",
+        "disabled": false
+      },
+      {
+        "text": "mail\nNotifications\n7",
+        "id": "tab-btn-notifications",
+        "disabled": false
+      },
+      {
+        "text": "description\nReturn Policy\nDraft #402",
+        "id": "tab-btn-policy",
+        "disabled": false
+      },
+      {
+        "text": "security\nPrivacy & Data",
+        "id": "tab-btn-privacy",
+        "disabled": false
+      },
+      {
+        "text": "Reset Defaults",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "save\nSave Settings",
+        "id": "main-save-btn",
+        "disabled": false
+      }
+    ],
+    "file": "clean/settings/code.html",
+    "width": 1440,
+    "interactions": []
+  },
+  {
+    "title": "Returns & Refunds Settings \u2014 Policy & Privacy",
+    "viewport": 390,
+    "scrollWidth": 375,
+    "bodyWidth": 375,
+    "text": "TESTBENCH\nReturn Policy & Privacy Settings\nSave Status:\nSaved / Clean\nUnsaved\nValidation Error\nPolicy Page State:\nNo Page\nExisting Draft\nPublished\nlock\nToggle Storage Available/Error\nsmartphone\nMobile 390px\nStore Admin\nrefresh\nUpdates\n1\nHowdy, Store Manager\nM\nWooCommerce\n\u203a\nReturns\n\u203a\nSettings & Return Policy\nReturn Policy & Privacy Settings\n\nManage eligibility windows, reasons list, customer return address, email notices, return policy page, and photo retention.\n\nvisibility\nStorefront Preview\nsave\nSave Changes\ntune\nGeneral\nchecklist\nReasons\n6\nformat_align_left\nInstructions\nphoto_camera\nPhotos\nActive\nmail\nNotifications\n7\ndescription\nReturn Policy\nDraft #402\nsecurity\nPrivacy & Data\nReturn Eligibility Window & Calculation Basis\n\nDetermine how the eligibility window is calculated and which order statuses allow customers to submit returns.\n\nEligibility Window Start Basis\nOrder Created Date & Time (Default)\nCalculates the return window from the exact timestamp when the order was placed. Closes at the matching 24-hour hour and minute mark.\nschedule\nExact Timestamp Calculation: An order placed on March 24 at 10:14 AM remains eligible until exactly April 23 at 10:14 AM (strict 24-hour timestamp).\nMerchant-Recorded Delivery Date\nCalculates the return window from a dedicated delivery date entered by store staff on the WooCommerce order page.\ninfo\nNotice: This uses a dedicated merchant delivery date field on the order. Dates are not inferred from general order notes or carrier tracking. Orders without a recorded delivery date are not eligible for self-service return.\nReturn Window Duration *\ncalendar days (1 to 365 days)\n\nCustomers can request a return up to 30 calendar days from the start timestamp.\n\nEligible Order Statuses\nCompleted\nProcessing\n\nCustomers can only initiate returns for orders currently marked as Completed or Processing.\n\nschedule\nStore Timezone: UTC+06:00 (from WordPress General Settings)\nChange timezone\nAll settings synchronized.\nReset Defaults\nsave\nSave Settings\ninfo\nState set: Existing Draft page #402.",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 0,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "Change timezone",
+        "href": "javascript:void(0)"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "Saved / Clean",
+        "id": "btn-state-normal",
+        "disabled": false
+      },
+      {
+        "text": "Unsaved",
+        "id": "btn-state-unsaved",
+        "disabled": false
+      },
+      {
+        "text": "Validation Error",
+        "id": "btn-state-error",
+        "disabled": false
+      },
+      {
+        "text": "No Page",
+        "id": "btn-draft-none",
+        "disabled": false
+      },
+      {
+        "text": "Existing Draft",
+        "id": "btn-draft-existing",
+        "disabled": false
+      },
+      {
+        "text": "Published",
+        "id": "btn-draft-published",
+        "disabled": false
+      },
+      {
+        "text": "lock\nToggle Storage Available/Error",
+        "id": "btn-state-storage-unavail",
+        "disabled": false
+      },
+      {
+        "text": "smartphone\nMobile 390px",
+        "id": "viewport-toggle-btn",
+        "disabled": false
+      },
+      {
+        "text": "visibility\nStorefront Preview",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "save\nSave Changes",
+        "id": "header-save-btn",
+        "disabled": false
+      },
+      {
+        "text": "tune\nGeneral",
+        "id": "tab-btn-general",
+        "disabled": false
+      },
+      {
+        "text": "checklist\nReasons\n6",
+        "id": "tab-btn-reasons",
+        "disabled": false
+      },
+      {
+        "text": "format_align_left\nInstructions",
+        "id": "tab-btn-instructions",
+        "disabled": false
+      },
+      {
+        "text": "photo_camera\nPhotos\nActive",
+        "id": "tab-btn-photos",
+        "disabled": false
+      },
+      {
+        "text": "mail\nNotifications\n7",
+        "id": "tab-btn-notifications",
+        "disabled": false
+      },
+      {
+        "text": "description\nReturn Policy\nDraft #402",
+        "id": "tab-btn-policy",
+        "disabled": false
+      },
+      {
+        "text": "security\nPrivacy & Data",
+        "id": "tab-btn-privacy",
+        "disabled": false
+      },
+      {
+        "text": "Reset Defaults",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "save\nSave Settings",
+        "id": "main-save-btn",
+        "disabled": false
+      }
+    ],
+    "file": "clean/settings/code.html",
+    "width": 390,
+    "interactions": []
+  },
+  {
+    "title": "Syzerma Returns - Staff Returns Workspace",
+    "viewport": 1440,
+    "scrollWidth": 1425,
+    "bodyWidth": 1425,
+    "text": "storefront\nMy WooCommerce Store\nrefresh\nUpdates 2\nchat\n0\nadd\nNew\nHowdy, Alex Admin\naccount_circle\nS\nSyzerma Returns\nWooCommerce Admin\ntune\nWooCommerce \u203a RMA\nassignment_return\nReturns Queue\npending_actions\nPending Review\nlocal_shipping\nApproved Shipments\ninventory_2\nReceived Goods\npayments\nRefund Reconciliation\nhistory\nAudit Archive\nsync_alt\nBatch Reconcile\nsettings\nSettings\nhelp\nDocumentation\nReturn Portal Management\nWooCommerce Operational Node \u2022 Staff Console\nAll Returns\nStripe Exceptions\nPolicy Rules\nsearch\nnotifications\nrefresh\nfile_download\nExport CSV\nadd\nCreate Manual RMA\nAM\nStaff Returns Queue\n\nReal-time processing pipeline for WooCommerce RMA customer requests.\n\nOrder Context:\nLive Store Synced\nAll Returns 5\nPending 1\nApproved 1\nReceived 1\nRefunded 1\nCompleted 1\nRejected 0\nsearch\nAll Return Reasons\nWrong size\nDefective / Damaged\nChanged mind\n0 selected\nBulk Approve\nBulk Reject\n\tRMA ID \u2022 Order\tCustomer Info\tClaimed Items\tRefund Est.\tCurrent Status\tSubmitted\tActions\n\t\nRMA-2026-1042\nopen_in_new\nOrder #10482\n\t\nAlex Morgan\nalex.morgan@example.com\n\t\n2x Relaxed Tailored Linen Shirt\nCoastal Blue / M \u2022 Reason: Wrong size\n\t$66.00\n$60 item + $6 tax\n\t\nReceived\tMar 28, 2026\n14:22\tReconcile View\n\t\nRMA-2026-1041\nopen_in_new\nOrder #10479\n\t\nSarah Jenkins\nsarah.j@example.com\n\t\n1x Linen Summer Dress\nOlive / S \u2022 Reason: Wrong size\n\t$88.00\n$80 item + $8 tax\n\t\nPending\tMar 27, 2026\n09:15\tApprove Reject\n\t\nRMA-2026-1038\nopen_in_new\nOrder #10462\n\t\nMarcus Vance\nmarcus.v@example.com\n\t\n1x Wool Trench Coat\nCharcoal / L \u2022 Reason: Defective\n\t$210.00\nUSPS Tracking generated\n\t\nApproved\tMar 26, 2026\n16:40\tReceive View\n\t\nRMA-2026-1035\nopen_in_new\nOrder #10450\n\t\nChloe Bennett\nchloe.b@example.com\n\t\n1x Knit Cardigan\nCream / M \u2022 Reason: Changed mind\n\t$45.00\nRefund #10499 Settled\n\t\nRefunded\tMar 25, 2026\n11:02\tComplete View\n\t\nRMA-2026-1029\nopen_in_new\nOrder #10420\n\t\nDavid Wu\ndavid.wu@example.com\n\t\n1x Slim Oxford Shirt\nWhite / XL \u2022 Reason: Wrong size\n\t$55.00\nArchived in WC\n\t\nCompleted\tMar 22, 2026\n08:44\tAudit Log\nShowing 5 of 5 return records \u2022 Host DB response 14ms\nDensity: Compact (56px min row)\nPage 1 of 1",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 9,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "assignment_return\nReturns Queue",
+        "href": "#queue"
+      },
+      {
+        "text": "pending_actions\nPending Review",
+        "href": "#detail-pending"
+      },
+      {
+        "text": "local_shipping\nApproved Shipments",
+        "href": "#detail-approved"
+      },
+      {
+        "text": "inventory_2\nReceived Goods",
+        "href": "#detail-received"
+      },
+      {
+        "text": "payments\nRefund Reconciliation",
+        "href": "#reconciliation"
+      },
+      {
+        "text": "history\nAudit Archive",
+        "href": "#detail-completed"
+      },
+      {
+        "text": "settings\nSettings",
+        "href": "#settings"
+      },
+      {
+        "text": "help\nDocumentation",
+        "href": "#docs"
+      },
+      {
+        "text": "All Returns",
+        "href": "#queue"
+      },
+      {
+        "text": "Stripe Exceptions",
+        "href": "#reconciliation"
+      },
+      {
+        "text": "Policy Rules",
+        "href": "#policy"
+      },
+      {
+        "text": "RMA-2026-1042\nopen_in_new",
+        "href": "#detail-received"
+      },
+      {
+        "text": "Reconcile",
+        "href": "#reconciliation"
+      },
+      {
+        "text": "View",
+        "href": "#detail-received"
+      },
+      {
+        "text": "RMA-2026-1041\nopen_in_new",
+        "href": "#detail-pending"
+      },
+      {
+        "text": "RMA-2026-1038\nopen_in_new",
+        "href": "#detail-approved"
+      },
+      {
+        "text": "View",
+        "href": "#detail-approved"
+      },
+      {
+        "text": "RMA-2026-1035\nopen_in_new",
+        "href": "#detail-refunded"
+      },
+      {
+        "text": "View",
+        "href": "#detail-refunded"
+      },
+      {
+        "text": "RMA-2026-1029\nopen_in_new",
+        "href": "#detail-completed"
+      },
+      {
+        "text": "Audit Log",
+        "href": "#detail-completed"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "sync_alt\nBatch Reconcile",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "notifications",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "refresh",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "file_download\nExport CSV",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "add\nCreate Manual RMA",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "All Returns 5",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Pending 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Approved 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Received 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Refunded 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Completed 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Rejected 0",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Bulk Approve",
+        "id": "btn-bulk-approve",
+        "disabled": true
+      },
+      {
+        "text": "Bulk Reject",
+        "id": "btn-bulk-reject",
+        "disabled": true
+      },
+      {
+        "text": "Approve",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Reject",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Receive",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Complete",
+        "id": "",
+        "disabled": false
+      }
+    ],
+    "file": "clean/staff-workspace/code.html",
+    "width": 1440,
+    "interactions": []
+  },
+  {
+    "title": "Syzerma Returns - Staff Returns Workspace",
+    "viewport": 390,
+    "scrollWidth": 529,
+    "bodyWidth": 529,
+    "text": "storefront\nMy WooCommerce Store\nHowdy, Alex Admin\naccount_circle\nS\nSyzerma Returns\nWooCommerce Admin\ntune\nWooCommerce \u203a RMA\nassignment_return\nReturns Queue\npending_actions\nPending Review\nlocal_shipping\nApproved Shipments\ninventory_2\nReceived Goods\npayments\nRefund Reconciliation\nhistory\nAudit Archive\nsync_alt\nBatch Reconcile\nsettings\nSettings\nhelp\nDocumentation\nReturn Portal Management\nWooCommerce Operational Node \u2022 Staff Console\nnotifications\nrefresh\nadd\nCreate Manual RMA\nAM\nStaff Returns Queue\n\nReal-time processing pipeline for WooCommerce RMA customer requests.\n\nOrder Context:\nLive Store Synced\nAll Returns 5\nPending 1\nApproved 1\nReceived 1\nRefunded 1\nCompleted 1\nRejected 0\nsearch\nAll Return Reasons\nWrong size\nDefective / Damaged\nChanged mind\n0 selected\nBulk Approve\nBulk Reject\n\tRMA ID \u2022 Order\tCustomer Info\tClaimed Items\tRefund Est.\tCurrent Status\tSubmitted\tActions\n\t\nRMA-2026-1042\nopen_in_new\nOrder #10482\n\t\nAlex Morgan\nalex.morgan@example.com\n\t\n2x Relaxed Tailored Linen Shirt\nCoastal Blue / M \u2022 Reason: Wrong size\n\t$66.00\n$60 item + $6 tax\n\t\nReceived\tMar 28, 2026\n14:22\tReconcile View\n\t\nRMA-2026-1041\nopen_in_new\nOrder #10479\n\t\nSarah Jenkins\nsarah.j@example.com\n\t\n1x Linen Summer Dress\nOlive / S \u2022 Reason: Wrong size\n\t$88.00\n$80 item + $8 tax\n\t\nPending\tMar 27, 2026\n09:15\tApprove Reject\n\t\nRMA-2026-1038\nopen_in_new\nOrder #10462\n\t\nMarcus Vance\nmarcus.v@example.com\n\t\n1x Wool Trench Coat\nCharcoal / L \u2022 Reason: Defective\n\t$210.00\nUSPS Tracking generated\n\t\nApproved\tMar 26, 2026\n16:40\tReceive View\n\t\nRMA-2026-1035\nopen_in_new\nOrder #10450\n\t\nChloe Bennett\nchloe.b@example.com\n\t\n1x Knit Cardigan\nCream / M \u2022 Reason: Changed mind\n\t$45.00\nRefund #10499 Settled\n\t\nRefunded\tMar 25, 2026\n11:02\tComplete View\n\t\nRMA-2026-1029\nopen_in_new\nOrder #10420\n\t\nDavid Wu\ndavid.wu@example.com\n\t\n1x Slim Oxford Shirt\nWhite / XL \u2022 Reason: Wrong size\n\t$55.00\nArchived in WC\n\t\nCompleted\tMar 22, 2026\n08:44\tAudit Log\nShowing 5 of 5 return records \u2022 Host DB response 14ms\nDensity: Compact (56px min row)\nPage 1 of 1",
+    "unnamedFields": [],
+    "unnamedButtons": 0,
+    "placeholderLinks": 0,
+    "dialogs": 9,
+    "brokenImages": [],
+    "links": [
+      {
+        "text": "assignment_return\nReturns Queue",
+        "href": "#queue"
+      },
+      {
+        "text": "pending_actions\nPending Review",
+        "href": "#detail-pending"
+      },
+      {
+        "text": "local_shipping\nApproved Shipments",
+        "href": "#detail-approved"
+      },
+      {
+        "text": "inventory_2\nReceived Goods",
+        "href": "#detail-received"
+      },
+      {
+        "text": "payments\nRefund Reconciliation",
+        "href": "#reconciliation"
+      },
+      {
+        "text": "history\nAudit Archive",
+        "href": "#detail-completed"
+      },
+      {
+        "text": "settings\nSettings",
+        "href": "#settings"
+      },
+      {
+        "text": "help\nDocumentation",
+        "href": "#docs"
+      },
+      {
+        "text": "RMA-2026-1042\nopen_in_new",
+        "href": "#detail-received"
+      },
+      {
+        "text": "Reconcile",
+        "href": "#reconciliation"
+      },
+      {
+        "text": "View",
+        "href": "#detail-received"
+      },
+      {
+        "text": "RMA-2026-1041\nopen_in_new",
+        "href": "#detail-pending"
+      },
+      {
+        "text": "RMA-2026-1038\nopen_in_new",
+        "href": "#detail-approved"
+      },
+      {
+        "text": "View",
+        "href": "#detail-approved"
+      },
+      {
+        "text": "RMA-2026-1035\nopen_in_new",
+        "href": "#detail-refunded"
+      },
+      {
+        "text": "View",
+        "href": "#detail-refunded"
+      },
+      {
+        "text": "RMA-2026-1029\nopen_in_new",
+        "href": "#detail-completed"
+      },
+      {
+        "text": "Audit Log",
+        "href": "#detail-completed"
+      }
+    ],
+    "buttons": [
+      {
+        "text": "sync_alt\nBatch Reconcile",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "notifications",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "refresh",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "add\nCreate Manual RMA",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "All Returns 5",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Pending 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Approved 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Received 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Refunded 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Completed 1",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Rejected 0",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Bulk Approve",
+        "id": "btn-bulk-approve",
+        "disabled": true
+      },
+      {
+        "text": "Bulk Reject",
+        "id": "btn-bulk-reject",
+        "disabled": true
+      },
+      {
+        "text": "Approve",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Reject",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Receive",
+        "id": "",
+        "disabled": false
+      },
+      {
+        "text": "Complete",
+        "id": "",
+        "disabled": false
+      }
+    ],
+    "file": "clean/staff-workspace/code.html",
+    "width": 390,
+    "interactions": []
+  }
+]

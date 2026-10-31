@@ -1,0 +1,27 @@
+{
+  "deviceType": "DESKTOP",
+  "height": "2266",
+  "htmlCode": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/2857893d3c6e491597b792cd07c7ae00:download",
+    "mimeType": "text/html",
+    "name": "projects/8776734224410825316/files/2857893d3c6e491597b792cd07c7ae00"
+  },
+  "name": "projects/8776734224410825316/screens/bc0640560807476e8ac8b03ee9d9e71b",
+  "screenshot": {
+    "downloadUrl": "https://stitch.googleapis.com/v1/projects/8776734224410825316/files/9485b1d85d8747039186bb7ba54b49fc:download",
+    "mimeType": "png",
+    "name": "projects/8776734224410825316/files/9485b1d85d8747039186bb7ba54b49fc"
+  },
+  "title": "03 Returns Settings Policy & Privacy",
+  "width": "2560",
+  "downloadedDate": "2026-10-31",
+  "screenshotMetadata": {
+    "mimeType": "png"
+  },
+  "implementationTasks": [
+    3,
+    9,
+    10
+  ],
+  "authority": "Visual reference; implementation plan and handoff overrides take precedence."
+}
