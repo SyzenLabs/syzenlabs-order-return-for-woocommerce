@@ -9,7 +9,7 @@ final class SettingsPage {
 		add_action( 'admin_post_syzerma_settings', array( $this, 'save' ) );
 	}
 	public function menu(): void {
-		add_submenu_page( 'woocommerce', __( 'Returns settings', 'syzenlabs-order-return-for-woocommerce' ), __( 'Returns settings', 'syzenlabs-order-return-for-woocommerce' ), 'manage_woocommerce', 'syzerma-settings', array( $this, 'render' ) ); }
+		add_submenu_page( 'syzerma-returns', __( 'Returns settings', 'syzenlabs-order-return-for-woocommerce' ), __( 'Returns settings', 'syzenlabs-order-return-for-woocommerce' ), 'manage_woocommerce', 'syzerma-settings', array( $this, 'render' ) ); }
 	public function save(): void {
 		if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || ! current_user_can( 'manage_woocommerce' ) ) {
 			wp_die( esc_html__( 'You cannot change return settings.', 'syzenlabs-order-return-for-woocommerce' ), '', array( 'response' => 403 ) ); }

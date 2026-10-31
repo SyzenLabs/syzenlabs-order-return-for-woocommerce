@@ -1,0 +1,33 @@
+> php scripts/test.php '--filter' 'AdminQueueTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.013, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Syzerma\Tests\AdminQueueTest::test_staff_detail_preserves_private_notes_and_refuses_customers
+Required implementation is not present: Syzerma\Admin\Detail
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/AdminQueueTest.php:8
+
+2) Syzerma\Tests\AdminQueueTest::test_bulk_allowlist_shared_reason_mixed_results_and_stale_actions
+Required implementation is not present: Syzerma\Admin\Actions
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/AdminQueueTest.php:15
+
+3) Syzerma\Tests\AdminQueueTest::test_staff_queue_is_bounded_filtered_sorted_and_search_is_literal
+Required implementation is not present: Syzerma\Admin\Queue
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/AdminQueueTest.php:23
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3.
+Script php scripts/test.php handling the test event returned with error code 1

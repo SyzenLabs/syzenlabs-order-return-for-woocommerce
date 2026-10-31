@@ -48,7 +48,7 @@ final class ReturnRepository {
 						'post_status'  => 'syzerma_pending',
 						'post_author'  => (int) $command->get( 'customer_id' ),
 						'post_content' => sanitize_textarea_field( $command->get( 'notes', '' ) ),
-						'post_title'   => 'Return',
+						'post_title'   => sanitize_text_field( 'Return ' . $command->get( 'order_id' ) . ' ' . $command->get( 'customer_name', '' ) . ' ' . $command->get( 'customer_email', '' ) ),
 					),
 					true
 				);
@@ -210,6 +210,16 @@ final class ReturnRepository {
 					'value' => (int) $query->get( 'order_id' ),
 				),
 			); }
+		$sort            = $query->get( 'orderby', 'ID' );
+		$args['orderby'] = in_array( $sort, array( 'ID', 'date' ), true ) ? $sort : 'ID';
+		$args['order']   = 'ASC' === $query->get( 'order' ) ? 'ASC' : 'DESC';
+		$search          = $query->get( 'search', '' );
+		if ( is_string( $search ) && '' !== trim( $search ) ) {
+			if ( preg_match( '/^RMA-\d{4}-(\d+)$/i', trim( $search ), $matches ) ) {
+				$args['p'] = (int) $matches[1]; } else {
+				$args['s'] = mb_substr( sanitize_text_field( $search ), 0, 200 ); }
+		}
+
 		$wp_query = new \WP_Query( $args );
 		return new ReturnPage(
 			array(

@@ -21,6 +21,8 @@ final class Plugin {
 			return;
 		}
 		$this->booted = true;
+		( new \Syzerma\Admin\Menu() )->hooks();
+		( new \Syzerma\Admin\Actions() )->hooks();
 		( new \Syzerma\Support\Assets() )->hooks();
 		( new \Syzerma\Frontend\AccountEndpoint() )->hooks();
 		( new \Syzerma\Frontend\OrderAction() )->hooks();

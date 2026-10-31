@@ -89,3 +89,12 @@ Task 5: complete (commits c4bce41..c8e2011, tests: scripts/local-run composer te
 - Explicit public view models omit internal notes, private file tokens and pre-approval instructions. Server validates ownership/nonce, eligible item IDs, whole remaining quantities, reason and note limits under the shared mutex; operation replay returns the first request.
 - Ruling: browser acceptance uses Python Playwright in an external dev environment instead of introducing npm and *.spec.js — same real-browser journeys, no frontend build dependency — contributors need the documented Python browser environment.
 - Ruling: browser fixtures use current in-window dates while preserving Alex/product/tax/shipping amounts — fixed March dates would correctly be expired under the live October clock — screenshots differ from the historical design date; deterministic boundary tests use fixed timestamps.
+Task 6: complete (commits c8e2011..d5379cf, tests: scripts/local-run composer test -- --filter CustomerPortalTest → OK (4 tests, 32 assertions))
+
+### Task 7 evidence
+
+- RED: AdminQueueTest failed before staff classes existed; a separate bulk-confirmation assertion failed before server enforcement.
+- GREEN: AdminQueueTest 3 tests / 24 assertions; full suite 27 tests / 274 assertions; lint exit 0.
+- Staff/anonymous/customer permissions, private-note visibility, CRUD order edit links, mixed-state bulk outcomes, stale versions, rejection reason, refund exclusion, bounded pagination/status/order/search/sort behavior tested.
+- Actual browser at 390px: native collapsed WordPress navigation, queue/detail fit the viewport; private note, approve and receive succeeded; customer saw approved instructions and no staff note. No page JavaScript errors.
+- Queue uses request snapshots and performs no per-row WooCommerce order reads. Detail resolves the order through WooCommerce CRUD. Order panels show zero/one/multiple stored returns.
