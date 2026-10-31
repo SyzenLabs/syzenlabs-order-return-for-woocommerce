@@ -2,6 +2,9 @@
 /** Atomic, owner-only full-line return submission. @package Syzerma */
 namespace Syzerma\Returns;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Domain\CreateReturn;
 use Syzerma\Storage\Database;
 use Syzerma\Storage\OrderLock;

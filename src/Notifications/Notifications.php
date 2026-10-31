@@ -2,6 +2,9 @@
 /** Persisted per-event delivery claims and safe manual resends. @package Syzerma */
 namespace Syzerma\Notifications;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Domain\ReturnEvent;
 use Syzerma\Storage\ReturnRepository;
 use Syzerma\Storage\OperationStore;

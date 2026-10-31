@@ -2,6 +2,9 @@
 /** Plugin lifecycle. @package Syzerma */
 namespace Syzerma;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Plugin {
 	private static $instance;
 	private $booted = false;
@@ -21,6 +24,7 @@ final class Plugin {
 			return;
 		}
 		$this->booted = true;
+		add_action( 'admin_notices', array( $this, 'storageNotice' ) );
 		( new \Syzerma\Privacy\Privacy() )->hooks();
 		( new \Syzerma\Settings\PolicyGenerator() )->hooks();
 		( new \Syzerma\Notifications\Notifications() )->hooks();
@@ -41,6 +45,11 @@ final class Plugin {
 	public function init(): void {
 		// WordPress 4.6+ loads directory translations just in time; defer all translated work to init.
 		Installer::upgrade();
+	}
+	public function storageNotice(): void {
+		if ( current_user_can( 'manage_woocommerce' ) && get_option( 'syzerma_schema_error' ) ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Syzenlabs Order Return storage setup failed. Return and refund changes are disabled. Ask your administrator to check database permissions, InnoDB tables and the database error log, then reload to retry setup.', 'syzenlabs-order-return-for-woocommerce' ) . '</p></div>';
+		}
 	}
 	public function dependencyNotice(): void {
 		if ( current_user_can( 'activate_plugins' ) ) {

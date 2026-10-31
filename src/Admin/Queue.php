@@ -2,6 +2,9 @@
 /** Native bounded staff queue. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Queue consumes read-only GET filters; page() checks manage_woocommerce.
 
 use Syzerma\Storage\ReturnRepository;

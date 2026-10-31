@@ -1,0 +1,95 @@
+{
+    "fixture_returns": 10000,
+    "storage": "legacy",
+    "order_read_method": "SQL classified by native order-table or shop_order reference",
+    "samples": [
+        {
+            "page_size": 5,
+            "returned": 5,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 18.670000000000002
+        },
+        {
+            "page_size": 5,
+            "returned": 5,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 16.600000000000001
+        },
+        {
+            "page_size": 5,
+            "returned": 5,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 16.850000000000001
+        },
+        {
+            "page_size": 20,
+            "returned": 20,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 17.48
+        },
+        {
+            "page_size": 20,
+            "returned": 20,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 17.510000000000002
+        },
+        {
+            "page_size": 20,
+            "returned": 20,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 17.350000000000001
+        },
+        {
+            "page_size": 100,
+            "returned": 100,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 21.309999999999999
+        },
+        {
+            "page_size": 100,
+            "returned": 100,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 21.859999999999999
+        },
+        {
+            "page_size": 100,
+            "returned": 100,
+            "total": 10054,
+            "queries": 6,
+            "native_order_queries": 0,
+            "ms": 20.66
+        }
+    ],
+    "item_index_plan": [
+        {
+            "id": "1",
+            "select_type": "SIMPLE",
+            "table": "syrt_syzerma_items",
+            "partitions": null,
+            "type": "range",
+            "possible_keys": "return_item,return_id",
+            "key": "return_item",
+            "key_len": "8",
+            "ref": null,
+            "rows": "100",
+            "filtered": "100.00",
+            "Extra": "Using index condition"
+        }
+    ]
+}

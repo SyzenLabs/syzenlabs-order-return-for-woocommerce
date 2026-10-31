@@ -2,6 +2,9 @@
 /** Shared legacy/HPOS order panel using WooCommerce CRUD. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class OrderPanel {
 	public function hooks(): void {
 		add_action( 'woocommerce_admin_order_data_after_order_details', array( $this, 'render' ) );

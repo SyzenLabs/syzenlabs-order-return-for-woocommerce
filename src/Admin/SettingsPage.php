@@ -2,6 +2,9 @@
 /** PHP-rendered merchant settings. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Settings\Settings;
 final class SettingsPage {
 	public function hooks(): void {

@@ -2,6 +2,9 @@
 /** Protected evidence storage: no attachments, public URLs or caller-supplied paths. @package Syzerma */
 namespace Syzerma\Photos;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 // phpcs:disable WordPress.WP.AlternativeFunctions -- Private local evidence needs direct atomic filesystem access; FTP/HTTP storage is prohibited.
 
 use Syzerma\Storage\ReturnRepository;

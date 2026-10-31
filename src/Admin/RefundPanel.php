@@ -2,6 +2,9 @@
 /** Server-generated financial previews, confirmations and reconciliation forms. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Storage\ReturnRepository;
 use Syzerma\Refunds\RefundCalculator;
 use Syzerma\Refunds\RefundService;

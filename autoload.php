@@ -4,6 +4,7 @@
  *
  * @package Syzerma
  */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 spl_autoload_register(
  static function ( $class ) {
   $prefix = 'Syzerma\\';

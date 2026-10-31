@@ -1,0 +1,16 @@
+.git/
+.github/
+.superpowers/
+.wordpress-org/
+docs/
+tests/
+scripts/
+vendor/
+dist/
+composer.json
+composer.lock
+phpunit.xml.dist
+phpcs.xml.dist
+.gitignore
+.distignore
+README.md

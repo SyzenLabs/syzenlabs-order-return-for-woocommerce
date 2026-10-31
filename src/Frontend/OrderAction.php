@@ -2,6 +2,9 @@
 /** Eligible My Account order actions. @package Syzerma */
 namespace Syzerma\Frontend;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class OrderAction {
 	public function hooks(): void {
 		add_filter( 'woocommerce_my_account_my_orders_actions', array( $this, 'actions' ), 10, 2 ); }

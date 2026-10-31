@@ -2,6 +2,9 @@
 /** Server-side order-time eligibility and physical reservations. @package Syzerma */
 namespace Syzerma\Returns;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Domain\EligibilityResult;
 use Syzerma\Settings\Settings;
 use Syzerma\Storage\ReturnRepository;

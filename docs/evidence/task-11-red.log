@@ -1,0 +1,27 @@
+> php scripts/test.php '--filter' 'CompatibilityTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F.F                                                                 3 / 3 (100%)
+
+Time: 00:02.017, Memory: 20.00 MB
+
+There were 2 failures:
+
+1) Syzerma\Tests\CompatibilityTest::test_direct_runtime_php_requests_exit_without_bootstrapping_wordpress
+src/Admin/Queue.php: 
+Fatal error: Uncaught Error: Undefined constant "Syzerma\Admin\ABSPATH" in /home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/src/Admin/Queue.php:11
+Stack trace:
+#0 {main}
+  thrown in /home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/src/Admin/Queue.php on line 11
+Failed asserting that 255 is identical to 0.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CompatibilityTest.php:5
+
+2) Syzerma\Tests\CompatibilityTest::test_refund_calculator_rejects_malformed_line_keys
+Failed asserting that Syzerma\Domain\RefundQuote Object (...) is an instance of class "WP_Error".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CompatibilityTest.php:14
+
+FAILURES!
+Tests: 3, Assertions: 9, Failures: 2.
+Script php scripts/test.php handling the test event returned with error code 1

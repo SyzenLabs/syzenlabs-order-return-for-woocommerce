@@ -1,8 +1,8 @@
 """Real isolated WordPress/WooCommerce browser checks; never uses live-site credentials."""
-import json,pathlib
+import json,pathlib,os
 from playwright.sync_api import sync_playwright
 repo=pathlib.Path(__file__).resolve().parents[2]
-fixture=json.loads((pathlib.Path.home()/'.cache/syzerma-order-return-tests/browser.json').read_text())
+fixture=json.loads((pathlib.Path.home()/'.cache/syzerma-order-return-tests'/os.environ.get('SYZERMA_BROWSER_FIXTURE','browser.json')).read_text())
 base=fixture['base']
 def login(page,login):
  page.goto(base+'/wp-login.php');page.locator('#user_login').fill(login);page.locator('#user_pass').fill(fixture[login]['password']);page.locator('#wp-submit').click();page.wait_for_load_state('networkidle')
@@ -37,4 +37,4 @@ with sync_playwright() as p:
  assert context.request.get(fixture['photo_url']).status==404
  print('PASS: another customer cannot retrieve the return or private photo')
  browser.close()
-(pathlib.Path.home()/'.cache/syzerma-order-return-tests/browser.json').write_text(json.dumps(fixture))
+(pathlib.Path.home()/'.cache/syzerma-order-return-tests'/os.environ.get('SYZERMA_BROWSER_FIXTURE','browser.json')).write_text(json.dumps(fixture))

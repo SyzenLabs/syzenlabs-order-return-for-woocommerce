@@ -2,6 +2,9 @@
 /** Request-level reasons with stable identifiers. @package Syzerma */
 namespace Syzerma\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Reasons {
 	public static function defaults(): array {
 		return array(

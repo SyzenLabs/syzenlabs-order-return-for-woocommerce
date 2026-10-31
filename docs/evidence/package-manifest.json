@@ -1,0 +1,7 @@
+{
+  "archive": "syzenlabs-order-return-for-woocommerce-1.0.0.zip",
+  "sha256": "c616f28de7e0e5fbf408b56ef752f1703b29a46065bf8593d870c5f7034a6885",
+  "bytes": 114390,
+  "files": 73,
+  "runtime_dependencies": "WordPress/WooCommerce only; no vendor packages"
+}

@@ -2,6 +2,9 @@
 /** Transaction and mutation availability boundary. @package Syzerma */
 namespace Syzerma\Storage;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- This storage boundary needs current transactional data; cached financial/lock state is unsafe.
 
 use Syzerma\Installer;

@@ -2,6 +2,9 @@
 /** One reusable, merchant-editable policy draft. @package Syzerma */
 namespace Syzerma\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class PolicyGenerator {
 	public function hooks(): void {
 		add_action( 'syzerma_policy_settings', array( $this, 'controls' ) );

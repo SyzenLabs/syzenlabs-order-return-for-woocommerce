@@ -2,6 +2,9 @@
 /** Progressive multipart full-line request form. @package Syzerma */
 namespace Syzerma\Frontend;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Form {
 	public function render( int $order_id ): void {
 		$order = wc_get_order( $order_id );

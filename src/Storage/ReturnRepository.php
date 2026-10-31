@@ -2,6 +2,9 @@
 /** Persistence for plugin-owned returns only. Never reads order tables. @package Syzerma */
 namespace Syzerma\Storage;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- This storage boundary needs current transactional data; cached financial/lock state is unsafe.
 
 use Syzerma\Domain\CreateReturn;
@@ -233,7 +236,7 @@ final class ReturnRepository {
 			remove_filter( 'posts_where', $where, 10 ); }
 		return new ReturnPage(
 			array(
-				'items' => array_values( array_filter( array_map( array( $this, 'find' ), $wp_query->posts ) ) ),
+				'items' => $this->hydrateIds( $wp_query->posts ),
 				'total' => (int) $wp_query->found_posts,
 			)
 		);
@@ -293,5 +296,29 @@ final class ReturnRepository {
 		// Financial linkage lives in return metadata, the operation record and WooCommerce.
 		// Scrub the complete log in one bounded SQL update, not only the 500-row display window.
 		Database::check( $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}syzerma_log SET note=%s,payload=%s,actor_id=CASE WHEN actor_type=%s THEN 0 ELSE actor_id END WHERE return_id=%d", '', '{}', 'customer', $return_id ) ) );
+	}
+	private function hydrateIds( array $ids ): array {
+		if ( ! $ids ) {
+			return array(); }
+		global $wpdb;
+		$ids = array_map( 'intval', $ids );
+		_prime_post_caches( $ids, false, true );
+		$placeholders = implode( ',', array_fill( 0, count( $ids ), '%d' ) );
+	 // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- Placeholder list is generated only from a bounded count; every ID is bound below.
+		$rows  = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_items WHERE return_id IN ({$placeholders}) ORDER BY id", $ids ), ARRAY_A );
+		$items = array();
+		foreach ( $rows as $row ) {
+			$row['taxes']                       = (array) json_decode( $row['tax_map'], true );
+			$items[ (int) $row['return_id'] ][] = $row; }
+		$requests = array();
+		foreach ( $ids as $id ) {
+			$post = get_post( $id );
+			$data = get_post_meta( $id, '_syzerma_data', true );
+			if ( $post && 'syzerma_return' === $post->post_type && is_array( $data ) ) {
+				$data['items'] = $items[ $id ] ?? array();
+				$data['notes'] = $post->post_content;
+				$requests[]    = new ReturnRequest( $data ); }
+		}
+		return $requests;
 	}
 }

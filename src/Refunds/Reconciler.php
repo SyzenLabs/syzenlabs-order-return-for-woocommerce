@@ -2,6 +2,9 @@
 /** Staff-verified reconciliation never sends a gateway payment or restocks. @package Syzerma */
 namespace Syzerma\Refunds;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Storage\OperationStore;
 use Syzerma\Storage\ReturnRepository;
 use Syzerma\Storage\OrderLock;

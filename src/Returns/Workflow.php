@@ -2,6 +2,9 @@
 /** Locked, versioned business workflow; payments have no generic status action. @package Syzerma */
 namespace Syzerma\Returns;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Domain\ReturnEvent;
 use Syzerma\Domain\ReturnRequest;
 use Syzerma\Storage\Database;

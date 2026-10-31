@@ -2,6 +2,9 @@
 /** RefundQuote value. @package Syzerma */
 namespace Syzerma\Domain;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class RefundQuote extends Value {
 	public function getTotal(): string {
 		return (string) $this->get( 'total' ); }

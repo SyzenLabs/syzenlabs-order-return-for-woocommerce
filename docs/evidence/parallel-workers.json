@@ -1,0 +1,37 @@
+{
+  "race_submit": [
+    {
+      "error": "busy"
+    },
+    {
+      "success": true,
+      "id": 13600
+    }
+  ],
+  "race_staff": [
+    {
+      "success": true,
+      "id": 13597
+    },
+    {
+      "error": "busy"
+    }
+  ],
+  "race_refund": [
+    {
+      "error": "busy"
+    },
+    {
+      "success": true,
+      "id": 13601
+    }
+  ],
+  "foreign_customer_and_already_reserved": [
+    {
+      "error": "eligibility"
+    },
+    {
+      "error": "not_found"
+    }
+  ]
+}

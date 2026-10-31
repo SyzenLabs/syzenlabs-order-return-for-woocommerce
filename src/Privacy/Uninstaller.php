@@ -2,6 +2,9 @@
 /** Opt-in deletion limited to plugin-owned records and verified private files. @package Syzerma */
 namespace Syzerma\Privacy;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Uninstaller {
 	public static function run(): void {
 		$settings = ( new \Syzerma\Settings\Settings() )->get();

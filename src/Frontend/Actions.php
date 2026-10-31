@@ -2,6 +2,9 @@
 /** Authenticated POST adapter; never registers a guest submission route. @package Syzerma */
 namespace Syzerma\Frontend;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Actions {
 	public function hooks(): void {
 		add_action( 'admin_post_syzerma_submit', array( $this, 'submit' ) ); }

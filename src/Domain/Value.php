@@ -2,6 +2,9 @@
 /** Immutable domain values. @package Syzerma */
 namespace Syzerma\Domain;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 abstract class Value {
 	protected $data;
 	public function __construct( array $data ) {

@@ -33,9 +33,11 @@ creds['DB_HOST']='localhost:'+str(socket)
 def phpstr(s):return "'"+s.replace('\\','\\\\').replace("'","\\'")+"'"
 # Separate databases for the two order-storage modes. The bootstrap refuses all other DBs.
 for mode in ['legacy','hpos']:
+ wp=cache/('wordpress' if mode=='legacy' else 'wordpress-hpos')
+ port=8897 if mode=='legacy' else 8896
  cfg=cache/f'config-{mode}.php'
  lines=['<?php']+[f'define({phpstr(k)}, {phpstr(v)});' for k,v in creds.items()]
- lines += [f"define('DB_NAME', 'syzerma_test_{mode}');", "define('DB_CHARSET', 'utf8mb4');", "define('DB_COLLATE', '');", "$table_prefix = 'syrt_';", "define('WP_DEBUG', true);", "define('WP_DEBUG_DISPLAY', false);", "define('DISABLE_WP_CRON', true);", "define('WP_ENVIRONMENT_TYPE', 'local');", "define('WP_HOME', 'http://127.0.0.1:8897');", "define('WP_SITEURL', WP_HOME);", "define('SYZERMA_PRIVATE_UPLOAD_DIR', "+phpstr(str(cache/('private-'+mode)))+");", "if (!defined('ABSPATH')) { define('ABSPATH', "+phpstr(str(wp)+'/')+"); }", "require_once ABSPATH . 'wp-settings.php';"]
+ lines += [f"define('DB_NAME', 'syzerma_test_{mode}');", "define('DB_CHARSET', 'utf8mb4');", "define('DB_COLLATE', '');", "$table_prefix = 'syrt_';", "define('WP_DEBUG', true);", "define('WP_DEBUG_DISPLAY', false);", "define('DISABLE_WP_CRON', true);", "define('WP_ENVIRONMENT_TYPE', 'local');", f"define('WP_HOME', 'http://127.0.0.1:{port}');", "define('WP_SITEURL', WP_HOME);", "define('SYZERMA_PRIVATE_UPLOAD_DIR', "+phpstr(str(cache/('private-'+mode)))+");", "if (!defined('ABSPATH')) { define('ABSPATH', "+phpstr(str(wp)+'/')+"); }", "require_once ABSPATH . 'wp-settings.php';"]
  cfg.write_text('\n'.join(lines)+'\n');cfg.chmod(0o600)
 (wp/'wp-config.php').symlink_to(cache/'config-legacy.php') if not (wp/'wp-config.php').exists() else None
 print('Isolated filesystem ready:',wp)

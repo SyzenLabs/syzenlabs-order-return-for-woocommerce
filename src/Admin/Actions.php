@@ -2,6 +2,9 @@
 /** Capability/nonce-checked POST adapters; services own all state changes. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Returns\Workflow;
 final class Actions {
 	public function hooks(): void {

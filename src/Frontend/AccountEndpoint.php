@@ -2,6 +2,9 @@
 /** Owner-only account views built from an explicit public field allowlist. @package Syzerma */
 namespace Syzerma\Frontend;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Storage\ReturnRepository;
 use Syzerma\Domain\ReturnQuery;
 use Syzerma\Support\Template;

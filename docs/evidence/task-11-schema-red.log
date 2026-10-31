@@ -1,0 +1,52 @@
+> php scripts/test.php '--filter' 'test_schema_failure|test_hpos_support'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+EF                                                                  2 / 2 (100%)
+
+Time: 00:00.139, Memory: 20.00 MB
+
+There was 1 error:
+
+1) Syzerma\Tests\CompatibilityTest::test_schema_failure_is_visible_to_staff_and_upgrade_recovers
+Error: Call to undefined method Syzerma\Plugin::storageNotice()
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CompatibilityTest.php:27
+
+--
+
+There was 1 failure:
+
+1) Syzerma\Tests\CompatibilityTest::test_hpos_support_is_declared_after_matrix_verification
+Failed asserting that '<?php\n
+/**\n
+ * Plugin Name: Syzenlabs Order Return for WooCommerce\n
+ * Description: Self-hosted customer returns, private evidence, merchant review and native WooCommerce refunds.\n
+ * Version: 1.0.0\n
+ * Requires at least: 6.5\n
+ * Requires PHP: 7.4\n
+ * Requires Plugins: woocommerce\n
+ * WC requires at least: 8.0\n
+ * Author: Syzenlabs\n
+ * License: GPLv2 or later\n
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html\n
+ * Text Domain: syzenlabs-order-return-for-woocommerce\n
+ * Domain Path: /languages\n
+ *\n
+ * @package Syzerma\n
+ */\n
+if ( ! defined( 'ABSPATH' ) ) {\n
+	exit; }\n
+define( 'SYZERMA_VERSION', '1.0.0' );\n
+define( 'SYZERMA_FILE', __FILE__ );\n
+define( 'SYZERMA_DIR', __DIR__ . '/' );\n
+require_once __DIR__ . '/autoload.php';\n
+register_activation_hook( __FILE__, array( 'Syzerma\\Installer', 'activate' ) );\n
+register_deactivation_hook( __FILE__, array( 'Syzerma\\Installer', 'deactivate' ) );\n
+add_action( 'plugins_loaded', array( Syzerma\Plugin::instance(), 'boot' ), 20 );\n
+' contains "declare_compatibility( 'custom_order_tables', __FILE__, true )".
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/CompatibilityTest.php:32
+
+ERRORS!
+Tests: 2, Assertions: 3, Errors: 1, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 2

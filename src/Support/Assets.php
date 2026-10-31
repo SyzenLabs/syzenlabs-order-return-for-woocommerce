@@ -2,6 +2,9 @@
 /** Screen-scoped styles and progressive enhancements. @package Syzerma */
 namespace Syzerma\Support;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Assets {
 	public function hooks(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'frontend' ) );

@@ -1,14 +1,15 @@
 <?php
 $mode = getenv('SYZERMA_TEST_MODE') ?: 'legacy';
-if (!in_array($mode, array('legacy', 'hpos'), true)) { throw new RuntimeException('Invalid test storage mode'); }
+if (!in_array($mode, array('legacy', 'hpos', 'minimum', 'zip'), true)) { throw new RuntimeException('Invalid test storage mode'); }
 $cache = getenv('HOME') . '/.cache/syzerma-order-return-tests';
 $config = $cache . '/config-' . $mode . '.php';
 $raw = file_get_contents($config);
 if (false === strpos($raw, "'syzerma_test_" . $mode . "'")) { throw new RuntimeException('Disposable DB guard rejected configuration'); }
-$_SERVER['DOCUMENT_ROOT'] = $cache . '/wordpress';
+$test_root = $cache . ($mode==='legacy' ? '/wordpress' : '/wordpress-' . $mode);
+$_SERVER['DOCUMENT_ROOT'] = $test_root;
 define('WP_USE_THEMES', false);
 require $config;
-if (DB_NAME !== 'syzerma_test_' . $mode || realpath(ABSPATH) !== realpath($cache . '/wordpress')) { throw new RuntimeException('Unsafe test environment'); }
+if (DB_NAME !== 'syzerma_test_' . $mode || realpath(ABSPATH) !== realpath($test_root)) { throw new RuntimeException('Unsafe test environment'); }
 require dirname(__DIR__) . '/vendor/autoload.php';
 if (file_exists(dirname(__DIR__) . '/syzenlabs-order-return-for-woocommerce.php')) {
  require_once dirname(__DIR__) . '/syzenlabs-order-return-for-woocommerce.php';

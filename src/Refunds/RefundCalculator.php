@@ -2,6 +2,9 @@
 /** Quotes use recorded order amounts and tax-rate IDs, never current product prices/taxes. @package Syzerma */
 namespace Syzerma\Refunds;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Domain\ReturnRequest;
 use Syzerma\Domain\RefundQuote;
 final class RefundCalculator {
@@ -16,7 +19,11 @@ final class RefundCalculator {
 			$amounts  = array();
 			$total    = 0;
 			$source   = array( $order->get_id(), $request->getId(), $request->getVersion(), $order->get_currency(), $order->get_total(), $order->get_total_refunded(), $request->getItems() );
-			$allowed  = array_map( 'intval', array_column( $request->getItems(), 'order_item_id' ) );
+			foreach ( array_keys( $line_amounts ) as $line_key ) {
+				if ( ! ctype_digit( (string) $line_key ) || (string) (int) $line_key !== (string) $line_key || (int) $line_key < 1 ) {
+					throw new \InvalidArgumentException( 'line_key' ); }
+			}
+			$allowed = array_map( 'intval', array_column( $request->getItems(), 'order_item_id' ) );
 			if ( array_diff( array_map( 'intval', array_keys( $line_amounts ) ), $allowed ) ) {
 				throw new \InvalidArgumentException( 'line' ); }
 			foreach ( $request->getItems() as $row ) {

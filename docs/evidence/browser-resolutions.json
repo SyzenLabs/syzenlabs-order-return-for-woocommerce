@@ -1,0 +1,9 @@
+{
+  "passed": [
+    "reject",
+    "manual",
+    "no_refund",
+    "uncertain"
+  ],
+  "gateway": "deterministic timeout fixture; no provider payment"
+}

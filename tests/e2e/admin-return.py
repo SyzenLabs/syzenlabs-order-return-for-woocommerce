@@ -1,6 +1,6 @@
-import json,pathlib
+import json,pathlib,os
 from playwright.sync_api import sync_playwright
-root=pathlib.Path(__file__).resolve().parents[2];f=json.loads((pathlib.Path.home()/'.cache/syzerma-order-return-tests/browser.json').read_text());base=f['base']
+root=pathlib.Path(__file__).resolve().parents[2];f=json.loads((pathlib.Path.home()/'.cache/syzerma-order-return-tests'/os.environ.get('SYZERMA_BROWSER_FIXTURE','browser.json')).read_text());base=f['base']
 def login(page,who):
  page.goto(base+'/wp-login.php');page.locator('#user_login').fill(who);page.locator('#user_pass').fill(f[who]['password']);page.locator('#wp-submit').click();page.wait_for_load_state('networkidle')
 with sync_playwright() as p:

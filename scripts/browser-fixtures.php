@@ -1,5 +1,5 @@
 <?php
-require dirname(__DIR__) . '/tests/bootstrap.php';
+if ('zip' === getenv('SYZERMA_TEST_MODE')) { require getenv('HOME').'/.cache/syzerma-order-return-tests/config-zip.php'; add_filter('pre_wp_mail','__return_true'); } else { require dirname(__DIR__) . '/tests/bootstrap.php'; }
 if (0 !== strpos(DB_NAME, 'syzerma_test_')) { exit(1); }
 $credentials = array();
 foreach (array('browser-admin' => 'administrator', 'alex-browser' => 'customer', 'other-browser' => 'customer') as $login => $role) {
@@ -15,8 +15,8 @@ foreach (array(array('Relaxed Tailored Linen Shirt','LIN-BLU-M',2,60,6),array('S
 }
 $shipping=new WC_Order_Item_Shipping();$shipping->set_method_title('Standard shipping');$shipping->set_total(5);$order->add_item($shipping);
 $order->set_status('completed');$order->set_date_created(time()-3*DAY_IN_SECONDS);$order->set_total(148);$order->save();
-$credentials['order_id']=$order->get_id();$credentials['base']='http://127.0.0.1:8897';
-$file=getenv('HOME').'/.cache/syzerma-order-return-tests/browser.json';
+$credentials['order_id']=$order->get_id();$credentials['base']=home_url();
+$file=getenv('HOME').'/.cache/syzerma-order-return-tests/'.('zip'===getenv('SYZERMA_TEST_MODE')?'browser-zip.json':'browser.json');
 file_put_contents($file,wp_json_encode($credentials));chmod($file,0600);
 update_option('permalink_structure','/%postname%/');(new Syzerma\Frontend\AccountEndpoint())->endpoint();flush_rewrite_rules(false);
 (new Syzerma\Settings\Settings())->save(array('days'=>30,'basis'=>'created','address'=>"Acme Returns\n123 Market Street\nAustin, TX 78701\nUnited States",'instructions'=>'<p>Send the approved products to the return address. Include your return ID.</p>'));

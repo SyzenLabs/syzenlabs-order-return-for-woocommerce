@@ -20,17 +20,17 @@ Execution authority: user requested the full plan, H01–H10, tests, commits and
 
 ## Tasks
 
-1. In progress: Local runtime discovered afresh: PHP 8.2.29, MySQL 8.4.0; installed headers WP 7.1.4 / WC 11.2.1. No existing test suite.
-2. Pending.
-3. Pending.
-4. Pending.
-5. Pending.
-6. Pending.
-7. Pending.
-8. Pending.
-9. Pending.
-10. Pending.
-11. Pending.
+1. Complete; see task evidence and commit range below.
+2. Complete; see task evidence and commit range below.
+3. Complete; see task evidence and commit range below.
+4. Complete; see task evidence and commit range below.
+5. Complete; see task evidence and commit range below.
+6. Complete; see task evidence and commit range below.
+7. Complete; see task evidence and commit range below.
+8. Complete; see task evidence and commit range below.
+9. Complete; see task evidence and commit range below.
+10. Complete; see task evidence and commit range below.
+11. Release verification passed; final review pending.
 
 - Ruling: continue directly on master — latest user instruction overrides the earlier feature-branch request — implementation commits will be on master; baseline documentation remains recoverable.
 
@@ -133,3 +133,20 @@ Task 9: complete (commits 79459e9..dcf2056, tests: scripts/local-run composer te
 - Ruling: use keyset pagination with a short-lived per-requester erasure cursor — anonymization removes author ownership, so offset pagination skipped rows — interrupted requests should be restarted through WordPress privacy tools.
 - Ruling: bind private storage markers to site, database and prefix, and reject nonempty unmarked directories — separate isolated databases must never share orphan-cleanup ownership — site/database migrations require administrator-controlled storage migration.
 - Test-only Action Scheduler async runners are disabled after a browser timeout exposed unrelated fixture queue draining. No production queue behavior was changed.
+Task 10: complete (commits dcf2056..aca76ae, tests: scripts/local-run composer test -- --filter 'PolicyTest|PrivacyLifecycleTest' → OK (10 tests, 82 assertions))
+
+### Task 11 evidence (release gate)
+
+- RED: direct-file compatibility tests reproduced standalone PHP fatals; malformed refund line keys were accepted; queue hydration grew from 18 SELECTs at five rows to 63 at twenty. Separate schema-failure/HPOS-registration assertions failed before operational notices/declaration existed.
+- GREEN: legacy/current, HPOS/current (sync disabled), and PHP 7.4.30/WP 6.5/WC 8.0 minimum suites each passed 62 tests / 533 assertions. Schema failure preserves version, blocks mutations, shows staff remediation and recovers. Lint and dependency audit results are retained.
+- The 10,000-return fixture now uses six SQL queries for pages of 5, 20 and 100, with measured zero native-order SQL references and indexed item lookup. Batched posts/meta/items replace per-row hydration. Benchmark fixtures are cleaned before privacy/count-sensitive suites; an initial combined run was interrupted rather than presented as a pass.
+- Actual six-theme 390/1440 browser matrix, RTL direction, scoped axe WCAG A/AA, classic/block checkout rendering, keyboard viewer behavior, native settings/policy journeys and private owner/foreign-resource checks passed. Actual Apache/Nginx loopback reverse proxies passed private bytes/no-store/nosniff and anonymous/traversal probes.
+- Extended browser journeys passed rejection, manual record, no-refund completion and uncertain timeout with explicit no-payment reconciliation. Separate concurrent PHP processes passed duplicate submit, competing staff decisions and competing manual refunds. These gateways are deterministic fixtures; no provider sandbox evidence is claimed.
+- Extracted candidate has no Composer/Node dependency. Missing-WooCommerce clean-site smoke leaves storage/hooks inert. Plugin Check reports zero errors and 33 reviewed template-local/native-hook prefix warnings. Manual package/policy audit is in WORDPRESS_PLUGIN_REVIEW.md.
+- Ruling: bundle no runtime Composer dependencies and use a small namespace autoloader — the implementation has no external runtime library — future dependencies must be deliberately added to the allowlist/package.
+- Ruling: use actual loopback Apache/Nginx reverse proxies for host retrieval checks — avoids changing the merchant site's service configuration — this does not establish every production FastCGI/CDN/alias setup; hosting documentation requires an outside-root directory.
+- Ruling: keep scoped Plugin Check prefix warnings as reviewed false positives — variables execute in template function/method scope and two hooks are WooCommerce APIs — automated reviewers may require the documented explanation.
+- Ruling: record unexecuted provider, PHP 8.3+, minimum-HPOS, multisite, SMTP and human screen-reader cells explicitly — available environments/credentials do not establish those claims — merchant-specific production acceptance remains necessary.
+- Ruling: ship original code-native symbol-only branding and PHP source-check CI — meets asset/source needs without new Stitch generation or a frontend build — hosted CI itself remains unexecuted locally.
+
+- Extracted ZIP browser smoke independently passed customer submission/private photos → staff approval/receipt → confirmed manual accounting record → completion. A first smoke invocation selected the legacy fixture because its environment override was not wired; the runner was corrected and the ZIP flow rerun successfully. No ZIP pass was inferred from the legacy run.

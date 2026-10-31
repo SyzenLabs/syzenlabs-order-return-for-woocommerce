@@ -2,6 +2,9 @@
 /** Validated settings, with additive upgrade defaults. @package Syzerma */
 namespace Syzerma\Settings;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Settings {
 	public static function allowedHtml(): array {
 		return array(

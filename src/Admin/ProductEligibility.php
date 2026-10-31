@@ -2,6 +2,9 @@
 /** Native product and variation exclusions. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class ProductEligibility {
 	public function hooks(): void {
 		add_action( 'woocommerce_product_options_general_product_data', array( $this, 'field' ) );

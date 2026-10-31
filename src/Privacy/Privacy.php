@@ -2,6 +2,9 @@
 /** WordPress privacy tools, bounded terminal retention and disclosure. @package Syzerma */
 namespace Syzerma\Privacy;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Storage\ReturnRepository;
 use Syzerma\Storage\OperationStore;
 use Syzerma\Domain\ReturnQuery;

@@ -2,6 +2,9 @@
 /** Seven independently configured WC_Email instances with bounded public copy. @package Syzerma */
 namespace Syzerma\Notifications;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class ReturnEmail extends \WC_Email {
 	private $kind;
 	private $public_data       = array();

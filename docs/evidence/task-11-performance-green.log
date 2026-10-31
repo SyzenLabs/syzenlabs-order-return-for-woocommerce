@@ -1,0 +1,8 @@
+> php scripts/test.php '--filter' 'PerformanceTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:01.461, Memory: 20.00 MB
+
+OK (1 test, 5 assertions)

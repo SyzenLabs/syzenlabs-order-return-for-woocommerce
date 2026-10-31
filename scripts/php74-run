@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Official Local PHP 7.4.30 binary downloaded into the isolated test cache.
+set -euo pipefail
+test_runtime="$HOME/.cache/syzerma-order-return-tests/php74"
+exec env LD_LIBRARY_PATH="$test_runtime/shared-libs" "$test_runtime/bin/php" -n -d memory_limit=512M -d date.timezone=UTC "$@"

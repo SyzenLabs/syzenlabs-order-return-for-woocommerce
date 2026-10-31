@@ -1,0 +1,16 @@
+[
+  {
+    "server": "nginx",
+    "owner_photo": 200,
+    "anonymous_photo_denied": true,
+    "private_marker_not_exposed": true,
+    "topology": "loopback reverse proxy to isolated PHP server; private root outside document root"
+  },
+  {
+    "server": "apache",
+    "owner_photo": 200,
+    "anonymous_photo_denied": true,
+    "private_marker_not_exposed": true,
+    "topology": "loopback reverse proxy to isolated PHP server; private root outside document root"
+  }
+]

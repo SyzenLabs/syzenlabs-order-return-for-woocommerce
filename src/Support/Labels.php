@@ -2,6 +2,9 @@
 /** Stable translated business labels. @package Syzerma */
 namespace Syzerma\Support;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Labels {
 	public static function statuses(): array {
 		return array(

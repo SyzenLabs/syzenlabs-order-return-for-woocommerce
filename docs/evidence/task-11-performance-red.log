@@ -1,0 +1,18 @@
+> php scripts/test.php '--filter' 'PerformanceTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:01.118, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\PerformanceTest::test_queue_select_queries_do_not_grow_per_return_row
+Queue queries must be batched instead of one post/meta/item read per row. Actual: {"5":18,"20":63}
+Failed asserting that 63 is equal to 21 or is less than 21.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PerformanceTest.php:8
+
+FAILURES!
+Tests: 1, Assertions: 5, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

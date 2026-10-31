@@ -2,6 +2,9 @@
 /** ReturnRequest value. @package Syzerma */
 namespace Syzerma\Domain;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class ReturnRequest extends Value {
 	public function getOrderId(): int {
 		return (int) $this->get( 'order_id' ); }

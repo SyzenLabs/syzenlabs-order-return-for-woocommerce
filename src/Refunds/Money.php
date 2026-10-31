@@ -2,6 +2,9 @@
 /** Currency minor-unit arithmetic with exact proportional rounding. @package Syzerma */
 namespace Syzerma\Refunds;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Money {
 	public static function decimals( string $currency ): int {
 		if ( in_array( $currency, array( 'BIF', 'CLP', 'DJF', 'GNF', 'JPY', 'KMF', 'KRW', 'PYG', 'RWF', 'UGX', 'VND', 'VUV', 'XAF', 'XOF', 'XPF' ), true ) ) {

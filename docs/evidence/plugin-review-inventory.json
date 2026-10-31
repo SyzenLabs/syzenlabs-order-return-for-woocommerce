@@ -1,0 +1,65 @@
+{
+  "plugin": "dist/syzenlabs-order-return-for-woocommerce-1.0.0.zip",
+  "slug": "syzenlabs-order-return-for-woocommerce",
+  "slug_source": "explicit --slug",
+  "metadata": {
+    "main_plugin": "syzenlabs-order-return-for-woocommerce.php",
+    "plugin_name": "Syzenlabs Order Return for WooCommerce",
+    "readme_present": true
+  },
+  "hits": [
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 6,
+      "excerpt": "echo $data['return_id'] . \"\\n\" . $outcome . \"\\n\" . $data['status'] . \"\\n\\n\"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 7,
+      "excerpt": "foreach ( $data['items'] as $item ) { echo $item['quantity'] . ' \u00d7 ' . $item['name'] . \"\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 9,
+      "excerpt": "if ( 'approved' === $kind ) { echo $data['return_address'] . \"\\n\" . wp_strip_all_tags( str_replace( array( '</p>', '<br>', '<br />' ), \"\\n\", $data['instructions'] ) ) . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEsca"
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 10,
+      "excerpt": "if ( 'rejected' === $kind ) { echo $data['rejection_reason'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 11,
+      "excerpt": "if ( 'completed' === $kind && ! $data['refund_id'] ) { echo $data['resolution'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "ECHO_UNESCAPED",
+      "path": "templates/emails/plain/return-status.php",
+      "line": 12,
+      "excerpt": "if ( in_array( $kind, array( 'refunded', 'completed' ), true ) && $data['refund_id'] ) { echo $data['refund_amount'] . ' \u00b7 ' . $data['refund_mode'] . \"\\n\\n\"; } // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Plain text."
+    },
+    {
+      "check": "PLUGIN_ACTIVATION",
+      "path": "uninstall.php",
+      "line": 3,
+      "excerpt": "if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) { exit; }"
+    }
+  ],
+  "hosts": {
+    "fsf.org": [
+      "LICENSE.txt:5"
+    ],
+    "www.gnu.org": [
+      "LICENSE.txt:307",
+      "readme.txt:10",
+      "syzenlabs-order-return-for-woocommerce.php:13"
+    ]
+  },
+  "skipped": []
+}

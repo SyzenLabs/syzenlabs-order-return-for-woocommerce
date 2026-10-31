@@ -2,6 +2,9 @@
 /** Safe lifecycle entry points. @package Syzerma */
 namespace Syzerma;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 // phpcs:disable WordPress.DB.DirectDatabaseQuery -- Schema inspection requires uncached database metadata.
 
 final class Installer {

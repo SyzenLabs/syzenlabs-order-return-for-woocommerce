@@ -2,6 +2,9 @@
 /** Top-level native WordPress Returns navigation. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 final class Menu {
 	public function hooks(): void {
 		add_action( 'admin_menu', array( $this, 'menu' ), 5 ); }

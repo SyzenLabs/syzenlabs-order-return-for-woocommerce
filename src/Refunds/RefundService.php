@@ -2,6 +2,9 @@
 /** Explicit native refunds with a durable claim before any possible gateway call. @package Syzerma */
 namespace Syzerma\Refunds;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Domain\RefundQuote;
 use Syzerma\Domain\RefundResult;
 use Syzerma\Domain\ReturnEvent;

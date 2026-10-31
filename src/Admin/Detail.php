@@ -2,6 +2,9 @@
 /** Explicit staff view model; no domain object is passed into templates. @package Syzerma */
 namespace Syzerma\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; }
+
 use Syzerma\Storage\ReturnRepository;
 use Syzerma\Returns\Workflow;
 final class Detail {

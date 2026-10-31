@@ -1,0 +1,17 @@
+{
+    "race_submit": {
+        "returns": 1,
+        "status": "pending",
+        "wc_refunds": 0
+    },
+    "race_staff": {
+        "returns": 1,
+        "status": "approved",
+        "wc_refunds": 0
+    },
+    "race_refund": {
+        "returns": 1,
+        "status": "refunded",
+        "wc_refunds": 1
+    }
+}
