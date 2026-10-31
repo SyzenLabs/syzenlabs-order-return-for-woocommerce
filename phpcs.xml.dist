@@ -10,4 +10,5 @@
   <exclude name="Squiz.Commenting"/>
   <exclude name="Generic.Commenting.DocComment"/>
  </rule>
+ <rule ref="WordPress.WP.Capabilities"><properties><property name="custom_capabilities" type="array"><element value="manage_woocommerce"/><element value="edit_shop_order"/></property></properties></rule>
 </ruleset>

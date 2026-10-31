@@ -21,6 +21,9 @@ final class Plugin {
 			return;
 		}
 		$this->booted = true;
+		( new \Syzerma\Admin\SettingsPage() )->hooks();
+		( new \Syzerma\Admin\ProductEligibility() )->hooks();
+		( new \Syzerma\Admin\OrderPanel() )->hooks();
 		add_action( 'init', array( $this, 'init' ) );
 	}
 	public function init(): void {

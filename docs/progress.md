@@ -51,3 +51,13 @@ Task 1: complete (commits b91b779..f396313, tests: scripts/local-run composer te
 - Fixed the Task 1 fixture risk by including the actual bundled theme directory in the isolated filesystem. PHPUnit now fails on risky tests; earlier green log and completion line retain that historical risk honestly.
 - Private CPT and statuses, versioned InnoDB schema, immutable values, transaction rollback/cache cleanup, indexed item/log/operation storage, idempotency fingerprint conflicts, durable active-order claim and two-connection MySQL mutex implemented.
 - Nondefault prefix is syrt_. SQL writes fail closed when schema/transaction prerequisites are unavailable. Additional crash-recovery tests are tracked for financial Task 8.
+Task 2: complete (commits f396313..dce4a0a, tests: scripts/local-run composer test -- --filter 'PersistenceTest|ConcurrencyTest' → OK (5 tests, 29 assertions))
+
+### Task 3 evidence
+
+- RED: initial 5 settings/eligibility tests failed; separate settings-render test failed before its adapter existed.
+- GREEN: full suite 14 tests / 86 assertions; lint exit 0.
+- Inclusive 30-day boundary, missing delivery basis, ownership/status restrictions, excluded/deleted product checks, reservations and existing WC physical refunds, settings validation/default preservation, ordered reasons and escaped nonce-protected settings HTML exercised.
+- H02/H06: no delivery fallback; reasons are request-wide; safe instruction allowlist and plain address. Native product/variation exclusions and shared legacy/HPOS delivery controls registered.
+- Ruling: use an accessible one-reason-per-line textarea for add/remove/reorder — supports the required keyboard operations with no drag dependency — less visual affordance than draggable rows.
+- Browser verification of variation editing and both order editors remains in the integrated Task 11 matrix; no manual pass claimed yet.

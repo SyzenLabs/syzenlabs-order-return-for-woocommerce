@@ -228,4 +228,25 @@ final class ReturnRepository {
 			)
 		)->getItems();
 	}
+	public function reservations( \WC_Order $order ): array {
+		global $wpdb;
+		$rows    = $wpdb->get_results( $wpdb->prepare( "SELECT i.*, p.post_status, m.meta_value FROM {$wpdb->prefix}syzerma_items i JOIN {$wpdb->posts} p ON p.ID=i.return_id JOIN {$wpdb->postmeta} m ON m.post_id=p.ID AND m.meta_key='_syzerma_data' WHERE i.order_id=%d AND p.post_type='syzerma_return' AND p.post_status!='syzerma_rejected'", $order->get_id() ), ARRAY_A );
+		$refunds = array();
+		foreach ( $order->get_refunds() as $refund ) {
+			$refunds[ $refund->get_id() ] = $refund; }
+		$reserved = array();
+		foreach ( $rows as $row ) {
+			$data        = maybe_unserialize( $row['meta_value'] );
+			$represented = 0;
+			if ( ! empty( $data['refund_id'] ) && isset( $refunds[ $data['refund_id'] ] ) ) {
+				foreach ( $refunds[ $data['refund_id'] ]->get_items() as $item ) {
+					if ( (int) $item->get_meta( '_refunded_item_id' ) === (int) $row['order_item_id'] ) {
+						$represented += abs( (float) $item->get_quantity() ); }
+				}
+			}
+			$id              = (int) $row['order_item_id'];
+			$reserved[ $id ] = ( $reserved[ $id ] ?? 0 ) + max( 0, (float) $row['quantity'] - $represented );
+		}
+		return $reserved;
+	}
 }

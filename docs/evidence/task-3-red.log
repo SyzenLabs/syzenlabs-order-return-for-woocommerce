@@ -1,0 +1,47 @@
+> php scripts/test.php '--filter' 'EligibilityTest|SettingsTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFF                                                               5 / 5 (100%)
+
+Time: 00:00.017, Memory: 18.00 MB
+
+There were 5 failures:
+
+1) Syzerma\Tests\EligibilityTest::test_inclusive_window_and_missing_delivery_basis
+Required implementation is not present: Syzerma\Returns\Eligibility
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/EligibilityTest.php:8
+
+2) Syzerma\Tests\EligibilityTest::test_ownership_status_deleted_products_and_parent_exclusion
+Required implementation is not present: Syzerma\Returns\Eligibility
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/EligibilityTest.php:17
+
+3) Syzerma\Tests\EligibilityTest::test_reservations_and_linked_refunds_are_not_subtracted_twice
+Required implementation is not present: Syzerma\Returns\Eligibility
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/EligibilityTest.php:24
+
+4) Syzerma\Tests\SettingsTest::test_window_validation_does_not_destroy_existing_settings
+Required implementation is not present: Syzerma\Settings\Settings
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/SettingsTest.php:6
+
+5) Syzerma\Tests\SettingsTest::test_six_request_reasons_and_ordered_retirement
+Required implementation is not present: Syzerma\Settings\Settings
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/SettingsTest.php:15
+
+FAILURES!
+Tests: 5, Assertions: 5, Failures: 5.
+Script php scripts/test.php handling the test event returned with error code 1
