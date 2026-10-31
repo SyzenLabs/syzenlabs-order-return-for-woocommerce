@@ -150,3 +150,6 @@ Task 10: complete (commits dcf2056..aca76ae, tests: scripts/local-run composer t
 - Ruling: ship original code-native symbol-only branding and PHP source-check CI — meets asset/source needs without new Stitch generation or a frontend build — hosted CI itself remains unexecuted locally.
 
 - Extracted ZIP browser smoke independently passed customer submission/private photos → staff approval/receipt → confirmed manual accounting record → completion. A first smoke invocation selected the legacy fixture because its environment override was not wired; the runner was corrected and the ZIP flow rerun successfully. No ZIP pass was inferred from the legacy run.
+
+- H01–H10 acceptance mapping is in docs/handoff-acceptance.md. Native order/product editor adapters have service/integration coverage; exhaustive browser editing certification across both legacy/HPOS host editors is not claimed.
+Task 11: complete (commits aca76ae..d87eae2, tests: scripts/local-run composer test → OK (62 tests, 533 assertions))
