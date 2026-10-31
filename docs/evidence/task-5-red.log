@@ -1,0 +1,33 @@
+> php scripts/test.php '--filter' 'PhotoStorageTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:00.012, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Syzerma\Tests\PhotoStorageTest::test_three_supported_images_are_private_and_owner_or_staff_only
+Required implementation is not present: Syzerma\Photos\PhotoStorage
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PhotoStorageTest.php:14
+
+2) Syzerma\Tests\PhotoStorageTest::test_invalid_count_content_sizes_dimensions_and_symlink_are_rejected
+Required implementation is not present: Syzerma\Photos\PhotoStorage
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PhotoStorageTest.php:21
+
+3) Syzerma\Tests\PhotoStorageTest::test_unavailable_or_public_storage_never_falls_back_to_public_uploads
+Required implementation is not present: Syzerma\Photos\PhotoStorage
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/PhotoStorageTest.php:29
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 3.
+Script php scripts/test.php handling the test event returned with error code 1

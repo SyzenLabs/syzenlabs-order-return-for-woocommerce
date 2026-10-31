@@ -69,3 +69,13 @@ Task 3: complete (commits dce4a0a..d88cb82, tests: scripts/local-run composer te
 - GREEN: table-driven workflow suite 3 tests / 96 assertions; full suite and lint recorded under docs/evidence/task-4-*.
 - Status and event writes occur in one transaction under the order mutex, with expected-version and durable replay checks. Approval snapshots instructions/address, rejection releases physical reservations, no-refund completion consumes them, internal notes remain separate, and generic transitions reject Refunded.
 - No gateway or refund API is called by workflow transitions. Committed public events publish only after the local transaction.
+Task 4: complete (commits d88cb82..c4bce41, tests: scripts/local-run composer test -- --filter WorkflowTest → OK (3 tests, 96 assertions))
+
+### Task 5 evidence
+
+- RED: PhotoStorageTest failed three absent-implementation assertions. GREEN: 3 tests / 36 assertions; full current suite and lint logs recorded.
+- Valid JPEG/PNG/WebP are decoded/re-encoded to generated identifiers; three-file, lower-host/2 MiB, aggregate and 20-megapixel checks run server-side. SVG/script/malformed/oversized/symlink inputs rejected. Owner/staff identity checks, unavailable/public-root refusal and optional zero-photo path exercised.
+- Local private root is outside the isolated document root. No media attachments or public fallback. Streaming has private/no-store, nosniff, noindex and authenticated resource authorization.
+- Ruling: direct local filesystem access is intentional for protected evidence — WordPress FTP/remote-filesystem fallback would break the privacy/atomic-local-storage contract — documented PHPCS exception covers filesystem alternatives only.
+- Full Task 4 lint initially found a Yoda-style error after its commit; corrected it in this deliverable and reran lint. Task 4 behavior tests remained green.
+- Apache/Nginx HTTP retrieval remains a Task 11 integration matrix item; PHP authorization/storage tests are not represented as web-server verification.

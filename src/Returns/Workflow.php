@@ -121,7 +121,7 @@ final class Workflow {
 			$lock_service->release( $lock ); }
 	}
 	public function authorized( int $actor_id ): bool {
-		return $actor_id === get_current_user_id() && user_can( $actor_id, 'manage_woocommerce' ); }
+		return get_current_user_id() === $actor_id && user_can( $actor_id, 'manage_woocommerce' ); }
 	/** @return true|\WP_Error */
 	public function note( int $return_id, int $actor_id, string $note ) {
 		if ( ! $this->authorized( $actor_id ) ) {
