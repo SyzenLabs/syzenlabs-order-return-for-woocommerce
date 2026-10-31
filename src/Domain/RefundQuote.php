@@ -9,4 +9,6 @@ final class RefundQuote extends Value {
 		return $this->get( 'lines', array() ); }
 	public function getFingerprint(): string {
 		return (string) $this->get( 'fingerprint' ); }
+	public function confirmManual(): self {
+		return new self( array_merge( $this->data, array( 'manual_confirmed' => true ) ) ); }
 }

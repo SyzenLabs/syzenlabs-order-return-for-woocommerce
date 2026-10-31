@@ -1,0 +1,54 @@
+> php scripts/test.php '--filter' 'RefundTest|RefundRecoveryTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFFFF                                                              6 / 6 (100%)
+
+Time: 00:00.013, Memory: 18.00 MB
+
+There were 6 failures:
+
+1) Syzerma\Tests\RefundRecoveryTest::test_stale_preview_after_an_unrelated_wc_refund_never_calls_gateway
+Required implementation is not present: Syzerma\Refunds\RefundService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/RefundRecoveryTest.php:10
+
+2) Syzerma\Tests\RefundRecoveryTest::test_unknown_gateway_result_holds_order_and_blocks_all_retries
+Required implementation is not present: Syzerma\Refunds\RefundService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/RefundRecoveryTest.php:15
+
+3) Syzerma\Tests\RefundRecoveryTest::test_confirmed_payment_with_local_finalization_failure_is_linked_without_new_payment
+Required implementation is not present: Syzerma\Refunds\RefundService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/RefundRecoveryTest.php:23
+
+4) Syzerma\Tests\RefundTest::test_historical_partial_money_tax_and_currency_limits
+Required implementation is not present: Syzerma\Refunds\RefundCalculator
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/RefundTest.php:11
+
+5) Syzerma\Tests\RefundTest::test_native_manual_refund_requires_confirmation_and_replays_without_restocking_twice
+Required implementation is not present: Syzerma\Refunds\RefundService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/RefundTest.php:20
+
+6) Syzerma\Tests\RefundTest::test_gateway_refund_is_explicit_once_and_identity_precedes_first_save
+Required implementation is not present: Syzerma\Refunds\RefundService
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/RefundTest.php:28
+
+FAILURES!
+Tests: 6, Assertions: 6, Failures: 6.
+Script php scripts/test.php handling the test event returned with error code 1

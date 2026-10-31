@@ -259,4 +259,18 @@ final class ReturnRepository {
 		}
 		return $reserved;
 	}
+	public function recordRefundedTotals( int $id, array $lines ): void {
+		global $wpdb;
+		foreach ( $lines as $item_id => $line ) {
+			Database::check(
+				$wpdb->update(
+					$wpdb->prefix . 'syzerma_items',
+					array( 'refunded_total' => $line['refund_total'] ),
+					array(
+						'return_id'     => $id,
+						'order_item_id' => $item_id,
+					)
+				)
+			); }
+	}
 }

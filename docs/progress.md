@@ -98,3 +98,16 @@ Task 6: complete (commits c8e2011..d5379cf, tests: scripts/local-run composer te
 - Staff/anonymous/customer permissions, private-note visibility, CRUD order edit links, mixed-state bulk outcomes, stale versions, rejection reason, refund exclusion, bounded pagination/status/order/search/sort behavior tested.
 - Actual browser at 390px: native collapsed WordPress navigation, queue/detail fit the viewport; private note, approve and receive succeeded; customer saw approved instructions and no staff note. No page JavaScript errors.
 - Queue uses request snapshots and performs no per-row WooCommerce order reads. Detail resolves the order through WooCommerce CRUD. Order panels show zero/one/multiple stored returns.
+Task 7: complete (commits d5379cf..1c90576, tests: scripts/local-run composer test -- --filter AdminQueueTest → OK (3 tests, 24 assertions))
+
+### Task 8 evidence
+
+- RED: six initial refund/recovery assertions failed before financial services existed. Additional stale-operation and deleted-confirmed-refund repair assertions failed before those paths were implemented.
+- GREEN: refund suites 11 tests / 88 assertions; complete suite 38 tests / 362 assertions; lint exit 0. All logs are in docs/evidence/task-8-*.
+- Historical discounted totals, multiple/zero tax-rate IDs, partial monetary refunds, changed/deleted products, zero/three-decimal currencies, amount-only external refunds, unsupported gateways, manual confirmation, replay, one-time stock restoration, stale preview, timeout, local finalization failure and deleted-record repair exercised.
+- Browser: server preview → deterministic native test-gateway refund → explicit completion, 390px confirmation, no JavaScript errors. Isolated gateway recorded exactly one call. This is not payment-provider sandbox evidence.
+- Financial operation identity is durable before native processing. Gateway/manual modes are separate. Uncertain outcomes retain the order claim; stale financial claims become uncertain, and interrupted nonfinancial claims recover only after exclusive-lock/atomic-outcome verification. Reconciliation validates order, currency, lines, quantities, tax and actual mode; it sends no payment and performs no restock.
+- Ruling: also attach identity at woocommerce_before_order_refund_object_save — inspected native calculation routines save before woocommerce_create_refund — adds an earlier identity hook so crash recovery can find the first persisted record.
+- Ruling: classify gateway errors after a possible native attempt as uncertain — WC collapses provider errors and exceptions into a generic WP_Error — confirmed declines may require additional staff reconciliation, but ambiguous payments cannot be retried automatically.
+- Ruling: repair a deleted confirmed financial link through an audited existing-record reconciliation while preserving business status — generic backward status transitions remain forbidden — replacement records require explicit verified financial confirmation.
+- Provider credentials/sandbox are unavailable; no real provider integration pass is claimed. Plugin locks cannot serialize unrelated WC/plugin/gateway writers; fresh preview checks and merchant review remain necessary.

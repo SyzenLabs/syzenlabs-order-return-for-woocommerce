@@ -15,7 +15,7 @@ final class Installer {
 	}
 	public static function upgrade(): void {
 		\Syzerma\Storage\ReturnRepository::register();
-		if ( '1' === get_option( 'syzerma_schema_version' ) && self::ready() ) {
+		if ( '2' === get_option( 'syzerma_schema_version' ) && self::ready() ) {
 			return; }
 		global $wpdb;
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -74,7 +74,8 @@ final class Installer {
                 UNIQUE KEY command_key (idempotency_key),
                 UNIQUE KEY active_order (active_order_key),
                 KEY return_operation (return_id,id),
-                KEY state_updated (state,updated_at)
+                KEY state_updated (state,updated_at),
+                KEY wc_refund_id (wc_refund_id)
             ) ENGINE=InnoDB {$collate};",
 		);
 		$failed  = false;
@@ -100,7 +101,7 @@ final class Installer {
 		}
 		delete_option( 'syzerma_schema_error' );
 		add_option( 'syzerma_settings', array() );
-		update_option( 'syzerma_schema_version', '1' );
+		update_option( 'syzerma_schema_version', '2' );
 	}
 	public static function enginesReady(): bool {
 		global $wpdb;
@@ -112,7 +113,7 @@ final class Installer {
 		return true;
 	}
 	public static function ready(): bool {
-		return '1' === get_option( 'syzerma_schema_version' ) && ! get_option( 'syzerma_schema_error' ) && self::enginesReady();
+		return '2' === get_option( 'syzerma_schema_version' ) && ! get_option( 'syzerma_schema_error' ) && self::enginesReady();
 	}
 
 	public static function deactivate(): void {

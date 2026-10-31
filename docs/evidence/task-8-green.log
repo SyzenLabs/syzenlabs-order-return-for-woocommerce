@@ -1,0 +1,8 @@
+> php scripts/test.php '--filter' 'RefundTest|RefundRecoveryTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+...........                                                       11 / 11 (100%)
+
+Time: 00:09.633, Memory: 22.00 MB
+
+OK (11 tests, 88 assertions)

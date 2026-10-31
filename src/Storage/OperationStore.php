@@ -12,7 +12,8 @@ final class OperationStore {
 		if ( ! \Syzerma\Installer::ready() || ! preg_match( '/^[A-Za-z0-9_-]{8,128}$/D', $key ) || ! in_array( $kind, array( 'submit', 'workflow', 'refund', 'notification' ), true ) ) {
 			return new \WP_Error( 'operation', __( 'Invalid operation or unavailable storage.', 'syzenlabs-order-return-for-woocommerce' ) ); }
 		$fingerprint = hash( 'sha256', wp_json_encode( $payload ) );
-		$existing    = $this->byKey( $key );
+		$this->recoverStale( $order_id );
+		$existing = $this->byKey( $key );
 		if ( $existing ) {
 			if ( $existing->get( 'fingerprint' ) !== $fingerprint || (int) $existing->get( 'order_id' ) !== $order_id || $existing->get( 'kind' ) !== $kind ) {
 				return new \WP_Error( 'replay_conflict', __( 'This command key was already used for a different action.', 'syzenlabs-order-return-for-woocommerce' ) ); }
@@ -56,7 +57,7 @@ final class OperationStore {
 	}
 	public function finish( int $id, string $state, array $result ): void {
 		global $wpdb;
-		if ( ! in_array( $state, array( 'running', 'succeeded', 'failed', 'uncertain' ), true ) || strlen( wp_json_encode( $result ) ) > 12000 ) {
+		if ( ! in_array( $state, array( 'running', 'succeeded', 'failed', 'uncertain' ), true ) || strlen( wp_json_encode( $result ) ) > 65535 ) {
 			throw new \InvalidArgumentException( 'operation_result' ); }
 		$data = array(
 			'state'        => $state,
@@ -71,6 +72,50 @@ final class OperationStore {
 	}
 	public function active( int $order_id ): ?Operation {
 		global $wpdb;
+		$this->recoverStale( $order_id );
 		return $this->value( $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_operations WHERE active_order_key=%s", (string) $order_id ), ARRAY_A ) );
+	}
+	public function hold( int $id, string $reason ): void {
+		global $wpdb;
+		$op = $this->find( $id );
+		if ( ! $op ) {
+			return; }
+		$payload                  = $op->getResult();
+		$payload['review_reason'] = $reason;
+		$old                      = $wpdb->suppress_errors( true );
+		$wpdb->update(
+			$wpdb->prefix . 'syzerma_operations',
+			array(
+				'state'            => 'uncertain',
+				'active_order_key' => (string) $op->get( 'order_id' ),
+				'result'           => wp_json_encode( $payload ),
+				'updated_at'       => gmdate( 'Y-m-d H:i:s' ),
+			),
+			array( 'id' => $id )
+		);
+		$wpdb->suppress_errors( $old );
+		if ( ! empty( $payload['return_id'] ) ) {
+			update_post_meta( (int) $payload['return_id'], '_syzerma_external_refund_review', time() ); }
+	}
+	private function recoverStale( int $order_id ): void {
+		global $wpdb;
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_operations WHERE active_order_key=%s AND state='running' AND updated_at < %s", (string) $order_id, gmdate( 'Y-m-d H:i:s', time() - 5 * MINUTE_IN_SECONDS ) ), ARRAY_A );
+		if ( ! $row ) {
+			return; }
+		$locks = new OrderLock();
+		$lock  = $locks->acquire( $order_id );
+		if ( is_wp_error( $lock ) ) {
+			return; }
+		try {
+			if ( 'refund' === $row['kind'] ) {
+				$this->hold( (int) $row['id'], 'stale_financial_operation' );
+				return; }
+			$payload = (array) json_decode( $row['result'], true );
+			// A completed nonfinancial command and its outcome share one InnoDB commit.
+			// A missing outcome plus exclusive connection lock proves its transaction ended without committing.
+			if ( empty( $payload['return_id'] ) && in_array( $row['kind'], array( 'submit', 'workflow' ), true ) && \Syzerma\Installer::ready() ) {
+				$this->finish( (int) $row['id'], 'failed', array( 'error' => 'interrupted_before_atomic_commit' ) ); }
+		} finally {
+			$locks->release( $lock ); }
 	}
 }

@@ -1,0 +1,8 @@
+> php scripts/test.php
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+......................................                            38 / 38 (100%)
+
+Time: 00:41.320, Memory: 162.00 MB
+
+OK (38 tests, 362 assertions)
