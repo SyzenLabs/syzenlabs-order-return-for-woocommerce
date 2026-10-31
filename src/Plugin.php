@@ -21,6 +21,7 @@ final class Plugin {
 			return;
 		}
 		$this->booted = true;
+		( new \Syzerma\Notifications\Notifications() )->hooks();
 		( new \Syzerma\Admin\RefundPanel() )->hooks();
 		( new \Syzerma\Refunds\Reconciler() )->hooks();
 		( new \Syzerma\Admin\Menu() )->hooks();

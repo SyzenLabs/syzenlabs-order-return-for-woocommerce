@@ -273,4 +273,9 @@ final class ReturnRepository {
 				)
 			); }
 	}
+	public function event( int $id ): ?array {
+		global $wpdb;
+		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_log WHERE id=%d", $id ), ARRAY_A );
+		return $row ? $row : null;
+	}
 }

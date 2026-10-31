@@ -111,3 +111,13 @@ Task 7: complete (commits d5379cf..1c90576, tests: scripts/local-run composer te
 - Ruling: classify gateway errors after a possible native attempt as uncertain — WC collapses provider errors and exceptions into a generic WP_Error — confirmed declines may require additional staff reconciliation, but ambiguous payments cannot be retried automatically.
 - Ruling: repair a deleted confirmed financial link through an audited existing-record reconciliation while preserving business status — generic backward status transitions remain forbidden — replacement records require explicit verified financial confirmation.
 - Provider credentials/sandbox are unavailable; no real provider integration pass is claimed. Plugin locks cannot serialize unrelated WC/plugin/gateway writers; fresh preview checks and merchant review remain necessary.
+Task 8: complete (commits 1c90576..79459e9, tests: scripts/local-run composer test -- --filter 'RefundTest|RefundRecoveryTest' → OK (11 tests, 88 assertions))
+
+### Task 9 evidence
+
+- RED: four initial notification tests failed before implementation; a deterministic claim-race test reproduced two sends before insertion ownership was enforced.
+- GREEN: notification suite 6 tests / 58 assertions; prior complete suite 43 tests / 412 assertions; lint exit 0. The extra configuration/variant test was added after that full run and passes in the filtered suite.
+- Seven WC email configurations, merchant/current-owner recipients, subject/heading/body placeholders, HTML/plain rendering, approval/rejection instructions, gateway/manual and refunded/no-refund completion wording, disabled/failed outcomes and normal replay claims exercised.
+- Persisted delivery claims now distinguish the inserting worker from a replaying worker, closing the check/insert race. Delivery problems cannot roll back committed returns or payments. Resends use separate persisted keys and an internal audit entry.
+- Browser: the native WooCommerce email editor saved subject/body at 390px with no document overflow or JavaScript errors. Override and native-refund-email interactions documented in docs/email-overrides.md.
+- Ruling: instantiate one reusable WC_Email subclass seven times — preserves separate IDs/settings/recipients and both formats while centralizing safe public rendering — per-type behavior is maintained in a bounded kind map rather than seven nearly identical classes.

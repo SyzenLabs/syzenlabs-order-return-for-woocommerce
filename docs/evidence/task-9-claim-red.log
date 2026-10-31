@@ -1,0 +1,18 @@
+> php scripts/test.php '--filter' 'test_a_concurrent_winner'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.710, Memory: 22.00 MB
+
+There was 1 failure:
+
+1) Syzerma\Tests\NotificationTest::test_a_concurrent_winner_of_the_delivery_claim_is_not_sent_twice
+Only customer acknowledgement may send; another worker already owns the merchant delivery claim.
+Failed asserting that actual size 2 matches expected size 1.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/NotificationTest.php:37
+
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1.
+Script php scripts/test.php handling the test event returned with error code 1

@@ -38,7 +38,7 @@ final class OperationStore {
 		$wpdb->suppress_errors( $old );
 		if ( false === $ok ) {
 			return new \WP_Error( 'operation_busy', __( 'This order has an active or unresolved operation. Staff must review its operation history.', 'syzenlabs-order-return-for-woocommerce' ) ); }
-		return $this->find( (int) $wpdb->insert_id );
+		return $this->value( $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_operations WHERE id=%d", (int) $wpdb->insert_id ), ARRAY_A ), true );
 	}
 	public function find( int $id ): ?Operation {
 		global $wpdb;
@@ -49,10 +49,11 @@ final class OperationStore {
 		global $wpdb;
 		return $this->value( $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$wpdb->prefix}syzerma_operations WHERE idempotency_key=%s", $key ), ARRAY_A ) );
 	}
-	private function value( $row ): ?Operation {
+	private function value( $row, bool $claimed = false ): ?Operation {
 		if ( ! $row ) {
 			return null; }
-		$row['result'] = (array) json_decode( $row['result'], true );
+		$row['claimed'] = $claimed;
+		$row['result']  = (array) json_decode( $row['result'], true );
 		return new Operation( $row );
 	}
 	public function finish( int $id, string $state, array $result ): void {
@@ -117,5 +118,12 @@ final class OperationStore {
 				$this->finish( (int) $row['id'], 'failed', array( 'error' => 'interrupted_before_atomic_commit' ) ); }
 		} finally {
 			$locks->release( $lock ); }
+	}
+	public function forReturn( int $id, string $kind = '' ): array {
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id,state,result,created_at,updated_at FROM {$wpdb->prefix}syzerma_operations WHERE return_id=%d AND (%s='' OR kind=%s) ORDER BY id DESC LIMIT 100", $id, $kind, $kind ), ARRAY_A );
+		foreach ( $rows as &$row ) {
+						$row['result'] = (array) json_decode( $row['result'], true ); }
+		return $rows;
 	}
 }

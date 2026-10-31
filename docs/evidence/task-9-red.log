@@ -1,0 +1,40 @@
+> php scripts/test.php '--filter' 'NotificationTest'
+PHPUnit 9.6.38 by Sebastian Bergmann and contributors.
+
+FFFF                                                                4 / 4 (100%)
+
+Time: 00:00.017, Memory: 18.00 MB
+
+There were 4 failures:
+
+1) Syzerma\Tests\NotificationTest::test_submitted_sends_two_messages_once_and_excludes_private_content
+Required implementation is not present: Syzerma\Notifications\Notifications
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/NotificationTest.php:11
+
+2) Syzerma\Tests\NotificationTest::test_all_customer_status_messages_html_plain_and_resolution_variants
+Required implementation is not present: Syzerma\Notifications\ReturnEmail
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/NotificationTest.php:16
+
+3) Syzerma\Tests\NotificationTest::test_disabled_and_failed_delivery_are_persisted_without_rolling_back_return
+Required implementation is not present: Syzerma\Notifications\Notifications
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/NotificationTest.php:23
+
+4) Syzerma\Tests\NotificationTest::test_settings_bound_copy_and_allowlist_placeholders
+Required implementation is not present: Syzerma\Notifications\ReturnEmail
+Failed asserting that false is true.
+
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Fixtures/TestCase.php:11
+/home/sam/Local Sites/mywp/app/public/wp-content/plugins/syzenlabs-order-return-for-woocommerce/tests/Integration/NotificationTest.php:27
+
+FAILURES!
+Tests: 4, Assertions: 4, Failures: 4.
+Script php scripts/test.php handling the test event returned with error code 1
