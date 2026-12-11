@@ -1,5 +1,7 @@
 # Executed release matrix
 
+> This is the historical 31 October release matrix. Current React admin, cleanup and extracted-package verification is recorded in [admin/verification.md](admin/verification.md). Staff browser scenarios now live in `tests/Browser/`; retained Python scripts cover customer/native WooCommerce and concurrency scenarios.
+
 Check date: 2026-10-31. All data mutations occurred in `syzerma_test_{legacy,hpos,minimum,zip}`, prefix `syrt_`, isolated WordPress roots and separately owned private directories. The existing LocalWP site's orders, customers, refunds, options and plugin activation state were not test fixtures. Local services were started; no production database was copied. Browser mail is intercepted; test async Action Scheduler runners are disabled.
 
 ## Runtime and automated coverage

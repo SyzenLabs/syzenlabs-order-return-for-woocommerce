@@ -1,0 +1,48 @@
+{
+  "name": "syzenlabs-order-return-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "overrides": {
+    "serialize-javascript": "^7.1.3"
+  },
+  "scripts": {
+    "dev": "wp-scripts start --config webpack.config.cjs",
+    "build": "wp-scripts build --config webpack.config.cjs",
+    "postbuild": "node scripts/admin-licenses.cjs",
+    "test:browser": "php scripts/admin-browser-fixtures.php && playwright test",
+    "package": "npm run build && python3 scripts/build-zip.py",
+    "test:browser:zip": "SYZERMA_TEST_MODE=zip php scripts/admin-browser-fixtures.php && SYZERMA_BROWSER_MODE=zip playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-switch": "^1.2.6",
+    "@tanstack/react-query": "^5.90.0",
+    "@tiptap/react": "^3.33.0",
+    "@tiptap/starter-kit": "^3.33.0",
+    "@wordpress/i18n": "^7.1.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "motion": "^12.23.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.9.0",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@wordpress/scripts": "^37.1.0",
+    "postcss": "^8.5.32",
+    "postcss-prefix-selector": "^2.2.1",
+    "tailwindcss": "^4.1.0"
+  }
+}

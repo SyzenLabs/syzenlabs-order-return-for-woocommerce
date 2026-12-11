@@ -1,5 +1,7 @@
 # Syzenlabs Order Return for WooCommerce — Free Version Implementation Plan
 
+> Staff-admin visual and rendering guidance in this October document was superseded by the React workspace on 7 November 2026. Use [current admin development](admin/react-workspace.md) and [current verification](admin/verification.md). Customer, workflow and financial requirements remain reference material.
+
 > **For agentic workers:** Use `superpowers:executing-plans` to implement this plan task by task. Steps use checkboxes for tracking. This document authorizes no implementation, publishing, messaging, or repository changes by itself.
 
 **Goal:** Build a complete, self-hosted free WooCommerce returns plugin with customer requests, merchant review, status tracking, photo evidence, notifications, and native WooCommerce refunds.

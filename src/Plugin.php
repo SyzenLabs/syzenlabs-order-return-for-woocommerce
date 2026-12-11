@@ -32,6 +32,7 @@ final class Plugin {
 		( new \Syzerma\Refunds\Reconciler() )->hooks();
 		( new \Syzerma\Admin\Menu() )->hooks();
 		( new \Syzerma\Admin\Actions() )->hooks();
+		( new \Syzerma\Admin\Rest() )->hooks();
 		( new \Syzerma\Support\Assets() )->hooks();
 		( new \Syzerma\Frontend\AccountEndpoint() )->hooks();
 		( new \Syzerma\Frontend\OrderAction() )->hooks();

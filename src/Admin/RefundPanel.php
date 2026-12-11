@@ -12,7 +12,7 @@ use Syzerma\Refunds\Reconciler;
 use Syzerma\Support\Labels;
 final class RefundPanel {
 	public function hooks(): void {
-		add_action( 'syzerma_staff_refund_panel', array( $this, 'render' ) );
+		add_action( 'syzerma_staff_refund_panel', array( $this, 'render' ), 10, 2 );
 		add_action( 'admin_post_syzerma_refund', array( $this, 'handle' ) );
 		add_action( 'admin_post_syzerma_reconcile', array( $this, 'reconcile' ) ); }
 	private function requestFromPost() {
@@ -64,7 +64,7 @@ final class RefundPanel {
 		$result = ( new RefundService() )->execute( $request->getId(), $quote, $mode, $restock, get_current_user_id(), $key );
 		( new Actions() )->finish( is_wp_error( $result ) ? $result->get_error_message() : ( 'manual' === $mode ? __( 'The externally paid refund was recorded in WooCommerce.', 'syzenlabs-order-return-for-woocommerce' ) : __( 'The gateway refund was confirmed and linked.', 'syzenlabs-order-return-for-woocommerce' ) ), $request->getId() );
 	}
-	public function render( array $view ): void {
+	public function render( array $view, ?string $preview_token = null ): void {
 		if ( ! current_user_can( 'edit_shop_order', $view['order_id'] ) ) {
 			return; }
 		if ( $view['operation'] && 'refund' === $view['operation']['kind'] ) {
@@ -74,7 +74,7 @@ final class RefundPanel {
 			return; }
 		$request       = ( new ReturnRepository() )->find( $view['id'] );
 		$quote         = ( new RefundCalculator() )->quote( $request, array() );
-		$preview_token = isset( $_GET['preview'] ) ? sanitize_key( wp_unslash( $_GET['preview'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only, user-bound transient plus staff order permission.
+		$preview_token = null !== $preview_token ? sanitize_key( $preview_token ) : ( isset( $_GET['preview'] ) ? sanitize_key( wp_unslash( $_GET['preview'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only, user-bound transient plus staff order permission.
 		$preview       = $preview_token ? get_transient( 'syzerma_quote_' . get_current_user_id() . '_' . $preview_token ) : false;
 		if ( $preview && (int) $preview['return_id'] !== $view['id'] ) {
 			$preview = false; }

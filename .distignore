@@ -14,3 +14,14 @@ phpcs.xml.dist
 .gitignore
 .distignore
 README.md
+admin/
+node_modules/
+package.json
+package-lock.json
+webpack.config.cjs
+postcss.config.cjs
+jsconfig.json
+components.json
+playwright.config.cjs
+test-results/
+playwright-report/

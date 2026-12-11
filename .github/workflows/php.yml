@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        php: ['7.4', '8.2']
+        php: ['7.4', '8.2', '8.3', '8.4']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -15,5 +15,7 @@ jobs:
           extensions: dom, mbstring, mysqli, gd
       - run: composer install --no-interaction --prefer-dist
       - run: composer lint
-      - run: composer audit --locked
+      - name: Audit locked dependencies
+        if: matrix.php == '8.2'
+        run: composer audit --locked
 # Database/browser integration uses disposable LocalWP sites; see docs/test-matrix.md.

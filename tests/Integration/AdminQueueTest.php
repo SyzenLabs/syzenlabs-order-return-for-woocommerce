@@ -2,7 +2,6 @@
 namespace Syzerma\Tests;
 use Syzerma\Admin\Actions;
 use Syzerma\Admin\Detail;
-use Syzerma\Admin\Queue;
 class AdminQueueTest extends TestCase {
  public function test_staff_detail_preserves_private_notes_and_refuses_customers():void {
   $this->requireClass(Detail::class);$r=$this->request();(new \Syzerma\Returns\Workflow())->note($r->getId(),1,'STAFF ONLY');
@@ -20,12 +19,14 @@ class AdminQueueTest extends TestCase {
   $this->assertInstanceOf(\WP_Error::class,$actions->command(array('return_id'=>$a->getId(),'target'=>'received','version'=>1,'nonce'=>wp_create_nonce('syzerma_action_'.$a->getId().'_received')),1));
  }
  public function test_staff_queue_is_bounded_filtered_sorted_and_search_is_literal():void {
-  $this->requireClass(Queue::class);require_once ABSPATH.'wp-admin/includes/class-wp-screen.php';require_once ABSPATH.'wp-admin/includes/screen.php';set_current_screen('toplevel_page_syzerma-returns');require_once ABSPATH.'wp-admin/includes/template.php';
+  do_action('rest_api_init');
+  $get=static function(array $filters) { $request=new \WP_REST_Request('GET','/syzerma/v1/admin/returns'); $request->set_query_params($filters); return rest_get_server()->dispatch($request); };
   $order=$this->order();$a=$this->request($order);$b=$this->request($order);$c=$this->request($order);$repo=new \Syzerma\Storage\ReturnRepository();$repo->update($b,array('status'=>'approved'));
-  $queue=new Queue();$page=$queue->page(array('order_id'=>$order->get_id(),'per_page'=>2,'orderby'=>'ID','order'=>'ASC'));
-  $this->assertCount(2,$page->getItems());$this->assertSame(3,$page->getTotal());$this->assertSame($a->getId(),$page->getItems()[0]->getId());
-  $this->assertSame(1,$queue->page(array('order_id'=>$order->get_id(),'status'=>'approved'))->getTotal());
-  $this->assertSame(0,$queue->page(array('search'=>"%' OR 1=1 --"))->getTotal());
-  wp_set_current_user($order->get_customer_id());$this->assertInstanceOf(\WP_Error::class,$queue->page(array()));
+  $response=$get(array('order_id'=>$order->get_id(),'per_page'=>2,'orderby'=>'ID','order'=>'ASC'));
+  $this->assertSame(200,$response->get_status());$page=$response->get_data();
+  $this->assertCount(2,$page['items']);$this->assertSame(3,$page['total']);$this->assertSame($a->getId(),$page['items'][0]['id']);
+  $this->assertSame(1,$get(array('order_id'=>$order->get_id(),'status'=>'approved'))->get_data()['total']);
+  $this->assertSame(0,$get(array('search'=>"%' OR 1=1 --"))->get_data()['total']);
+  wp_set_current_user($order->get_customer_id());$this->assertContains($get(array())->get_status(),array(401,403));
  }
 }

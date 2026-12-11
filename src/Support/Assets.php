@@ -14,7 +14,24 @@ final class Assets {
 			$this->enqueue( 'frontend' ); } }
 	public function admin( string $hook ): void {
 		if ( false !== strpos( $hook, 'syzerma' ) ) {
-			$this->enqueue( 'admin' ); } }
+			if ( \Syzerma\Admin\App::available() ) {
+				$asset = require SYZERMA_DIR . 'assets/build/admin.asset.php';
+				wp_enqueue_style( 'syzerma-react-admin', plugins_url( 'assets/build/admin.css', SYZERMA_FILE ), array(), (string) filemtime( SYZERMA_DIR . 'assets/build/admin.css' ) );
+				wp_style_add_data( 'syzerma-react-admin', 'rtl', 'replace' );
+				wp_enqueue_script( 'syzerma-react-admin', plugins_url( 'assets/build/admin.js', SYZERMA_FILE ), $asset['dependencies'], $asset['version'], true );
+				wp_localize_script(
+					'syzerma-react-admin',
+					'syzermaAdmin',
+					array(
+						'restUrl' => esc_url_raw( rest_url( 'syzerma/v1/admin/' ) ),
+						'nonce'   => wp_create_nonce( 'wp_rest' ),
+						'version' => SYZERMA_VERSION,
+					)
+				);
+				wp_set_script_translations( 'syzerma-react-admin', 'syzenlabs-order-return-for-woocommerce', SYZERMA_DIR . 'languages' );
+				return;
+			}
+		} }
 	private function enqueue( string $context ): void {
 		wp_enqueue_style( 'syzerma-' . $context, plugins_url( 'assets/css/' . $context . '.css', SYZERMA_FILE ), array(), SYZERMA_VERSION );
 		wp_enqueue_script( 'syzerma-shared', plugins_url( 'assets/js/shared.js', SYZERMA_FILE ), array(), SYZERMA_VERSION, true );

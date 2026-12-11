@@ -1,10 +1,14 @@
-# Current design references
+# Design reference index
+
+The **current staff admin** is the React workspace documented in [React admin development](../admin/react-workspace.md), with tokens in `admin/src/styles.css` and screenshots under `docs/admin/screenshots/`. The staff, settings and integration admin prototypes below are historical references. Their visual layouts and blue admin palette were superseded on 7 November 2026.
+
+The customer-portal references still describe the customer-facing experience. Original workflow and financial requirements remain useful background; use the current implementation and tests for staff interactions.
 
 Downloaded from [Stitch project 8776734224410825316](https://stitch.withgoogle.com/projects/8776734224410825316) on 31 October 2026.
 
 Start with the [implementation plan](../2026-10-30-free-version-implementation-plan.md) and [design-to-implementation handoff](../2026-10-31-design-implementation-handoff.md). **The plan and handoff corrections take precedence over prototype behavior.** Remaining export defects are recorded there.
 
-[Visual launcher](index.html) · [Manifest and checksums](manifest.json) · [Canonical tokens](DESIGN.md) · [Verification](verification/README.md)
+[Historical visual launcher](index.html) · [Original manifest and checksums](manifest.json) · [Customer / historical prototype tokens](DESIGN.md) · [Original prototype verification](verification/README.md)
 
 | Selected workspace | HTML | Screenshot | Plan tasks |
 |---|---|---|---|

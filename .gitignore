@@ -3,3 +3,6 @@
 /.phpunit.result.cache
 /dist/
 /tests/.runtime/
+/node_modules/
+/test-results/
+/playwright-report/

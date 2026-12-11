@@ -15,6 +15,10 @@ final class OrderPanel {
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
 			return; }
 		$date = (int) $order->get_meta( '_syzerma_delivered_at' );
+		if ( ! $date && 'delivered' !== ( new \Syzerma\Settings\Settings() )->get()['basis'] ) {
+			do_action( 'syzerma_order_returns_panel', $order );
+			return;
+		}
 		wp_nonce_field( 'syzerma_delivery_' . $order->get_id(), 'syzerma_delivery_nonce' );
 		echo '<p class="form-field form-field-wide"><label for="syzerma-delivered">' . esc_html__( 'Recorded delivery date', 'syzenlabs-order-return-for-woocommerce' ) . '</label><input type="datetime-local" id="syzerma-delivered" name="syzerma_delivered" value="' . esc_attr( $date ? wp_date( 'Y-m-d\TH:i', $date ) : '' ) . '"><span class="description">' . esc_html__( 'Use the store timezone. Leave blank if delivery is unknown.', 'syzenlabs-order-return-for-woocommerce' ) . '</span></p>';
 		do_action( 'syzerma_order_returns_panel', $order );

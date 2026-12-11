@@ -64,11 +64,4 @@ final class Detail {
 		) : null;
 		return $view;
 	}
-	public function render( int $id ): void {
-		$view = $this->view( $id, get_current_user_id() );
-		if ( is_wp_error( $view ) ) {
-			echo '<div class="notice notice-error"><p>' . esc_html( $view->get_error_message() ) . '</p></div>';
-			return; }
-		require SYZERMA_DIR . 'templates/admin/return-detail.php';
-	}
 }

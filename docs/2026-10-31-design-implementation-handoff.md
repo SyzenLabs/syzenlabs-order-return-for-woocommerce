@@ -1,5 +1,7 @@
 # Design-to-implementation handoff
 
+> Staff-admin visual and rendering guidance in this October document was superseded by the React workspace on 7 November 2026. Use [current admin development](admin/react-workspace.md) and [current verification](admin/verification.md). Customer, workflow and financial requirements remain reference material.
+
 Date: 2026-10-31. Product: **Syzenlabs Order Return for WooCommerce**.
 
 The design exports are downloaded and organized for implementation in the next session. **They are visual references with known defects, not a complete approved behavioral specification.** No plugin code has been implemented. Preparing this handoff does not mark implementation tasks complete.

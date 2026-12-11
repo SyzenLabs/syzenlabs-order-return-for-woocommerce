@@ -2,7 +2,7 @@
 namespace Syzerma\Tests;
 class CompatibilityTest extends TestCase {
  public function test_direct_runtime_php_requests_exit_without_bootstrapping_wordpress():void {
-  foreach(array('src/Admin/Queue.php','src/Notifications/ReturnEmail.php','src/Domain/CreateReturn.php') as $file){$output=array();exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__,2).'/'.$file).' 2>&1',$output,$code);$this->assertSame(0,$code,$file.': '.implode("\n",$output));$this->assertSame(array(),$output);}
+  foreach(array('src/Admin/App.php','src/Notifications/ReturnEmail.php','src/Domain/CreateReturn.php') as $file){$output=array();exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg(dirname(__DIR__,2).'/'.$file).' 2>&1',$output,$code);$this->assertSame(0,$code,$file.': '.implode("\n",$output));$this->assertSame(array(),$output);}
  }
  public function test_real_variation_and_parent_exclusions_and_historical_deleted_product_refund_quote():void {
   delete_option('syzerma_settings');$existing=$this->order();$parent=new \WC_Product_Variable();$parent->set_name('Variable linen shirt');$parent->save();$variation=new \WC_Product_Variation();$variation->set_parent_id($parent->get_id());$variation->set_regular_price(30);$variation->set_attributes(array('size'=>'M'));$variation->save();

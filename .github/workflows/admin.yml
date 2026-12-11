@@ -1,0 +1,17 @@
+name: React admin build
+on: [push, pull_request]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=moderate
+      - name: Check committed distribution assets
+        run: test -z "$(git status --porcelain --untracked-files=all -- assets/build assets/licenses)"

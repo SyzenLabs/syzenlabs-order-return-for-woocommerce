@@ -13,7 +13,7 @@ Self-hosted customer return requests, private evidence, merchant review and expl
 
 == Description ==
 
-Syzenlabs Order Return for WooCommerce adds a logged-in customer return portal and a native WordPress Returns workspace.
+Syzenlabs Order Return for WooCommerce adds a logged-in customer return portal and a React Returns workspace inside WordPress.
 
 Free features:
 
@@ -31,13 +31,13 @@ Free features:
 
 Requires WooCommerce 8.0 or later. Supports legacy orders and HPOS without synchronization. The portal uses the WooCommerce My Account shortcode; custom account applications need their own integration. Guest requests use the store's support channel. Customer quantity-level partial returns, exchanges, credits, shipping labels and tracking integrations are outside this Free release.
 
-No license, SaaS account, telemetry, paid API or JavaScript build step is required. Runtime assets and their readable source are included. The runtime autoloader is bundled; Composer and Node are not needed on the host.
+The installable ZIP includes prebuilt admin assets, a bundled font and library license notices. No license key, SaaS account, telemetry, paid API or JavaScript build step is required to install it. Editable JavaScript/JSX and the WordPress Scripts/webpack configuration are maintained in the development checkout. The runtime autoloader is bundled; Composer and Node are not needed on the host.
 
 == Installation ==
 
 1. Install and activate WooCommerce.
 2. Upload and activate this plugin ZIP.
-3. Open Returns → Settings & policy. Configure eligibility, reasons, instructions and the merchant return address.
+3. Open Returns, then the Settings tab inside the workspace. Configure eligibility, reasons, instructions and the merchant return address.
 4. Verify the My Account page uses WooCommerce's account shortcode. Endpoint rules are flushed only at activation/deactivation.
 5. Verify private photo storage. If needed, define SYZERMA_PRIVATE_UPLOAD_DIR in wp-config.php as a dedicated writable directory outside the actual web server document root.
 6. Configure return emails under WooCommerce → Settings → Emails. Generate and review the policy draft before publishing it.
@@ -80,7 +80,7 @@ The plugin has no returns SaaS, telemetry, CDN assets or direct external API cli
 == Screenshots ==
 
 1. Customer return request and private evidence in My Account.
-2. Native merchant queue, allowed actions and private notes.
+2. React merchant workspace, status filters, allowed actions and private notes.
 3. Explicit refund preview and reconciliation.
 4. Settings, policy draft and privacy controls.
 5. Seven configurable WooCommerce return emails.
@@ -88,4 +88,6 @@ The plugin has no returns SaaS, telemetry, CDN assets or direct external API cli
 == Changelog ==
 
 = 1.0.0 =
+* Modern JavaScript/JSX staff workspace built with React, shadcn/ui, React Router, Motion and WordPress Scripts/webpack.
+* One Returns menu entry, streamlined settings, conditional delivery-date controls and verified prebuilt distribution assets.
 * Initial Free implementation: customer returns, private evidence, merchant workflow, native refund recovery, notifications, policy drafts and privacy lifecycle.

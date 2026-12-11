@@ -9,10 +9,9 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-31T08:25:48+00:00\n"
+"POT-Creation-Date: 2026-11-07T06:21:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: syzenlabs-order-return-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: syzenlabs-order-return-for-woocommerce.php
@@ -55,14 +54,30 @@ msgid "Use the action form."
 msgstr ""
 
 #: src/Admin/Actions.php:64
+#: admin/src/pages/detail/action-dialog.jsx:41
 msgid "Return updated."
 msgstr ""
 
+#: src/Admin/App.php:16
+msgid "Returns workspace unavailable"
+msgstr ""
+
+#: src/Admin/App.php:16
+msgid "The plugin is missing required workspace files. Reinstall a complete copy of the plugin or contact your site administrator."
+msgstr ""
+
+#: src/Admin/App.php:19
+msgid "Opening your returns workspace…"
+msgstr ""
+
+#: src/Admin/App.php:19
+msgid "Enable JavaScript to use the returns workspace."
+msgstr ""
+
 #: src/Admin/Detail.php:14
-#: src/Admin/Menu.php:24
-#: src/Admin/Queue.php:27
+#: src/Admin/Menu.php:16
 #: src/Admin/RefundPanel.php:20
-#: src/Admin/SettingsPage.php:29
+#: src/Admin/SettingsPage.php:18
 #: src/Notifications/Notifications.php:145
 #: src/Refunds/Reconciler.php:24
 #: src/Returns/Workflow.php:131
@@ -76,51 +91,31 @@ msgid "Return not found."
 msgstr ""
 
 #: src/Admin/Menu.php:12
-#: src/Admin/OrderPanel.php:24
+#: src/Admin/OrderPanel.php:28
 #: src/Frontend/AccountEndpoint.php:28
-#: templates/admin/queue.php:6
-#: templates/admin/settings.php:7
+#: admin/src/main.jsx:101
+#: admin/src/main.jsx:202
+#: admin/src/pages/queue.jsx:134
 msgid "Returns"
 msgstr ""
 
-#: src/Admin/Menu.php:14
-#: templates/admin/queue.php:7
-#: templates/admin/return-detail.php:7
-msgid "All returns"
-msgstr ""
-
-#: src/Admin/Menu.php:15
-#: src/Support/Labels.php:11
-msgid "Pending"
-msgstr ""
-
-#: src/Admin/Menu.php:16
-#: src/Support/Labels.php:12
-msgid "Approved"
-msgstr ""
-
-#: src/Admin/Menu.php:17
-#: src/Support/Labels.php:16
-msgid "Completed"
-msgstr ""
-
-#: src/Admin/OrderPanel.php:19
+#: src/Admin/OrderPanel.php:23
 msgid "Recorded delivery date"
 msgstr ""
 
-#: src/Admin/OrderPanel.php:19
+#: src/Admin/OrderPanel.php:23
 msgid "Use the store timezone. Leave blank if delivery is unknown."
 msgstr ""
 
-#: src/Admin/OrderPanel.php:28
+#: src/Admin/OrderPanel.php:32
 msgid "No return requests for this order."
 msgstr ""
 
-#: src/Admin/OrderPanel.php:29
+#: src/Admin/OrderPanel.php:33
 msgid "View order returns"
 msgstr ""
 
-#: src/Admin/OrderPanel.php:41
+#: src/Admin/OrderPanel.php:45
 msgid "Enter a valid delivery date in the past or leave it blank."
 msgstr ""
 
@@ -134,41 +129,6 @@ msgstr ""
 
 #: src/Admin/ProductEligibility.php:34
 msgid "Not returnable (parent exclusion also applies)"
-msgstr ""
-
-#: src/Admin/Queue.php:33
-msgid "Return / order"
-msgstr ""
-
-#: src/Admin/Queue.php:34
-#: templates/admin/return-detail.php:48
-msgid "Customer"
-msgstr ""
-
-#: src/Admin/Queue.php:35
-#: templates/admin/return-detail.php:12
-#: templates/myaccount/return-detail.php:24
-msgid "Requested products"
-msgstr ""
-
-#: src/Admin/Queue.php:36
-#: src/Privacy/Privacy.php:72
-#: templates/admin/queue.php:12
-#: templates/emails/return-status.php:11
-msgid "Status"
-msgstr ""
-
-#: src/Admin/Queue.php:37
-msgid "Submitted"
-msgstr ""
-
-#: src/Admin/Queue.php:63
-#: templates/admin/return-detail.php:40
-msgid "Order"
-msgstr ""
-
-#: src/Admin/Queue.php:79
-msgid "No returns match these filters."
 msgstr ""
 
 #: src/Admin/RefundPanel.php:25
@@ -195,16 +155,12 @@ msgstr ""
 msgid "Reconciliation saved. No new gateway payment or restock was performed."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:15
+#: src/Admin/Rest.php:55
+msgid "Check the supplied values and try again."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:14
 msgid "Returns settings"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:18
-msgid "You cannot change return settings."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:23
-msgid "Settings saved."
 msgstr ""
 
 #: src/Frontend/AccountEndpoint.php:38
@@ -413,17 +369,18 @@ msgstr ""
 msgid "Photo is unavailable."
 msgstr ""
 
-#: src/Plugin.php:51
+#: src/Plugin.php:52
 msgid "Syzenlabs Order Return storage setup failed. Return and refund changes are disabled. Ask your administrator to check database permissions, InnoDB tables and the database error log, then reload to retry setup."
 msgstr ""
 
-#: src/Plugin.php:56
+#: src/Plugin.php:57
 msgid "Syzenlabs Order Return requires WordPress 6.5+, WooCommerce 8.0+ and PHP 7.4+."
 msgstr ""
 
 #: src/Privacy/Privacy.php:22
 #: src/Privacy/Privacy.php:28
 #: src/Privacy/Privacy.php:124
+#: admin/src/main.jsx:130
 msgid "Order returns"
 msgstr ""
 
@@ -436,12 +393,18 @@ msgid "Return ID"
 msgstr ""
 
 #: src/Privacy/Privacy.php:68
-#: templates/admin/queue.php:12
+#: admin/src/pages/queue.jsx:512
 msgid "Order ID"
 msgstr ""
 
+#: src/Privacy/Privacy.php:72
+#: templates/emails/return-status.php:11
+#: admin/src/pages/queue.jsx:353
+#: admin/src/pages/queue.jsx:420
+msgid "Status"
+msgstr ""
+
 #: src/Privacy/Privacy.php:76
-#: templates/admin/return-detail.php:16
 #: templates/emails/return-status.php:16
 #: templates/myaccount/return-detail.php:30
 msgid "Reason"
@@ -452,7 +415,7 @@ msgid "Customer notes"
 msgstr ""
 
 #: src/Privacy/Privacy.php:84
-#: templates/admin/return-detail.php:28
+#: admin/src/pages/detail.jsx:277
 msgid "Resolution"
 msgstr ""
 
@@ -762,50 +725,73 @@ msgstr ""
 msgid "Another operation is processing this order. Refresh before trying again."
 msgstr ""
 
-#: src/Support/Assets.php:26
+#: src/Support/Assets.php:43
 msgid "Close"
 msgstr ""
 
-#: src/Support/Assets.php:27
+#: src/Support/Assets.php:44
 #: templates/myaccount/returns-list.php:24
+#: admin/src/pages/detail/photos.jsx:86
 msgid "Previous"
 msgstr ""
 
-#: src/Support/Assets.php:28
+#: src/Support/Assets.php:45
 #: templates/myaccount/returns-list.php:28
+#: admin/src/pages/detail/photos.jsx:93
 msgid "Next"
 msgstr ""
 
-#: src/Support/Assets.php:29
+#: src/Support/Assets.php:46
 msgid "Remove photo"
 msgstr ""
 
-#: src/Support/Assets.php:30
+#: src/Support/Assets.php:47
 msgid "Loading photo…"
 msgstr ""
 
-#: src/Support/Assets.php:31
+#: src/Support/Assets.php:48
 msgid "The photo could not be loaded."
 msgstr ""
 
-#: src/Support/Assets.php:32
+#: src/Support/Assets.php:49
 msgid "Photo"
 msgstr ""
 
-#: src/Support/Assets.php:33
+#: src/Support/Assets.php:50
 msgid "Confirm this action?"
 msgstr ""
 
+#: src/Support/Labels.php:11
+#: admin/src/components/common.jsx:12
+msgid "Pending"
+msgstr ""
+
+#: src/Support/Labels.php:12
+#: admin/src/components/common.jsx:13
+msgid "Approved"
+msgstr ""
+
 #: src/Support/Labels.php:13
+#: admin/src/components/common.jsx:17
 msgid "Rejected"
 msgstr ""
 
 #: src/Support/Labels.php:14
+#: admin/src/components/common.jsx:14
 msgid "Received"
 msgstr ""
 
 #: src/Support/Labels.php:15
+#: admin/src/components/common.jsx:15
 msgid "Refunded"
+msgstr ""
+
+#: src/Support/Labels.php:16
+#: admin/src/components/common.jsx:16
+#: admin/src/pages/queue.jsx:176
+#: admin/src/pages/settings.jsx:311
+#: admin/src/pages/settings.jsx:366
+msgid "Completed"
 msgstr ""
 
 #: templates/admin/communications.php:6
@@ -846,70 +832,6 @@ msgstr ""
 
 #: templates/admin/communications.php:31
 msgid "Resend email"
-msgstr ""
-
-#: templates/admin/queue.php:6
-msgid "Syzenlabs Order Return"
-msgstr ""
-
-#: templates/admin/queue.php:6
-msgid "Review customer requests and manage the next step."
-msgstr ""
-
-#: templates/admin/queue.php:6
-msgid "Settings & policy"
-msgstr ""
-
-#: templates/admin/queue.php:7
-msgid "Return statuses"
-msgstr ""
-
-#: templates/admin/queue.php:12
-msgid "Search RMA or customer"
-msgstr ""
-
-#: templates/admin/queue.php:12
-msgid "Customer ID"
-msgstr ""
-
-#: templates/admin/queue.php:12
-msgid "All statuses"
-msgstr ""
-
-#: templates/admin/queue.php:16
-msgid "Filter returns"
-msgstr ""
-
-#: templates/admin/queue.php:17
-msgid "Apply this decision to the selected returns?"
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "Bulk decision"
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "Select a decision"
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "Approve selected"
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "Reject selected"
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "Shared public rejection reason (required for rejection)"
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "I reviewed the selected returns and confirm this decision."
-msgstr ""
-
-#: templates/admin/queue.php:18
-msgid "Apply bulk decision"
 msgstr ""
 
 #: templates/admin/reconciliation.php:6
@@ -1046,258 +968,6 @@ msgstr ""
 msgid "Preview refund"
 msgstr ""
 
-#: templates/admin/return-detail.php:7
-#: templates/myaccount/return-detail.php:7
-msgid "Return request"
-msgstr ""
-
-#: templates/admin/return-detail.php:11
-msgid "Order operation requires review"
-msgstr ""
-
-#: templates/admin/return-detail.php:11
-msgid "The business status is unchanged. Do not issue another payment while this operation is unresolved."
-msgstr ""
-
-#. translators: %d: photo position.
-#: templates/admin/return-detail.php:24
-#: templates/myaccount/return-detail.php:46
-#, php-format
-msgid "Return evidence photo %d"
-msgstr ""
-
-#: templates/admin/return-detail.php:32
-msgid "Linked WooCommerce refund"
-msgstr ""
-
-#: templates/admin/return-detail.php:32
-msgid "Externally paid"
-msgstr ""
-
-#: templates/admin/return-detail.php:32
-msgid "Gateway confirmed"
-msgstr ""
-
-#: templates/admin/return-detail.php:34
-msgid "Timeline & internal notes"
-msgstr ""
-
-#: templates/admin/return-detail.php:38
-msgid "Staff note"
-msgstr ""
-
-#: templates/admin/return-detail.php:38
-msgid "Private"
-msgstr ""
-
-#: templates/admin/return-detail.php:38
-msgid "Customer visible"
-msgstr ""
-
-#: templates/admin/return-detail.php:39
-msgid "Add private staff note"
-msgstr ""
-
-#: templates/admin/return-detail.php:39
-msgid "Save private note"
-msgstr ""
-
-#: templates/admin/return-detail.php:40
-msgid "Order & customer"
-msgstr ""
-
-#: templates/admin/return-detail.php:48
-msgid "Order unavailable"
-msgstr ""
-
-#: templates/admin/return-detail.php:49
-msgid "Next action"
-msgstr ""
-
-#: templates/admin/return-detail.php:53
-msgid "This return is resolved. You can still add private notes."
-msgstr ""
-
-#: templates/admin/return-detail.php:57
-msgid "Approve return"
-msgstr ""
-
-#: templates/admin/return-detail.php:58
-msgid "Reject return"
-msgstr ""
-
-#: templates/admin/return-detail.php:59
-msgid "Mark received"
-msgstr ""
-
-#: templates/admin/return-detail.php:60
-msgid "Close without refund"
-msgstr ""
-
-#: templates/admin/return-detail.php:60
-msgid "Complete return"
-msgstr ""
-
-#: templates/admin/return-detail.php:67
-msgid "Public rejection reason"
-msgstr ""
-
-#: templates/admin/return-detail.php:67
-msgid "Public no-refund resolution"
-msgstr ""
-
-#: templates/admin/return-detail.php:71
-msgid "Approval sends return instructions only. Mark received after the products arrive."
-msgstr ""
-
-#: templates/admin/return-detail.php:75
-msgid "Approved instructions"
-msgstr ""
-
-#: templates/admin/settings.php:7
-msgid "Settings & return policy"
-msgstr ""
-
-#: templates/admin/settings.php:7
-msgid "Manage return eligibility, reasons, instructions and customer data."
-msgstr ""
-
-#: templates/admin/settings.php:12
-msgid "Settings sections"
-msgstr ""
-
-#: templates/admin/settings.php:15
-msgid "General"
-msgstr ""
-
-#: templates/admin/settings.php:16
-msgid "Reasons"
-msgstr ""
-
-#: templates/admin/settings.php:17
-msgid "Instructions"
-msgstr ""
-
-#: templates/admin/settings.php:18
-msgid "Photos"
-msgstr ""
-
-#: templates/admin/settings.php:19
-#: templates/admin/settings.php:62
-msgid "Notifications"
-msgstr ""
-
-#: templates/admin/settings.php:20
-#: templates/admin/settings.php:65
-msgid "Return policy"
-msgstr ""
-
-#: templates/admin/settings.php:21
-#: templates/admin/settings.php:63
-msgid "Privacy & data"
-msgstr ""
-
-#: templates/admin/settings.php:28
-msgid "Return eligibility"
-msgstr ""
-
-#: templates/admin/settings.php:29
-msgid "Return window starts from"
-msgstr ""
-
-#: templates/admin/settings.php:32
-msgid "Order created date and time"
-msgstr ""
-
-#: templates/admin/settings.php:33
-msgid "Merchant-recorded delivery date"
-msgstr ""
-
-#: templates/admin/settings.php:37
-msgid "Delivery mode requires the delivery timestamp recorded on the order. Missing dates are never inferred from order completion."
-msgstr ""
-
-#: templates/admin/settings.php:38
-msgid "Return window (1–365 days)"
-msgstr ""
-
-#: templates/admin/settings.php:39
-msgid "Eligible order statuses"
-msgstr ""
-
-#: templates/admin/settings.php:44
-msgid "Dates are displayed in the store timezone."
-msgstr ""
-
-#: templates/admin/settings.php:45
-msgid "Return reasons"
-msgstr ""
-
-#: templates/admin/settings.php:45
-msgid "One reason per line. Add, delete or rearrange lines to change the list."
-msgstr ""
-
-#: templates/admin/settings.php:45
-msgid "Customers choose one reason for their whole request. Existing requests keep their original reason."
-msgstr ""
-
-#: templates/admin/settings.php:46
-msgid "Return instructions"
-msgstr ""
-
-#: templates/admin/settings.php:46
-msgid "Merchant return address"
-msgstr ""
-
-#: templates/admin/settings.php:47
-msgid "Instructions shown after approval"
-msgstr ""
-
-#: templates/admin/settings.php:60
-msgid "Approval sends instructions only. It does not issue a payment."
-msgstr ""
-
-#: templates/admin/settings.php:61
-#: templates/myaccount/return-detail.php:42
-msgid "Photo evidence"
-msgstr ""
-
-#: templates/admin/settings.php:61
-msgid "Allow up to three optional photos per request"
-msgstr ""
-
-#: templates/admin/settings.php:61
-msgid "JPEG, PNG or WebP; at most 2 MiB and 20 megapixels per image. Private storage outside the public document root is required."
-msgstr ""
-
-#: templates/admin/settings.php:62
-msgid "Configure the seven return emails in WooCommerce"
-msgstr ""
-
-#: templates/admin/settings.php:63
-msgid "Delete terminal evidence and notes after days (0 disables cleanup)"
-msgstr ""
-
-#: templates/admin/settings.php:63
-msgid "Open and unresolved returns are protected. Financial links remain. Hosting backups require separate handling."
-msgstr ""
-
-#: templates/admin/settings.php:63
-msgid "Delete plugin-owned data when uninstalling (orders and refunds are preserved)"
-msgstr ""
-
-#: templates/admin/settings.php:63
-msgid "Export personal data"
-msgstr ""
-
-#: templates/admin/settings.php:63
-msgid "Erase personal data"
-msgstr ""
-
-#: templates/admin/settings.php:64
-msgid "Save settings"
-msgstr ""
-
 #: templates/emails/return-status.php:20
 #: templates/myaccount/return-detail.php:38
 msgid "Merchant return instructions"
@@ -1312,6 +982,7 @@ msgid "Gateway refund confirmed"
 msgstr ""
 
 #: templates/emails/return-status.php:33
+#: admin/src/pages/queue.jsx:356
 msgid "View return"
 msgstr ""
 
@@ -1321,11 +992,16 @@ msgstr ""
 msgid "Your returns"
 msgstr ""
 
+#: templates/myaccount/return-detail.php:7
+msgid "Return request"
+msgstr ""
+
 #: templates/myaccount/return-detail.php:11
 msgid "Pending merchant review. Wait for approval and return instructions before sending your products."
 msgstr ""
 
 #: templates/myaccount/return-detail.php:15
+#: admin/src/pages/settings.jsx:493
 msgid "Return rejected"
 msgstr ""
 
@@ -1337,8 +1013,26 @@ msgstr ""
 msgid "Closed without a refund."
 msgstr ""
 
+#: templates/myaccount/return-detail.php:24
+#: admin/src/pages/detail.jsx:231
+#: admin/src/pages/queue.jsx:352
+#: admin/src/pages/queue.jsx:406
+msgid "Requested products"
+msgstr ""
+
 #: templates/myaccount/return-detail.php:30
 msgid "Maximum product refund subject to review; shipping and fees are excluded:"
+msgstr ""
+
+#: templates/myaccount/return-detail.php:42
+#: admin/src/pages/settings.jsx:66
+msgid "Photo evidence"
+msgstr ""
+
+#. translators: %d: photo position.
+#: templates/myaccount/return-detail.php:46
+#, php-format
+msgid "Return evidence photo %d"
 msgstr ""
 
 #. translators: %d: photo position.
@@ -1431,6 +1125,8 @@ msgid "Returns pages"
 msgstr ""
 
 #: templates/policy/return-policy.php:6
+#: admin/src/pages/queue.jsx:183
+#: admin/src/pages/queue.jsx:189
 msgid "Return requests"
 msgstr ""
 
@@ -1496,4 +1192,1011 @@ msgstr ""
 
 #: templates/policy/return-policy.php:27
 msgid "Merchant review required: this draft describes the configured return workflow. Review and adapt it for your products, store practices and applicable obligations before publication."
+msgstr ""
+
+#: admin/src/components/common.jsx:36
+msgid "Something needs your attention"
+msgstr ""
+
+#: admin/src/components/common.jsx:37
+msgid "Unable to load this workspace."
+msgstr ""
+
+#: admin/src/components/common.jsx:42
+msgid "Try again"
+msgstr ""
+
+#: admin/src/components/common.jsx:56
+msgid "No matching returns"
+msgstr ""
+
+#: admin/src/components/common.jsx:57
+msgid "A clean slate. A good start."
+msgstr ""
+
+#: admin/src/components/common.jsx:61
+msgid "Try another search or adjust your filters."
+msgstr ""
+
+#: admin/src/components/common.jsx:62
+msgid "New customer return requests will appear here, ready for your review."
+msgstr ""
+
+#: admin/src/components/common.jsx:68
+msgid "Clear filters"
+msgstr ""
+
+#: admin/src/components/common.jsx:115
+msgid "Loading workspace"
+msgstr ""
+
+#: admin/src/components/native-panel.jsx:44
+msgid "Confirm your action"
+msgstr ""
+
+#: admin/src/components/native-panel.jsx:48
+#: admin/src/pages/detail/action-dialog.jsx:115
+#: admin/src/pages/queue.jsx:534
+#: admin/src/pages/queue/bulk-dialog.jsx:112
+msgid "Cancel"
+msgstr ""
+
+#: admin/src/components/native-panel.jsx:50
+msgid "Confirm action"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:27
+msgid "Instructions shown after approval"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:55
+msgid "Text formatting"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:58
+msgid "Bold"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:59
+msgid "Italic"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:60
+msgid "Bullet list"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:61
+msgid "Numbered list"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:62
+msgid "Undo"
+msgstr ""
+
+#: admin/src/components/rich-text.jsx:63
+msgid "Redo"
+msgstr ""
+
+#: admin/src/components/ui/dialog.jsx:39
+msgid "Close dialog"
+msgstr ""
+
+#: admin/src/main.jsx:101
+#: admin/src/pages/settings.jsx:156
+msgid "Return settings"
+msgstr ""
+
+#: admin/src/main.jsx:122
+msgid "Skip to returns content"
+msgstr ""
+
+#: admin/src/main.jsx:135
+msgid "Merchant workspace"
+msgstr ""
+
+#: admin/src/main.jsx:146
+msgid "Workspace help"
+msgstr ""
+
+#: admin/src/main.jsx:153
+msgid "A better return, from start to finish."
+msgstr ""
+
+#: admin/src/main.jsx:156
+msgid "Your workspace for reviewing requests, communicating with customers and resolving returns."
+msgstr ""
+
+#: admin/src/main.jsx:162
+msgid "Review the request"
+msgstr ""
+
+#: admin/src/main.jsx:164
+msgid "Check the products, reason and any customer photos. Approve it to send your return instructions, or reject it with an explanation."
+msgstr ""
+
+#: admin/src/main.jsx:170
+msgid "Receive the products"
+msgstr ""
+
+#: admin/src/main.jsx:172
+msgid "When the package arrives, mark it as received. Approval alone does not move money."
+msgstr ""
+
+#: admin/src/main.jsx:178
+msgid "Resolve with confidence"
+msgstr ""
+
+#: admin/src/main.jsx:180
+msgid "Preview a refund, record a payment already made outside the gateway, or close with an explanation. Complete the return when finished."
+msgstr ""
+
+#: admin/src/main.jsx:188
+msgid "Open WooCommerce orders"
+msgstr ""
+
+#: admin/src/main.jsx:196
+msgid "Returns workspace"
+msgstr ""
+
+#: admin/src/main.jsx:209
+msgid "Settings"
+msgstr ""
+
+#: admin/src/main.jsx:213
+msgid "Made for WooCommerce"
+msgstr ""
+
+#: admin/src/main.jsx:265
+msgid "Thoughtful returns. Happier customers."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:43
+msgid "Private note saved."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:49
+msgid "Activity & notes"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:50
+msgid "The full story of this return, in one place."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:62
+msgid "Private staff note"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:72
+msgid "Leave a little context for your team…"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:75
+msgid "Only visible to your team."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:83
+msgid "Add note"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:109
+msgid "Staff note"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:115
+msgid "Private · Staff"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:116
+msgid "Customer visible"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:154
+#: admin/src/pages/detail.jsx:172
+#: admin/src/pages/queue.jsx:197
+msgid "All returns"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:175
+msgid "RETURN REQUEST"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:177
+#: admin/src/pages/queue.jsx:354
+#: admin/src/pages/queue.jsx:423
+msgid "Submitted"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:186
+msgid "View order"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:192
+msgid "Return progress"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:218
+msgid "This order needs a closer look"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:221
+msgid "Review the unresolved operation before taking another action. Do not issue another payment."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:243
+msgid "SKU"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:244
+msgid "Quantity"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:262
+msgid "Requested product value"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:264
+msgid "Includes recorded tax · shipping and fees excluded"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:270
+msgid "WHY THEY’RE RETURNING"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:285
+msgid "WooCommerce refund"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:287
+msgid "Externally paid"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:288
+msgid "Gateway confirmed"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:299
+msgid "Next step"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:305
+msgid "Let’s make a decision."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:307
+msgid "Ready when it arrives."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:309
+msgid "Time to make it right."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:311
+msgid "One last step."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:312
+msgid "All taken care of."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:316
+msgid "Review the request and let your customer know what comes next."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:320
+msgid "Your customer has the return instructions. Mark the products received once they arrive."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:324
+msgid "Review the refund below the products, or close this return with an explanation."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:328
+msgid "The refund is recorded. Complete the return to wrap things up."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:331
+msgid "This return is resolved. You can still leave a private note for your team."
+msgstr ""
+
+#: admin/src/pages/detail.jsx:349
+#: admin/src/pages/detail/action-dialog.jsx:31
+msgid "Close without refund"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:355
+msgid "Customer & order"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:366
+#: admin/src/pages/queue.jsx:259
+#: admin/src/pages/queue.jsx:388
+msgid "Order"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:374
+msgid "Unavailable"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:377
+#: admin/src/pages/queue.jsx:523
+msgid "Customer ID"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:379
+msgid "Requested value"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:384
+msgid "Return instructions"
+msgstr ""
+
+#: admin/src/pages/detail.jsx:397
+msgid "Customer details and evidence stay in your store. Only authorized staff can view this workspace."
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:17
+msgid "Approve return"
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:18
+msgid "Reject return"
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:19
+msgid "Mark received"
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:20
+msgid "Complete return"
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:68
+msgid "Your customer will receive the return address and instructions. No refund is issued at this step."
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:72
+msgid "Confirm that the requested products have arrived. You can review a refund after receiving them."
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:76
+msgid "Explain the decision below. This message is visible to the customer."
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:79
+msgid "Close this return. This action does not issue a payment or restock products."
+msgstr ""
+
+#: admin/src/pages/detail/action-dialog.jsx:92
+msgid "Customer-visible explanation"
+msgstr ""
+
+#: admin/src/pages/detail/photos.jsx:23
+msgid "Customer photos"
+msgstr ""
+
+#: admin/src/pages/detail/photos.jsx:31
+msgid "View evidence photo"
+msgstr ""
+
+#: admin/src/pages/detail/photos.jsx:35
+#: admin/src/pages/detail/photos.jsx:57
+#: admin/src/pages/detail/photos.jsx:73
+msgid "Customer evidence"
+msgstr ""
+
+#: admin/src/pages/detail/photos.jsx:60
+msgid "Use the arrow keys to browse photos. Press Escape to close."
+msgstr ""
+
+#: admin/src/pages/detail/photos.jsx:66
+msgid "This photo could not be loaded."
+msgstr ""
+
+#: admin/src/pages/queue.jsx:133
+msgid "A LITTLE CARE GOES A LONG WAY"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:135
+msgid "Every return is a chance to leave a good impression. Make it count."
+msgstr ""
+
+#: admin/src/pages/queue.jsx:144
+msgid "Refresh returns"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:152
+msgid "Awaiting review"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:154
+msgid "Ready for your decision"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:160
+msgid "On their way back"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:162
+msgid "Approved and awaiting arrival"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:168
+msgid "Ready to resolve"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:170
+msgid "Received and ready for review"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:178
+msgid "Wrapped up with care"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:193
+msgid "A clear view of every next step."
+msgstr ""
+
+#: admin/src/pages/queue.jsx:196
+msgid "Filter by return status"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:215
+msgid "Search RMA or customer"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:216
+msgid "Search RMA or customer…"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:223
+msgid "Clear search"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:236
+msgid "Filters"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:244
+msgid "Sort returns"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:248
+msgid "Newest first"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:249
+msgid "Oldest first"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:256
+msgid "Filtered view"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:264
+#: admin/src/pages/queue.jsx:351
+#: admin/src/pages/queue.jsx:391
+msgid "Customer"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:268
+msgid "Clear all"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:276
+msgid "selected"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:278
+msgid "Choose a decision for these pending requests."
+msgstr ""
+
+#: admin/src/pages/queue.jsx:285
+msgid "Reject"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:289
+msgid "Approve"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:295
+msgid "Clear selection"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:303
+msgid "returns found"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:304
+msgid "Loading returns"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:329
+msgid "Select all pending returns on this page"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:350
+#: admin/src/pages/queue.jsx:383
+msgid "Return / order"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:369
+msgid "Select"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:408
+msgid "Product unavailable"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:415
+msgid "items"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:430
+msgid "View"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:448
+msgid "of"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:448
+msgid "returns"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:452
+#: admin/src/pages/queue.jsx:454
+msgid "Rows per page"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:471
+msgid "Previous page"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:480
+msgid "Next page"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:492
+msgid "Good service comes full circle. You’ve got this."
+msgstr ""
+
+#: admin/src/pages/queue.jsx:496
+msgid "Find the right returns"
+msgstr ""
+
+#: admin/src/pages/queue.jsx:498
+msgid "Narrow the queue by WooCommerce order or customer ID."
+msgstr ""
+
+#: admin/src/pages/queue.jsx:536
+msgid "Apply filters"
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:37
+msgid "Selected returns updated."
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:58
+msgid "Approve selected returns"
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:59
+msgid "Reject selected returns"
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:63
+msgid "requests will receive this decision. Review the selection before continuing."
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:81
+msgid "Reason shared with customers"
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:99
+msgid "I reviewed these requests and confirm this decision."
+msgstr ""
+
+#: admin/src/pages/queue/bulk-dialog.jsx:120
+msgid "Confirm decision"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:48
+msgid "Eligibility"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:50
+msgid "Decide when a return is welcome."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:54
+msgid "Return reasons"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:56
+msgid "Understand the why behind every return."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:60
+msgid "Instructions"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:62
+msgid "Make the next step easy for your customers."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:68
+msgid "A clearer picture of every request."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:72
+msgid "Notifications"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:74
+msgid "Keep your customers in the loop."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:78
+msgid "Return policy"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:80
+msgid "Set clear expectations, from the start."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:84
+msgid "Privacy & data"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:86
+msgid "Thoughtful care for customer information."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:137
+msgid "Your return settings are saved."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:155
+msgid "YOUR STORE. YOUR RETURN EXPERIENCE."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:157
+msgid "A few thoughtful details make all the difference."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:163
+msgid "Unsaved changes"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:168
+msgid "All changes saved"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:178
+#: admin/src/pages/settings.jsx:605
+msgid "Save changes"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:183
+msgid "PREFERENCES"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:184
+msgid "Settings sections"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:205
+msgid "Your store, in control."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:207
+msgid "Your return rules, customer data and decisions stay with you."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:233
+msgid "The return window"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:234
+msgid "Give your customers time to find their perfect fit."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:240
+msgid "Accept returns within"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:255
+#: admin/src/pages/settings.jsx:348
+#: admin/src/pages/settings.jsx:545
+msgid "days"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:258
+msgid "Choose a window between 1 and 365 days."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:262
+msgid "Start counting from"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:266
+msgid "Order placed"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:267
+msgid "The date and time the order was created."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:271
+msgid "Recorded delivery"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:272
+msgid "The delivery date recorded by your team."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:296
+msgid "Orders need a recorded delivery date. Completion dates are not used as a substitute."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:303
+#: admin/src/pages/settings.jsx:360
+msgid "Eligible orders"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:304
+msgid "Choose which order statuses allow a return request."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:310
+#: admin/src/pages/settings.jsx:365
+msgid "Processing"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:330
+msgid "Select at least one order status."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:334
+msgid "Individual product exclusions still apply."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:344
+msgid "YOUR RETURN PROMISE"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:350
+msgid "A little peace of mind with every order."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:352
+msgid "Window starts"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:355
+msgid "When the order is placed"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:356
+msgid "On recorded delivery"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:373
+msgid "A preview of your current preferences"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:378
+msgid "Store timezone"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:385
+msgid "Make it easy to tell you why"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:386
+msgid "Customers select one reason for their whole return request."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:399
+msgid "Where should returns go?"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:400
+msgid "Share the address customers should use after approval."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:406
+msgid "Return address"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:414
+msgid "Business name, street address, city and postal code"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:421
+msgid "A helpful next step"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:422
+msgid "These instructions are sent to customers when you approve a return."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:433
+msgid "Approving a return shares instructions. Refunds are reviewed separately after the products arrive."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:442
+msgid "A picture can make things clearer"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:443
+msgid "Let customers include optional photos with their request."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:450
+msgid "Allow photo evidence"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:452
+msgid "Up to three photos per return request."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:463
+msgid "Private by design"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:465
+msgid "JPEG, PNG or WebP. Up to 2 MiB and 20 megapixels per image. Photos are kept in private storage outside your public website."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:475
+msgid "The right message, at the right moment"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:476
+msgid "Seven WooCommerce emails keep your team and customers up to date."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:483
+msgid "Manage emails"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:490
+msgid "New request · Team notification"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:491
+msgid "Request submitted"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:492
+msgid "Return approved"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:494
+msgid "Products received"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:495
+msgid "Refund recorded"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:496
+msgid "Return completed"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:506
+msgid "Sent to your team"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:507
+msgid "Sent to the customer"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:514
+msgid "Manage recipients, subjects and email styling in WooCommerce email settings."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:523
+msgid "Keep only what you need"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:524
+msgid "Choose how long to retain evidence and notes on resolved returns."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:530
+msgid "Retention period"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:548
+msgid "Set to 0 to turn off automatic cleanup. Open and unresolved returns are protected. Financial links are retained."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:556
+msgid "Personal data exports and erasure use WordPress privacy tools. Manage hosting backups separately."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:563
+msgid "Export personal data"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:566
+msgid "Erase personal data"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:571
+msgid "When the plugin is removed"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:577
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:580
+msgid "Permanently remove plugin-owned return data when uninstalling. WooCommerce orders and refunds are preserved."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:602
+msgid "Make the experience yours."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:618
+msgid "Clear expectations. Fewer surprises."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:619
+msgid "Create a return policy draft using your saved settings."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:628
+msgid "Your policy, in your words."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:630
+msgid "Start with a useful draft, add your store’s details and review it before publishing."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:639
+msgid "Save your changes first so the draft uses your latest preferences."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:654
+msgid "Keep your changes?"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:656
+msgid "You have unsaved return settings. Stay here to save them, or discard them to leave."
+msgstr ""
+
+#: admin/src/pages/settings.jsx:662
+msgid "Keep editing"
+msgstr ""
+
+#: admin/src/pages/settings.jsx:665
+msgid "Discard changes"
+msgstr ""
+
+#: admin/src/pages/settings/reasons.jsx:24
+msgid "Return reason"
+msgstr ""
+
+#: admin/src/pages/settings/reasons.jsx:34
+msgid "Move reason up"
+msgstr ""
+
+#: admin/src/pages/settings/reasons.jsx:43
+msgid "Move reason down"
+msgstr ""
+
+#: admin/src/pages/settings/reasons.jsx:52
+msgid "Delete reason"
+msgstr ""
+
+#: admin/src/pages/settings/reasons.jsx:69
+msgid "Add a reason"
+msgstr ""
+
+#: admin/src/pages/settings/reasons.jsx:72
+msgid "Up to 30 reasons. Existing requests keep their original reason."
 msgstr ""
